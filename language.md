@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **180** 個公開 Star；資料快照：`2026-12-02 23:20:56 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **181** 個公開 Star；資料快照：`2026-12-04 04:00:22 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -26,6 +26,7 @@
 - [MDX（3）](#language-mdx)
 - [Others（23）](#language-others)
 - [PHP（3）](#language-php)
+- [PLpgSQL（1）](#language-plpgsql)
 - [PowerShell（1）](#language-powershell)
 - [Processing（1）](#language-processing)
 - [Python（43）](#language-python)
@@ -229,6 +230,12 @@
 - [bschen410/ticket-platform](https://github.com/bschen410/ticket-platform)
 - [DenverCoder1/github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) — 🔥 Stay motivated and show off your contribution streak! 🌟 Display your total contributions, current streak, and longest streak on your GitHub profile README
 - [goodjack/uniqlo](https://github.com/goodjack/uniqlo)
+
+<a id="language-plpgsql"></a>
+
+## PLpgSQL
+
+- [bschen410/sarya-ecommerce](https://github.com/bschen410/sarya-ecommerce)
 
 <a id="language-powershell"></a>
 
