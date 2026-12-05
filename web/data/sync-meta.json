@@ -1,38 +1,38 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-03T20:00:22+00:00",
-  "formattedUpdatedAt": "2026-12-04 04:00:22 (UTC+8)",
-  "repositoryCount": 181,
-  "previousRepositoryCount": 180,
-  "deltaCount": 1,
-  "formattedDelta": "+1",
+  "generatedAt": "2026-12-05T01:26:46+00:00",
+  "formattedUpdatedAt": "2026-12-05 09:26:46 (UTC+8)",
+  "repositoryCount": 180,
+  "previousRepositoryCount": 181,
+  "deltaCount": -1,
+  "formattedDelta": "-1",
   "source": "GitHub GraphQL API",
   "isLiveSnapshot": true,
   "totalTopicCount": 612,
   "focusedTopicCount": 30,
-  "otherRepositoryCount": 107,
+  "otherRepositoryCount": 106,
   "topicMinimumRepositoryCount": 2,
   "topicMaximumCategories": 30,
   "topicOtherCategory": "other",
   "analytics": {
-    "totalCount": 181,
-    "totalStars": 6421812,
-    "totalForks": 992727,
+    "totalCount": 180,
+    "totalStars": 6424727,
+    "totalForks": 993396,
     "archivedCount": 10,
-    "activeCount": 171,
+    "activeCount": 170,
     "languageBreakdown": {
       "Python": {
         "count": 43,
-        "percentage": 23.8
+        "percentage": 23.9
       },
       "TypeScript": {
         "count": 33,
-        "percentage": 18.2
+        "percentage": 18.3
       },
       "Others": {
         "count": 23,
-        "percentage": 12.7
+        "percentage": 12.8
       },
       "JavaScript": {
         "count": 17,
@@ -55,10 +55,6 @@
         "percentage": 2.2
       },
       "HTML": {
-        "count": 4,
-        "percentage": 2.2
-      },
-      "Vue": {
         "count": 4,
         "percentage": 2.2
       },
@@ -87,6 +83,10 @@
         "percentage": 1.7
       },
       "Rust": {
+        "count": 3,
+        "percentage": 1.7
+      },
+      "Vue": {
         "count": 3,
         "percentage": 1.7
       },
@@ -206,7 +206,7 @@
       "2023": 5,
       "2024": 27,
       "2025": 51,
-      "2026": 65
+      "2026": 64
     },
     "createdByYear": {
       "2011": 3,
@@ -221,7 +221,7 @@
       "2020": 15,
       "2021": 14,
       "2022": 19,
-      "2023": 15,
+      "2023": 14,
       "2024": 24,
       "2025": 29,
       "2026": 23
