@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars
 
-> 收錄 **180** 個公開 Star；資料快照：`2026-12-05 09:26:46 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **179** 個公開 Star；資料快照：`2026-12-06 08:40:03 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 這是一個不需要資料庫的 GitHub Star 個人知識庫：Python 同步器負責抓取與產生靜態資料，網站則提供即時搜尋、聚焦 Topic、語言篩選、Table（預設）／Cards 雙模式、最愛 ⭐ 標註、動態分頁、數據分析 Dashboard、排序、本機研究筆記與 CSV 匯出。
 
@@ -26,10 +26,10 @@ pie title 熱門 Topic 覆蓋 Top 10
 
 ```mermaid
 pie title 程式語言分佈 Top 10
-    "Python" : 43
+    "Python" : 42
     "TypeScript" : 33
     "Others" : 23
-    "JavaScript" : 17
+    "JavaScript" : 18
     "C++" : 8
     "Java" : 6
     "Jupyter Notebook" : 5
@@ -45,28 +45,28 @@ pie title 程式語言分佈 Top 10
 | **#ai** | 12 筆 (6.7%) | `███` |
 | **#hacktoberfest** | 11 筆 (6.1%) | `██` |
 | **#python** | 10 筆 (5.6%) | `██` |
-| **#github** | 8 筆 (4.4%) | `██` |
-| **#llm** | 8 筆 (4.4%) | `██` |
+| **#github** | 8 筆 (4.5%) | `██` |
+| **#llm** | 8 筆 (4.5%) | `██` |
 | **#awesome-list** | 7 筆 (3.9%) | `██` |
 | **#javascript** | 7 筆 (3.9%) | `██` |
 | **#openai** | 7 筆 (3.9%) | `██` |
-| **#awesome** | 6 筆 (3.3%) | `█` |
-| **#claude-code** | 6 筆 (3.3%) | `█` |
+| **#awesome** | 6 筆 (3.4%) | `█` |
+| **#claude-code** | 6 筆 (3.4%) | `█` |
 
 ### ⭐ 收藏星數最高 Top 10 精選
 
 | 專案名稱 | 主要語言 | Stars ⭐ | 描述摘要 |
 | :--- | :---: | :---: | :--- |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `567,464` | Master programming by recreating your favorite technologies from scratch. |
-| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `489,606` | Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries. |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `459,924` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `395,647` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `373,314` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
-| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `338,005` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
-| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `257,120` | Linux kernel source tree |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `238,557` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
-| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `202,094` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
-| [521xueweihan/HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | **Python** | `192,970` | :octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub. |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `567,621` | Master programming by recreating your favorite technologies from scratch. |
+| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `490,511` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `459,951` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `395,699` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
+| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `373,360` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
+| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `338,179` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
+| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `257,254` | Linux kernel source tree |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `238,778` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
+| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `202,194` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
+| [521xueweihan/HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | **Python** | `193,201` | :octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub. |
 
 ## 資料即時性與數據分析
 
@@ -75,7 +75,7 @@ pie title 程式語言分佈 Top 10
 - `Refresh GitHub Stars snapshot` workflow 每日 03:00（Asia/Taipei）及手動觸發同步本 README、`language.md` 與 `web/data/stars.json`。
 - 每次 push／pull request 都先執行 Robot 驗收；`main` 驗證成功後才打包純靜態網站並部署 GitHub Pages。
 - 同步採失敗關閉策略：API 錯誤、分頁不完整或取得 0 筆時，不會覆寫上一份有效資料。
-- 原始資料共有 **612** 個 Topics；本 README 依 Focus Topic 原則精選 **30** 個高頻標籤，未命中聚焦標籤的專案收進最底下的 `other` （**106** 個 repositories）。
+- 原始資料共有 **612** 個 Topics；本 README 依 Focus Topic 原則精選 **30** 個高頻標籤，未命中聚焦標籤的專案收進最底下的 `other` （**105** 個 repositories）。
 
 ## 特別感謝
 
@@ -141,7 +141,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [ntut（4）](#topic-ntut)
 - [profile-readme（4）](#topic-profile-readme)
 - [readme（4）](#topic-readme)
-- [other（106）](#topic-other)
+- [other（105）](#topic-other)
 
 ---
 
@@ -149,7 +149,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## ai
 
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners) — 12 Weeks, 24 Lessons, AI for All!
 - [Infrasys-AI/AISystem](https://github.com/Infrasys-AI/AISystem) — AISystem 主要是指AI系统，包括AI芯片、AI编译器、AI推理和训练框架等AI全栈底层技术
 - [arturitu/the-delegation](https://github.com/arturitu/the-delegation) — A no-code 3D playground to explore, design, and interact with Agentic AI systems
@@ -182,7 +182,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## python
 
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [robotframework/robotframework](https://github.com/robotframework/robotframework) — Generic automation framework for acceptance testing and RPA
 - [meta/prophet](https://github.com/meta/prophet) — Tool for producing high quality forecasts for time series data that has multiple seasonality with linear or non-linear growth.
 - [originalankur/maptoposter](https://github.com/originalankur/maptoposter) — Transform your favorite cities into beautiful, minimalist designs. MapToPoster lets you create and export visually striking map posters with code.
@@ -235,7 +235,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## javascript
 
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [gpujs/gpu.js](https://github.com/gpujs/gpu.js) — GPU Accelerated JavaScript
 - [thedaviddias/Front-End-Checklist](https://github.com/thedaviddias/Front-End-Checklist) — 🗂 The essential checklist for modern web development, for humans and AI agents
 - [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) — freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
@@ -273,7 +273,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — A trilingual (繁中 / English / 简中) learning roadmap for agentic AI: from LLM basics to multi-agent systems, with 240+ curated resources and hands-on examples. 中文 AI agent 學習地圖。
 - [danyuchn/pii-guard](https://github.com/danyuchn/pii-guard) — 繁體中文（台灣）個人資料去識別化工具，讓業務文件可以安全地送進 AI 處理 / Reversible Traditional-Chinese (Taiwan) PII de-identification for LLM workflows — fully local
 - [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) — Create beautiful slides on the web using a coding agent's frontend skills
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) — Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.
 - [pixel-agents-hq/pixel-agents](https://github.com/pixel-agents-hq/pixel-agents) — A playful way to manage your AI workforce
 
@@ -282,7 +282,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 ## cli
 
 - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — A trilingual (繁中 / English / 简中) learning roadmap for agentic AI: from LLM basics to multi-agent systems, with 240+ curated resources and hands-on examples. 中文 AI agent 學習地圖。
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) — ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
 - [openai/codex-security](https://github.com/openai/codex-security) — OpenAI's Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities. npm: https://www.npmjs.com/package/@openai/codex-security
 - [pixel-agents-hq/pixel-agents](https://github.com/pixel-agents-hq/pixel-agents) — A playful way to manage your AI workforce
@@ -304,7 +304,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 ## mcp
 
 - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — A trilingual (繁中 / English / 简中) learning roadmap for agentic AI: from LLM basics to multi-agent systems, with 240+ curated resources and hands-on examples. 中文 AI agent 學習地圖。
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) — ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
 - [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) — 《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码
 - [langgenius/dify](https://github.com/langgenius/dify) — Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
@@ -324,7 +324,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## nodejs
 
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [gpujs/gpu.js](https://github.com/gpujs/gpu.js) — GPU Accelerated JavaScript
 - [openai/codex-security](https://github.com/openai/codex-security) — OpenAI's Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities. npm: https://www.npmjs.com/package/@openai/codex-security
 - [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) — freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
@@ -354,7 +354,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## typescript
 
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) — ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
 - [openai/codex-security](https://github.com/openai/codex-security) — OpenAI's Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities. npm: https://www.npmjs.com/package/@openai/codex-security
 - [f/prompts.chat](https://github.com/f/prompts.chat) — f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.
@@ -374,7 +374,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 ## android
 
 - [zeroa234/cs-math-skill-game](https://github.com/zeroa234/cs-math-skill-game) — 计算机大学习！：把计算机专业和它要用的数学做成一次一小课的像素风学习游戏。先猜、再看、再做，亲手当调度器、当置换算法，FSRS 间隔复习，218 个技能的技能树，已有 77 个技能、1630 课互动课。安卓 App、Windows 安装版和离线网页。A pixel-art learning game for CS and its math: bite-sized lessons, hands-on simulators, spaced repetition.
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [ExpTechTW/DPIP](https://github.com/ExpTechTW/DPIP) — Disaster Prevention Information Platform (防災資訊整合平台)
 - [NEO-TAT/tat_flutter](https://github.com/NEO-TAT/tat_flutter) — An App for Taipei Tech students. NTUT Life TAT, convenient, concise, fast, powerful, enrich your NTUT life!
 
@@ -437,7 +437,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 ## html
 
 - [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) — Create beautiful slides on the web using a coding agent's frontend skills
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [thedaviddias/Front-End-Checklist](https://github.com/thedaviddias/Front-End-Checklist) — 🗂 The essential checklist for modern web development, for humans and AI agents
 - [twbs/bootstrap](https://github.com/twbs/bootstrap) — The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.
 
@@ -544,7 +544,6 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [hneemann/Digital](https://github.com/hneemann/Digital) — A digital logic designer and circuit simulator.
 - [free5gc/free5GLabs](https://github.com/free5gc/free5GLabs) — A series of hands-on labs to guide you to build the 5G networks.
 - [NTUT-NPC/shorts](https://github.com/NTUT-NPC/shorts) — 短褲：一個極簡的短網址伺服器
-- [XPRAMT/anime-any-to-24fps](https://github.com/XPRAMT/anime-any-to-24fps) — 移除重複幀，將30幀的動畫還原成24幀
 - [MaxOhn/rosu-pp](https://github.com/MaxOhn/rosu-pp) — PP and star calculation for all osu! gamemodes
 - [tetrio/issues](https://github.com/tetrio/issues) — Report issues and discuss improvements / feature requests around TETR.IO
 - [tantuyutty/tantuyutty](https://github.com/tantuyutty/tantuyutty)

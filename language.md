@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **180** 個公開 Star；資料快照：`2026-12-05 09:26:46 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **179** 個公開 Star；資料快照：`2026-12-06 08:40:03 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -17,7 +17,7 @@
 - [Go（3）](#language-go)
 - [HTML（4）](#language-html)
 - [Java（6）](#language-java)
-- [JavaScript（17）](#language-javascript)
+- [JavaScript（18）](#language-javascript)
 - [Jupyter Notebook（5）](#language-jupyter-notebook)
 - [Kotlin（3）](#language-kotlin)
 - [Lean（1）](#language-lean)
@@ -26,10 +26,9 @@
 - [MDX（3）](#language-mdx)
 - [Others（23）](#language-others)
 - [PHP（3）](#language-php)
-- [PLpgSQL（1）](#language-plpgsql)
 - [PowerShell（1）](#language-powershell)
 - [Processing（1）](#language-processing)
-- [Python（43）](#language-python)
+- [Python（42）](#language-python)
 - [Rust（3）](#language-rust)
 - [Svelte（1）](#language-svelte)
 - [TypeScript（33）](#language-typescript)
@@ -131,6 +130,7 @@
 
 ## JavaScript
 
+- [bschen410/sarya-ecommerce](https://github.com/bschen410/sarya-ecommerce)
 - [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) — Create beautiful slides on the web using a coding agent's frontend skills
 - [gpujs/gpu.js](https://github.com/gpujs/gpu.js) — GPU Accelerated JavaScript
 - [FRC8725/FRC8725-Website-Design-Docs](https://github.com/FRC8725/FRC8725-Website-Design-Docs)
@@ -231,12 +231,6 @@
 - [DenverCoder1/github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) — 🔥 Stay motivated and show off your contribution streak! 🌟 Display your total contributions, current streak, and longest streak on your GitHub profile README
 - [goodjack/uniqlo](https://github.com/goodjack/uniqlo)
 
-<a id="language-plpgsql"></a>
-
-## PLpgSQL
-
-- [bschen410/sarya-ecommerce](https://github.com/bschen410/sarya-ecommerce)
-
 <a id="language-powershell"></a>
 
 ## PowerShell
@@ -282,7 +276,6 @@
 - [YuCheng21/zuvio-rollcall](https://github.com/YuCheng21/zuvio-rollcall) — Zuvio 自動點名程式
 - [XiangxinKong/manhuagui-downloader](https://github.com/XiangxinKong/manhuagui-downloader) — 漫画柜下载器，带图形界面，纯python。已打包exe，可直接运行
 - [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3)
-- [XPRAMT/anime-any-to-24fps](https://github.com/XPRAMT/anime-any-to-24fps) — 移除重複幀，將30幀的動畫還原成24幀
 - [gradio-app/gradio](https://github.com/gradio-app/gradio) — Build and share delightful machine learning apps, all in Python. 🌟 Star to support our work!
 - [MiuLab/Taiwan-LLM](https://github.com/MiuLab/Taiwan-LLM) — Traditional Mandarin LLMs for Taiwan
 - [linyiLYi/bilibot](https://github.com/linyiLYi/bilibot) — A local chatbot fine-tuned by bilibili user comments.
@@ -316,7 +309,7 @@
 ## TypeScript
 
 - [rrweb-io/rrweb](https://github.com/rrweb-io/rrweb) — record and replay the web
-- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything with agents, from app behavior down to native binaries.
+- [morluto/rea](https://github.com/morluto/rea) — Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
 - [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) — ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
 - [LYiHub/Card-master-browser-extension-public](https://github.com/LYiHub/Card-master-browser-extension-public) — 一个卡牌游戏浏览器扩展，可以把各种浏览器脚本、扩展做成可游玩的卡牌，还可以用AI自动生成全新卡牌插件
 - [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) — Interactive roadmaps, guides and other educational content to help developers grow in their careers.
