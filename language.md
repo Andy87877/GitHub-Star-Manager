@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **179** 個公開 Star；資料快照：`2026-12-06 08:40:03 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **180** 個公開 Star；資料快照：`2026-12-07 08:45:20 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -17,7 +17,7 @@
 - [Go（3）](#language-go)
 - [HTML（4）](#language-html)
 - [Java（6）](#language-java)
-- [JavaScript（18）](#language-javascript)
+- [JavaScript（19）](#language-javascript)
 - [Jupyter Notebook（5）](#language-jupyter-notebook)
 - [Kotlin（3）](#language-kotlin)
 - [Lean（1）](#language-lean)
@@ -130,6 +130,7 @@
 
 ## JavaScript
 
+- [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph) — An AI skill that turns books into animated, narrated, interactive web experiences
 - [bschen410/sarya-ecommerce](https://github.com/bschen410/sarya-ecommerce)
 - [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) — Create beautiful slides on the web using a coding agent's frontend skills
 - [gpujs/gpu.js](https://github.com/gpujs/gpu.js) — GPU Accelerated JavaScript

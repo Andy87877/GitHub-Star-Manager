@@ -1,5 +1,32 @@
 [
   {
+    "name": "Papermorph",
+    "owner": "DozenTwelve",
+    "fullName": "DozenTwelve/Papermorph",
+    "url": "https://github.com/DozenTwelve/Papermorph",
+    "description": "An AI skill that turns books into animated, narrated, interactive web experiences",
+    "language": "JavaScript",
+    "topics": [
+      "ai-agents",
+      "ai-education",
+      "animation",
+      "claude",
+      "claude-code",
+      "claude-skills",
+      "edtech",
+      "education",
+      "interactive-textbook",
+      "scorm",
+      "text-to-video"
+    ],
+    "stars": 2790,
+    "forks": 368,
+    "isArchived": false,
+    "createdAt": "2026-10-03T01:38:22Z",
+    "starredAt": "2026-12-06T12:53:33Z",
+    "updatedAt": "2026-12-06T22:36:20Z"
+  },
+  {
     "name": "sarya-ecommerce",
     "owner": "bschen410",
     "fullName": "bschen410/sarya-ecommerce",
@@ -42,12 +69,12 @@
       "prompt-engineering",
       "rag"
     ],
-    "stars": 9127,
-    "forks": 1116,
+    "stars": 9159,
+    "forks": 1122,
     "isArchived": false,
     "createdAt": "2026-05-04T22:18:51Z",
     "starredAt": "2026-12-02T14:53:15Z",
-    "updatedAt": "2026-12-06T00:33:08Z"
+    "updatedAt": "2026-12-07T00:25:54Z"
   },
   {
     "name": "pii-guard",
@@ -83,12 +110,12 @@
     "description": "致力于构建共建共治共享的ecust课程攻略共享库",
     "language": "HTML",
     "topics": [],
-    "stars": 451,
+    "stars": 453,
     "forks": 149,
     "isArchived": false,
     "createdAt": "2019-08-04T09:24:51Z",
     "starredAt": "2026-11-30T09:43:52Z",
-    "updatedAt": "2026-12-02T09:27:08Z"
+    "updatedAt": "2026-12-06T04:15:34Z"
   },
   {
     "name": "frontend-slides",
@@ -109,12 +136,12 @@
       "slides",
       "vibe-coding"
     ],
-    "stars": 33853,
-    "forks": 2566,
+    "stars": 33929,
+    "forks": 2572,
     "isArchived": false,
     "createdAt": "2026-01-28T00:42:34Z",
     "starredAt": "2026-11-29T08:34:40Z",
-    "updatedAt": "2026-12-06T00:18:56Z"
+    "updatedAt": "2026-12-07T00:18:04Z"
   },
   {
     "name": "CLRS",
@@ -182,12 +209,12 @@
       "fullstory",
       "hotjar"
     ],
-    "stars": 20529,
-    "forks": 1761,
+    "stars": 20530,
+    "forks": 1760,
     "isArchived": false,
     "createdAt": "2018-10-06T13:35:55Z",
     "starredAt": "2026-11-13T10:47:10Z",
-    "updatedAt": "2026-12-05T23:22:10Z"
+    "updatedAt": "2026-12-06T14:21:18Z"
   },
   {
     "name": "math",
@@ -197,12 +224,12 @@
     "description": "",
     "language": "Lean",
     "topics": [],
-    "stars": 18952,
-    "forks": 2100,
+    "stars": 19007,
+    "forks": 2102,
     "isArchived": false,
     "createdAt": "2026-10-06T21:47:02Z",
     "starredAt": "2026-10-17T06:20:45Z",
-    "updatedAt": "2026-12-06T00:24:28Z"
+    "updatedAt": "2026-12-07T00:35:06Z"
   },
   {
     "name": "rea",
@@ -233,12 +260,12 @@
       "react",
       "html"
     ],
-    "stars": 490511,
-    "forks": 118479,
+    "stars": 491429,
+    "forks": 118603,
     "isArchived": false,
     "createdAt": "2026-04-14T00:51:32Z",
     "starredAt": "2026-10-14T00:12:42Z",
-    "updatedAt": "2026-12-06T00:39:38Z"
+    "updatedAt": "2026-12-07T00:43:38Z"
   },
   {
     "name": "oh-my-pi",
@@ -264,12 +291,12 @@
       "terminal",
       "tui"
     ],
-    "stars": 40591,
-    "forks": 4751,
+    "stars": 40639,
+    "forks": 4755,
     "isArchived": false,
     "createdAt": "2025-12-31T14:01:28Z",
     "starredAt": "2026-09-23T12:07:03Z",
-    "updatedAt": "2026-12-05T23:58:32Z"
+    "updatedAt": "2026-12-06T23:45:49Z"
   },
   {
     "name": "InfraTech",
@@ -279,12 +306,12 @@
     "description": "分享AI Infra知识&代码练习：PyTorch、vLLM/SGLang、slime/vime框架入门⚡️、性能加速🚀、大模型基础🧠、AI软硬件🔧等",
     "language": "Jupyter Notebook",
     "topics": [],
-    "stars": 4470,
+    "stars": 4471,
     "forks": 439,
     "isArchived": false,
     "createdAt": "2025-11-14T14:27:39Z",
     "starredAt": "2026-09-11T08:23:22Z",
-    "updatedAt": "2026-12-05T07:06:44Z"
+    "updatedAt": "2026-12-06T15:52:45Z"
   },
   {
     "name": "awesome-math",
@@ -300,12 +327,12 @@
       "lecture-notes",
       "list"
     ],
-    "stars": 17177,
-    "forks": 1668,
+    "stars": 17185,
+    "forks": 1669,
     "isArchived": false,
     "createdAt": "2015-09-02T09:42:31Z",
     "starredAt": "2026-09-05T21:37:20Z",
-    "updatedAt": "2026-12-05T15:12:51Z"
+    "updatedAt": "2026-12-07T00:44:28Z"
   },
   {
     "name": "tattoo",
@@ -343,12 +370,12 @@
       "uml",
       "lld"
     ],
-    "stars": 28400,
-    "forks": 6763,
+    "stars": 28416,
+    "forks": 6766,
     "isArchived": false,
     "createdAt": "2023-11-17T10:15:12Z",
     "starredAt": "2026-09-01T10:39:14Z",
-    "updatedAt": "2026-12-06T00:11:58Z"
+    "updatedAt": "2026-12-07T00:09:30Z"
   },
   {
     "name": "awesome-gamedev-agent-skills",
@@ -379,12 +406,12 @@
       "roblox",
       "threejs"
     ],
-    "stars": 13527,
-    "forks": 1431,
+    "stars": 13666,
+    "forks": 1443,
     "isArchived": false,
     "createdAt": "2026-06-24T07:18:39Z",
     "starredAt": "2026-08-30T13:16:43Z",
-    "updatedAt": "2026-12-06T00:35:17Z"
+    "updatedAt": "2026-12-07T00:36:44Z"
   },
   {
     "name": "Card-master-browser-extension-public",
@@ -419,12 +446,12 @@
       "glsl",
       "nodejs"
     ],
-    "stars": 15543,
+    "stars": 15542,
     "forks": 667,
     "isArchived": false,
     "createdAt": "2016-02-09T09:13:37Z",
     "starredAt": "2026-08-29T13:48:13Z",
-    "updatedAt": "2026-12-03T04:58:53Z"
+    "updatedAt": "2026-12-06T02:11:26Z"
   },
   {
     "name": "BreadboardSim",
@@ -483,12 +510,12 @@
       "qa-roadmap",
       "software-architect-roadmap"
     ],
-    "stars": 373360,
-    "forks": 45703,
+    "stars": 373415,
+    "forks": 45774,
     "isArchived": false,
     "createdAt": "2017-03-15T13:45:52Z",
     "starredAt": "2026-08-24T08:23:37Z",
-    "updatedAt": "2026-12-06T00:19:37Z"
+    "updatedAt": "2026-12-07T00:30:17Z"
   },
   {
     "name": "codex",
@@ -498,12 +525,12 @@
     "description": "Lightweight coding agent that runs in your terminal",
     "language": "Rust",
     "topics": [],
-    "stars": 137422,
-    "forks": 21766,
+    "stars": 137476,
+    "forks": 21769,
     "isArchived": false,
     "createdAt": "2025-04-13T05:37:54Z",
     "starredAt": "2026-08-23T12:04:04Z",
-    "updatedAt": "2026-12-05T23:14:19Z"
+    "updatedAt": "2026-12-07T00:42:17Z"
   },
   {
     "name": "GeoLibre",
@@ -524,12 +551,12 @@
       "cesium",
       "mapbox"
     ],
-    "stars": 9226,
-    "forks": 1055,
+    "stars": 9252,
+    "forks": 1065,
     "isArchived": false,
     "createdAt": "2026-05-27T19:34:31Z",
     "starredAt": "2026-08-22T02:17:01Z",
-    "updatedAt": "2026-12-06T00:00:30Z"
+    "updatedAt": "2026-12-06T23:09:30Z"
   },
   {
     "name": "dcim-list",
@@ -583,12 +610,12 @@
       "gan",
       "microsoft-for-beginners"
     ],
-    "stars": 71586,
-    "forks": 13996,
+    "stars": 71626,
+    "forks": 14004,
     "isArchived": false,
     "createdAt": "2021-03-03T16:27:36Z",
     "starredAt": "2026-08-20T16:24:25Z",
-    "updatedAt": "2026-12-05T22:15:58Z"
+    "updatedAt": "2026-12-06T23:59:53Z"
   },
   {
     "name": "ai-agent-book",
@@ -612,12 +639,12 @@
       "rag",
       "reinforcement-learning"
     ],
-    "stars": 60858,
-    "forks": 7172,
+    "stars": 60924,
+    "forks": 7181,
     "isArchived": false,
     "createdAt": "2025-09-09T02:41:44Z",
     "starredAt": "2026-08-20T16:15:36Z",
-    "updatedAt": "2026-12-05T23:08:00Z"
+    "updatedAt": "2026-12-07T00:09:21Z"
   },
   {
     "name": "google-timeline-visualizer",
@@ -682,12 +709,12 @@
       "aisys",
       "dlsys"
     ],
-    "stars": 18246,
-    "forks": 2522,
+    "stars": 18251,
+    "forks": 2521,
     "isArchived": false,
     "createdAt": "2022-09-22T08:57:58Z",
     "starredAt": "2026-07-31T17:10:20Z",
-    "updatedAt": "2026-12-05T14:45:08Z"
+    "updatedAt": "2026-12-06T16:12:03Z"
   },
   {
     "name": "build-your-own-x",
@@ -704,12 +731,12 @@
       "free",
       "awesome-list"
     ],
-    "stars": 567621,
-    "forks": 53027,
+    "stars": 567759,
+    "forks": 53038,
     "isArchived": false,
     "createdAt": "2018-05-09T12:03:18Z",
     "starredAt": "2026-07-29T07:04:18Z",
-    "updatedAt": "2026-12-06T00:35:44Z"
+    "updatedAt": "2026-12-07T00:31:13Z"
   },
   {
     "name": "codex-security",
@@ -735,12 +762,12 @@
       "typescript",
       "vulnerability-scanning"
     ],
-    "stars": 14584,
-    "forks": 1169,
+    "stars": 14596,
+    "forks": 1170,
     "isArchived": false,
     "createdAt": "2026-07-13T22:00:13Z",
     "starredAt": "2026-07-29T06:50:53Z",
-    "updatedAt": "2026-12-05T22:41:53Z"
+    "updatedAt": "2026-12-07T00:06:25Z"
   },
   {
     "name": "robotframework",
@@ -759,12 +786,12 @@
       "rpa",
       "python"
     ],
-    "stars": 12010,
-    "forks": 2593,
+    "stars": 12008,
+    "forks": 2594,
     "isArchived": false,
     "createdAt": "2014-06-27T11:10:38Z",
     "starredAt": "2026-07-03T02:24:37Z",
-    "updatedAt": "2026-12-06T00:21:13Z"
+    "updatedAt": "2026-12-06T06:38:24Z"
   },
   {
     "name": "open-source-cs",
@@ -776,12 +803,12 @@
     "topics": [
       "computer-science"
     ],
-    "stars": 23802,
-    "forks": 3286,
+    "stars": 23814,
+    "forks": 3287,
     "isArchived": false,
     "createdAt": "2019-01-19T04:11:33Z",
     "starredAt": "2026-06-28T15:11:50Z",
-    "updatedAt": "2026-12-05T20:54:52Z"
+    "updatedAt": "2026-12-07T00:41:41Z"
   },
   {
     "name": "jt-live-whisper",
@@ -806,12 +833,12 @@
     "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
     "language": "Others",
     "topics": [],
-    "stars": 238778,
-    "forks": 23711,
+    "stars": 238999,
+    "forks": 23739,
     "isArchived": false,
     "createdAt": "2026-01-27T03:53:13Z",
     "starredAt": "2026-06-18T11:19:22Z",
-    "updatedAt": "2026-12-06T00:26:29Z"
+    "updatedAt": "2026-12-07T00:44:08Z"
   },
   {
     "name": "whisper",
@@ -821,12 +848,12 @@
     "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
     "language": "Python",
     "topics": [],
-    "stars": 114254,
-    "forks": 13839,
+    "stars": 114353,
+    "forks": 13843,
     "isArchived": false,
     "createdAt": "2022-09-16T20:02:54Z",
     "starredAt": "2026-06-17T02:30:07Z",
-    "updatedAt": "2026-12-06T00:23:32Z"
+    "updatedAt": "2026-12-07T00:42:08Z"
   },
   {
     "name": "ticket-platform",
@@ -862,12 +889,12 @@
       "threejs",
       "webgpu"
     ],
-    "stars": 743,
+    "stars": 744,
     "forks": 152,
     "isArchived": false,
     "createdAt": "2026-02-19T11:59:51Z",
     "starredAt": "2026-05-22T12:59:53Z",
-    "updatedAt": "2026-12-05T18:05:59Z"
+    "updatedAt": "2026-12-06T10:20:02Z"
   },
   {
     "name": "Ceylantify-YouTube",
@@ -896,12 +923,12 @@
       "keras-notebooks",
       "keras"
     ],
-    "stars": 2199,
-    "forks": 671,
+    "stars": 2200,
+    "forks": 670,
     "isArchived": false,
     "createdAt": "2017-11-07T14:15:00Z",
     "starredAt": "2026-05-02T06:38:28Z",
-    "updatedAt": "2026-11-30T22:43:30Z"
+    "updatedAt": "2026-12-06T13:14:09Z"
   },
   {
     "name": "darknet",
@@ -925,7 +952,7 @@
       "scaledyolov4"
     ],
     "stars": 22140,
-    "forks": 7818,
+    "forks": 7819,
     "isArchived": false,
     "createdAt": "2016-12-02T11:14:00Z",
     "starredAt": "2026-04-30T10:31:37Z",
@@ -969,12 +996,12 @@
     "description": "An attempt to translate the original Super Mario Bros. for the NES to readable C/C++",
     "language": "C++",
     "topics": [],
-    "stars": 795,
+    "stars": 796,
     "forks": 102,
     "isArchived": false,
     "createdAt": "2014-10-10T03:42:35Z",
     "starredAt": "2026-04-02T10:31:31Z",
-    "updatedAt": "2026-12-04T15:07:40Z"
+    "updatedAt": "2026-12-06T01:27:09Z"
   },
   {
     "name": "Microsoft-Activation-Scripts",
@@ -1001,12 +1028,12 @@
       "powershell",
       "tsforge"
     ],
-    "stars": 202194,
-    "forks": 19043,
+    "stars": 202306,
+    "forks": 19044,
     "isArchived": false,
     "createdAt": "2020-01-12T23:03:34Z",
     "starredAt": "2026-03-11T05:20:43Z",
-    "updatedAt": "2026-12-06T00:36:23Z"
+    "updatedAt": "2026-12-07T00:42:33Z"
   },
   {
     "name": "SuperMarioBros-CSharp-Remake",
@@ -1109,12 +1136,12 @@
       "pixel-art",
       "vscode-extension"
     ],
-    "stars": 10565,
-    "forks": 1790,
+    "stars": 10590,
+    "forks": 1795,
     "isArchived": false,
     "createdAt": "2026-02-08T19:14:11Z",
     "starredAt": "2026-02-26T08:30:10Z",
-    "updatedAt": "2026-12-05T20:10:50Z"
+    "updatedAt": "2026-12-07T00:09:01Z"
   },
   {
     "name": "Apptopia",
@@ -1159,12 +1186,12 @@
       "postgis",
       "ai"
     ],
-    "stars": 115890,
-    "forks": 15134,
+    "stars": 115935,
+    "forks": 15141,
     "isArchived": false,
     "createdAt": "2019-10-12T05:56:49Z",
     "starredAt": "2026-02-10T02:32:55Z",
-    "updatedAt": "2026-12-06T00:04:35Z"
+    "updatedAt": "2026-12-07T00:13:23Z"
   },
   {
     "name": "cuda-course",
@@ -1174,12 +1201,12 @@
     "description": "",
     "language": "Cuda",
     "topics": [],
-    "stars": 4202,
+    "stars": 4204,
     "forks": 720,
     "isArchived": false,
     "createdAt": "2024-07-08T14:20:35Z",
     "starredAt": "2026-02-09T22:19:04Z",
-    "updatedAt": "2026-12-05T22:50:15Z"
+    "updatedAt": "2026-12-06T19:18:43Z"
   },
   {
     "name": "jieba",
@@ -1189,12 +1216,12 @@
     "description": "结巴中文分词",
     "language": "Python",
     "topics": [],
-    "stars": 35266,
-    "forks": 6667,
+    "stars": 35265,
+    "forks": 6666,
     "isArchived": false,
     "createdAt": "2012-09-29T07:52:01Z",
     "starredAt": "2026-02-02T11:26:58Z",
-    "updatedAt": "2026-12-04T10:28:15Z"
+    "updatedAt": "2026-12-06T17:58:18Z"
   },
   {
     "name": "prophet",
@@ -1208,12 +1235,12 @@
       "r",
       "python"
     ],
-    "stars": 20531,
-    "forks": 4659,
+    "stars": 20536,
+    "forks": 4660,
     "isArchived": false,
     "createdAt": "2016-11-16T01:50:08Z",
     "starredAt": "2026-01-29T09:00:39Z",
-    "updatedAt": "2026-12-05T23:02:20Z"
+    "updatedAt": "2026-12-06T18:59:37Z"
   },
   {
     "name": "openclaw",
@@ -1231,12 +1258,12 @@
       "molty",
       "openclaw"
     ],
-    "stars": 395699,
-    "forks": 83097,
+    "stars": 395742,
+    "forks": 83099,
     "isArchived": false,
     "createdAt": "2025-11-24T10:16:47Z",
     "starredAt": "2026-01-28T12:53:17Z",
-    "updatedAt": "2026-12-06T00:38:05Z"
+    "updatedAt": "2026-12-07T00:43:29Z"
   },
   {
     "name": "tickets",
@@ -1275,7 +1302,7 @@
     "isArchived": false,
     "createdAt": "2026-01-08T12:29:35Z",
     "starredAt": "2026-01-22T13:44:36Z",
-    "updatedAt": "2026-12-05T09:48:35Z"
+    "updatedAt": "2026-12-06T22:21:23Z"
   },
   {
     "name": "HelloGitHub",
@@ -1290,12 +1317,12 @@
       "python",
       "awesome"
     ],
-    "stars": 193201,
-    "forks": 13478,
+    "stars": 193426,
+    "forks": 13479,
     "isArchived": false,
     "createdAt": "2016-05-04T06:24:11Z",
     "starredAt": "2026-01-22T05:00:57Z",
-    "updatedAt": "2026-12-06T00:20:35Z"
+    "updatedAt": "2026-12-07T00:43:13Z"
   },
   {
     "name": "pik_tool",
@@ -1370,12 +1397,12 @@
       "canvas",
       "hacktoberfest"
     ],
-    "stars": 136955,
-    "forks": 16496,
+    "stars": 137009,
+    "forks": 16509,
     "isArchived": false,
     "createdAt": "2020-01-02T01:04:43Z",
     "starredAt": "2025-11-16T15:42:03Z",
-    "updatedAt": "2026-12-06T00:33:09Z"
+    "updatedAt": "2026-12-07T00:16:25Z"
   },
   {
     "name": "NTUT-iSchoolMate",
@@ -1433,12 +1460,12 @@
       "payloads",
       "hacktoberfest"
     ],
-    "stars": 83236,
-    "forks": 17651,
+    "stars": 83257,
+    "forks": 17657,
     "isArchived": false,
     "createdAt": "2016-10-18T07:29:07Z",
     "starredAt": "2025-09-22T12:39:36Z",
-    "updatedAt": "2026-12-05T21:54:09Z"
+    "updatedAt": "2026-12-06T22:43:45Z"
   },
   {
     "name": "dify",
@@ -1468,12 +1495,12 @@
       "skills",
       "deepseek"
     ],
-    "stars": 162476,
-    "forks": 25664,
+    "stars": 162529,
+    "forks": 25677,
     "isArchived": false,
     "createdAt": "2023-04-12T07:40:24Z",
     "starredAt": "2025-09-18T03:21:31Z",
-    "updatedAt": "2026-12-05T23:50:32Z"
+    "updatedAt": "2026-12-07T00:29:26Z"
   },
   {
     "name": "index-tts",
@@ -1491,12 +1518,12 @@
       "voice-clone",
       "zero-shot-tts"
     ],
-    "stars": 25447,
-    "forks": 2967,
+    "stars": 25469,
+    "forks": 2971,
     "isArchived": false,
     "createdAt": "2025-02-06T04:08:05Z",
     "starredAt": "2025-09-14T15:21:24Z",
-    "updatedAt": "2026-12-05T23:52:07Z"
+    "updatedAt": "2026-12-06T21:51:55Z"
   },
   {
     "name": "googletest",
@@ -1506,12 +1533,12 @@
     "description": "GoogleTest - Google Testing and Mocking Framework",
     "language": "C++",
     "topics": [],
-    "stars": 39829,
+    "stars": 39831,
     "forks": 11027,
     "isArchived": false,
     "createdAt": "2015-07-28T15:07:53Z",
     "starredAt": "2025-09-08T03:19:46Z",
-    "updatedAt": "2026-12-05T23:12:40Z"
+    "updatedAt": "2026-12-07T00:33:38Z"
   },
   {
     "name": "awesome-nano-banana",
@@ -1528,12 +1555,12 @@
       "grok",
       "nano-banana"
     ],
-    "stars": 8781,
-    "forks": 889,
+    "stars": 8780,
+    "forks": 888,
     "isArchived": false,
     "createdAt": "2025-08-30T06:30:46Z",
     "starredAt": "2025-09-03T19:02:43Z",
-    "updatedAt": "2026-12-02T10:42:15Z"
+    "updatedAt": "2026-12-06T14:10:10Z"
   },
   {
     "name": "short-link-tracker",
@@ -1569,12 +1596,12 @@
       "offline-first",
       "privacy"
     ],
-    "stars": 1458,
+    "stars": 1460,
     "forks": 86,
     "isArchived": false,
     "createdAt": "2023-08-05T04:01:03Z",
     "starredAt": "2025-08-18T10:18:55Z",
-    "updatedAt": "2026-12-05T23:01:49Z"
+    "updatedAt": "2026-12-06T12:06:50Z"
   },
   {
     "name": "github-breakout",
@@ -1613,12 +1640,12 @@
       "prompt",
       "vscode-extension"
     ],
-    "stars": 4967,
+    "stars": 4968,
     "forks": 255,
     "isArchived": false,
     "createdAt": "2024-11-29T07:43:56Z",
     "starredAt": "2025-08-16T07:05:19Z",
-    "updatedAt": "2026-12-05T23:00:15Z"
+    "updatedAt": "2026-12-06T15:26:37Z"
   },
   {
     "name": "snippai",
@@ -1655,12 +1682,12 @@
       "codex",
       "grok-cli"
     ],
-    "stars": 18556,
-    "forks": 2039,
+    "stars": 18563,
+    "forks": 2041,
     "isArchived": false,
     "createdAt": "2025-04-30T06:01:29Z",
     "starredAt": "2025-08-14T18:06:14Z",
-    "updatedAt": "2026-12-05T21:18:21Z"
+    "updatedAt": "2026-12-06T21:19:13Z"
   },
   {
     "name": "free-for-dev",
@@ -1673,12 +1700,12 @@
       "free-for-developers",
       "awesome-list"
     ],
-    "stars": 144877,
-    "forks": 15693,
+    "stars": 144970,
+    "forks": 15708,
     "isArchived": false,
     "createdAt": "2015-03-18T21:06:26Z",
     "starredAt": "2025-08-13T15:43:14Z",
-    "updatedAt": "2026-12-06T00:24:51Z"
+    "updatedAt": "2026-12-07T00:09:06Z"
   },
   {
     "name": "awesome-python",
@@ -1695,12 +1722,12 @@
       "python-tools",
       "awesome-list"
     ],
-    "stars": 338179,
-    "forks": 29195,
+    "stars": 338404,
+    "forks": 29194,
     "isArchived": false,
     "createdAt": "2014-06-27T21:00:06Z",
     "starredAt": "2025-08-12T03:22:36Z",
-    "updatedAt": "2026-12-06T00:20:08Z"
+    "updatedAt": "2026-12-07T00:43:42Z"
   },
   {
     "name": "vibesort",
@@ -1734,12 +1761,12 @@
       "awesome",
       "custom-agents"
     ],
-    "stars": 41857,
-    "forks": 5503,
+    "stars": 41890,
+    "forks": 5517,
     "isArchived": false,
     "createdAt": "2025-06-11T16:57:39Z",
     "starredAt": "2025-08-10T08:13:45Z",
-    "updatedAt": "2026-12-05T23:46:23Z"
+    "updatedAt": "2026-12-07T00:40:15Z"
   },
   {
     "name": "mcp-chrome",
@@ -1750,11 +1777,11 @@
     "language": "TypeScript",
     "topics": [],
     "stars": 12573,
-    "forks": 1157,
+    "forks": 1155,
     "isArchived": false,
     "createdAt": "2025-06-09T09:07:06Z",
     "starredAt": "2025-08-09T18:12:35Z",
-    "updatedAt": "2026-12-05T07:55:56Z"
+    "updatedAt": "2026-12-06T06:05:32Z"
   },
   {
     "name": "lightway",
@@ -1798,12 +1825,12 @@
       "ai-agents",
       "rules"
     ],
-    "stars": 74936,
+    "stars": 74946,
     "forks": 6773,
     "isArchived": false,
     "createdAt": "2017-10-16T10:12:36Z",
     "starredAt": "2025-08-09T04:29:47Z",
-    "updatedAt": "2026-12-05T23:12:25Z"
+    "updatedAt": "2026-12-06T23:43:41Z"
   },
   {
     "name": "hardtime.nvim",
@@ -1856,12 +1883,12 @@
     "description": "gpt-oss-120b and gpt-oss-20b are two open-weight language models by OpenAI",
     "language": "Python",
     "topics": [],
-    "stars": 20589,
-    "forks": 2209,
+    "stars": 20590,
+    "forks": 2210,
     "isArchived": false,
     "createdAt": "2025-06-23T16:43:33Z",
     "starredAt": "2025-08-06T19:38:43Z",
-    "updatedAt": "2026-12-05T12:12:13Z"
+    "updatedAt": "2026-12-06T04:41:01Z"
   },
   {
     "name": "vscode-copilot-release",
@@ -1877,12 +1904,12 @@
       "copilot-x",
       "vscode"
     ],
-    "stars": 1018,
+    "stars": 1017,
     "forks": 147,
     "isArchived": true,
     "createdAt": "2023-04-18T18:01:01Z",
     "starredAt": "2025-08-06T13:28:05Z",
-    "updatedAt": "2026-11-22T07:51:21Z"
+    "updatedAt": "2026-12-06T14:09:54Z"
   },
   {
     "name": "userscripts",
@@ -1926,12 +1953,12 @@
       "mcp",
       "mcp-server"
     ],
-    "stars": 35002,
-    "forks": 5481,
+    "stars": 35028,
+    "forks": 5494,
     "isArchived": false,
     "createdAt": "2025-03-04T16:42:04Z",
     "starredAt": "2025-07-27T06:31:11Z",
-    "updatedAt": "2026-12-06T00:28:11Z"
+    "updatedAt": "2026-12-06T23:43:07Z"
   },
   {
     "name": "dataease",
@@ -1950,12 +1977,12 @@
       "echarts",
       "kettle"
     ],
-    "stars": 24765,
-    "forks": 4257,
+    "stars": 24767,
+    "forks": 4258,
     "isArchived": false,
     "createdAt": "2021-02-02T04:10:21Z",
     "starredAt": "2025-07-27T02:29:19Z",
-    "updatedAt": "2026-12-06T00:33:44Z"
+    "updatedAt": "2026-12-06T15:22:30Z"
   },
   {
     "name": "rebas.tw-open-data",
@@ -1965,12 +1992,12 @@
     "description": "台灣棒球進階資料庫｜原始數據共享計劃",
     "language": "Others",
     "topics": [],
-    "stars": 71,
+    "stars": 72,
     "forks": 0,
     "isArchived": false,
     "createdAt": "2024-07-03T08:44:11Z",
     "starredAt": "2025-07-24T15:51:46Z",
-    "updatedAt": "2026-11-17T12:39:28Z"
+    "updatedAt": "2026-12-06T09:49:12Z"
   },
   {
     "name": "2025",
@@ -1995,12 +2022,12 @@
     "description": "Model Context Protocol Reference Servers",
     "language": "TypeScript",
     "topics": [],
-    "stars": 92566,
-    "forks": 12037,
+    "stars": 92604,
+    "forks": 12039,
     "isArchived": false,
     "createdAt": "2024-11-19T01:10:17Z",
     "starredAt": "2025-07-22T03:36:46Z",
-    "updatedAt": "2026-12-05T23:53:13Z"
+    "updatedAt": "2026-12-06T23:43:31Z"
   },
   {
     "name": "context-engineering-intro-zh",
@@ -2025,12 +2052,12 @@
     "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
     "language": "TypeScript",
     "topics": [],
-    "stars": 158236,
-    "forks": 25197,
+    "stars": 158348,
+    "forks": 25209,
     "isArchived": false,
     "createdAt": "2025-02-22T17:41:21Z",
     "starredAt": "2025-07-09T04:31:40Z",
-    "updatedAt": "2026-12-06T00:11:42Z"
+    "updatedAt": "2026-12-07T00:42:32Z"
   },
   {
     "name": "TicketPlatform",
@@ -2061,12 +2088,12 @@
       "markdown",
       "hacktoberfest"
     ],
-    "stars": 5558,
-    "forks": 17674,
+    "stars": 5562,
+    "forks": 17686,
     "isArchived": false,
     "createdAt": "2020-09-03T20:29:26Z",
     "starredAt": "2025-06-18T08:01:41Z",
-    "updatedAt": "2026-12-05T05:13:54Z"
+    "updatedAt": "2026-12-06T21:31:33Z"
   },
   {
     "name": "generative_agents",
@@ -2076,12 +2103,12 @@
     "description": "Generative Agents: Interactive Simulacra of Human Behavior",
     "language": "Others",
     "topics": [],
-    "stars": 22456,
+    "stars": 22460,
     "forks": 3138,
     "isArchived": false,
     "createdAt": "2023-07-23T08:26:49Z",
     "starredAt": "2025-06-07T06:03:49Z",
-    "updatedAt": "2026-12-06T00:38:51Z"
+    "updatedAt": "2026-12-06T20:25:12Z"
   },
   {
     "name": "mad-professor-public",
@@ -2091,12 +2118,12 @@
     "description": "An AI companion for reading papers.",
     "language": "JavaScript",
     "topics": [],
-    "stars": 1603,
+    "stars": 1602,
     "forks": 192,
     "isArchived": false,
     "createdAt": "2025-04-18T11:37:57Z",
     "starredAt": "2025-05-03T14:30:15Z",
-    "updatedAt": "2026-11-21T10:10:55Z"
+    "updatedAt": "2026-12-06T08:41:25Z"
   },
   {
     "name": "MyBudgetApp",
@@ -2270,12 +2297,12 @@
       "awesome",
       "deepseek"
     ],
-    "stars": 40133,
-    "forks": 4384,
+    "stars": 40138,
+    "forks": 4385,
     "isArchived": false,
     "createdAt": "2024-01-11T02:43:17Z",
     "starredAt": "2025-02-03T11:30:11Z",
-    "updatedAt": "2026-12-05T23:03:53Z"
+    "updatedAt": "2026-12-06T23:28:30Z"
   },
   {
     "name": "DeepSeek-V3",
@@ -2285,12 +2312,12 @@
     "description": "",
     "language": "Python",
     "topics": [],
-    "stars": 104973,
-    "forks": 16740,
+    "stars": 104979,
+    "forks": 16742,
     "isArchived": false,
     "createdAt": "2024-12-26T09:52:40Z",
     "starredAt": "2025-02-03T09:26:25Z",
-    "updatedAt": "2026-12-05T23:03:46Z"
+    "updatedAt": "2026-12-07T00:03:11Z"
   },
   {
     "name": "TREM-Lite",
@@ -2343,12 +2370,12 @@
       "education",
       "logic"
     ],
-    "stars": 6215,
-    "forks": 628,
+    "stars": 6217,
+    "forks": 629,
     "isArchived": false,
     "createdAt": "2016-06-28T17:40:16Z",
     "starredAt": "2024-12-14T07:21:34Z",
-    "updatedAt": "2026-12-05T13:11:09Z"
+    "updatedAt": "2026-12-06T06:56:50Z"
   },
   {
     "name": "chinese-copywriting-guidelines",
@@ -2368,12 +2395,12 @@
       "documentation",
       "leancloud"
     ],
-    "stars": 15872,
+    "stars": 15875,
     "forks": 1830,
     "isArchived": false,
     "createdAt": "2014-03-17T08:27:16Z",
     "starredAt": "2024-11-21T16:15:48Z",
-    "updatedAt": "2026-12-05T15:40:25Z"
+    "updatedAt": "2026-12-06T16:00:55Z"
   },
   {
     "name": "github-readme-streak-stats",
@@ -2396,12 +2423,12 @@
       "hacktoberfest",
       "php"
     ],
-    "stars": 7217,
-    "forks": 1821,
+    "stars": 7219,
+    "forks": 1822,
     "isArchived": false,
     "createdAt": "2020-10-25T03:44:54Z",
     "starredAt": "2024-11-16T16:52:38Z",
-    "updatedAt": "2026-12-04T16:43:31Z"
+    "updatedAt": "2026-12-06T18:26:55Z"
   },
   {
     "name": "DPIP",
@@ -2496,12 +2523,12 @@
       "readme-stats",
       "hacktoberfest"
     ],
-    "stars": 3712,
+    "stars": 3713,
     "forks": 522,
     "isArchived": false,
     "createdAt": "2020-09-01T18:19:20Z",
     "starredAt": "2024-08-03T03:29:58Z",
-    "updatedAt": "2026-12-05T23:10:05Z"
+    "updatedAt": "2026-12-06T18:26:52Z"
   },
   {
     "name": "ntut-course-web",
@@ -2559,12 +2586,12 @@
       "python-notebook",
       "deploy"
     ],
-    "stars": 44251,
-    "forks": 3709,
+    "stars": 44258,
+    "forks": 3708,
     "isArchived": false,
     "createdAt": "2018-12-19T08:24:04Z",
     "starredAt": "2024-06-07T09:06:14Z",
-    "updatedAt": "2026-12-05T22:14:13Z"
+    "updatedAt": "2026-12-07T00:42:35Z"
   },
   {
     "name": "issues",
@@ -2616,12 +2643,12 @@
       "traditional-mandarin",
       "twllm"
     ],
-    "stars": 1426,
-    "forks": 118,
+    "stars": 1425,
+    "forks": 117,
     "isArchived": false,
     "createdAt": "2023-08-10T16:05:51Z",
     "starredAt": "2024-05-17T01:58:20Z",
-    "updatedAt": "2026-12-02T04:58:00Z"
+    "updatedAt": "2026-12-06T08:41:22Z"
   },
   {
     "name": "bilibot",
@@ -2631,12 +2658,12 @@
     "description": "A local chatbot fine-tuned by bilibili user comments.",
     "language": "Python",
     "topics": [],
-    "stars": 3123,
-    "forks": 365,
+    "stars": 3122,
+    "forks": 366,
     "isArchived": false,
     "createdAt": "2024-05-06T09:02:52Z",
     "starredAt": "2024-05-14T10:25:45Z",
-    "updatedAt": "2026-11-25T23:25:19Z"
+    "updatedAt": "2026-12-06T08:56:40Z"
   },
   {
     "name": "linux",
@@ -2646,12 +2673,12 @@
     "description": "Linux kernel source tree",
     "language": "C",
     "topics": [],
-    "stars": 257254,
-    "forks": 67093,
+    "stars": 257548,
+    "forks": 67170,
     "isArchived": false,
     "createdAt": "2011-09-04T22:48:12Z",
     "starredAt": "2024-05-14T03:33:31Z",
-    "updatedAt": "2026-12-05T23:25:16Z"
+    "updatedAt": "2026-12-07T00:03:03Z"
   },
   {
     "name": "arduino-songs",
@@ -2683,12 +2710,12 @@
       "voice-cloneai",
       "voice-cloning"
     ],
-    "stars": 64419,
-    "forks": 6831,
+    "stars": 64440,
+    "forks": 6832,
     "isArchived": false,
     "createdAt": "2024-01-14T18:05:21Z",
     "starredAt": "2024-04-13T02:01:25Z",
-    "updatedAt": "2026-12-06T00:39:50Z"
+    "updatedAt": "2026-12-07T00:00:33Z"
   },
   {
     "name": "TREM-tauri",
@@ -2806,12 +2833,12 @@
       "community",
       "freecodecamp"
     ],
-    "stars": 459951,
-    "forks": 47377,
+    "stars": 459992,
+    "forks": 47382,
     "isArchived": false,
     "createdAt": "2014-12-24T17:49:19Z",
     "starredAt": "2024-03-21T07:09:39Z",
-    "updatedAt": "2026-12-06T00:38:33Z"
+    "updatedAt": "2026-12-07T00:33:48Z"
   },
   {
     "name": "uniqlo",
@@ -2850,12 +2877,12 @@
       "adblock",
       "spotx"
     ],
-    "stars": 23686,
-    "forks": 1176,
+    "stars": 23705,
+    "forks": 1177,
     "isArchived": false,
     "createdAt": "2021-08-11T18:01:20Z",
     "starredAt": "2023-12-02T16:20:56Z",
-    "updatedAt": "2026-12-05T23:37:46Z"
+    "updatedAt": "2026-12-06T21:32:41Z"
   },
   {
     "name": "2023-Robot",
@@ -2887,12 +2914,12 @@
       "gpt-4",
       "gpt-3-5"
     ],
-    "stars": 13507,
+    "stars": 13520,
     "forks": 1382,
     "isArchived": false,
     "createdAt": "2023-02-15T09:48:18Z",
     "starredAt": "2023-03-17T14:55:26Z",
-    "updatedAt": "2026-12-06T00:01:26Z"
+    "updatedAt": "2026-12-07T00:21:05Z"
   },
   {
     "name": "prompts.chat",
@@ -2921,12 +2948,12 @@
       "typescript",
       "prompts-chat"
     ],
-    "stars": 179318,
-    "forks": 22798,
+    "stars": 179369,
+    "forks": 22804,
     "isArchived": false,
     "createdAt": "2022-12-05T13:54:13Z",
     "starredAt": "2023-02-25T14:23:45Z",
-    "updatedAt": "2026-12-06T00:27:53Z"
+    "updatedAt": "2026-12-07T00:39:08Z"
   },
   {
     "name": "-Prototype-AIVTuber",
@@ -2969,12 +2996,12 @@
       "monkeytype",
       "typingtest"
     ],
-    "stars": 21139,
+    "stars": 21143,
     "forks": 3460,
     "isArchived": false,
     "createdAt": "2020-05-14T17:41:09Z",
     "starredAt": "2022-11-19T06:02:05Z",
-    "updatedAt": "2026-12-05T22:39:23Z"
+    "updatedAt": "2026-12-06T17:14:29Z"
   },
   {
     "name": "review-heatmap",
@@ -2987,12 +3014,12 @@
       "anki",
       "anki-addon"
     ],
-    "stars": 1317,
+    "stars": 1318,
     "forks": 105,
     "isArchived": false,
     "createdAt": "2017-01-07T17:22:37Z",
     "starredAt": "2022-11-18T13:44:19Z",
-    "updatedAt": "2026-12-04T03:02:14Z"
+    "updatedAt": "2026-12-06T13:11:31Z"
   },
   {
     "name": "covid-19-data",
@@ -3063,12 +3090,12 @@
       "translation",
       "stfw"
     ],
-    "stars": 36172,
-    "forks": 5814,
+    "stars": 36174,
+    "forks": 5815,
     "isArchived": false,
     "createdAt": "2015-03-28T16:52:40Z",
     "starredAt": "2022-09-28T15:03:22Z",
-    "updatedAt": "2026-12-05T16:06:47Z"
+    "updatedAt": "2026-12-06T08:45:26Z"
   },
   {
     "name": "github-profile-achievements",
@@ -3107,12 +3134,12 @@
       "github-api",
       "github-wrapped"
     ],
-    "stars": 15913,
+    "stars": 15912,
     "forks": 117,
     "isArchived": true,
     "createdAt": "2020-12-18T03:35:34Z",
     "starredAt": "2022-09-24T05:50:26Z",
-    "updatedAt": "2026-12-05T18:40:09Z"
+    "updatedAt": "2026-12-06T14:05:19Z"
   },
   {
     "name": "TREM-electron",
@@ -3128,7 +3155,7 @@
       "electron"
     ],
     "stars": 116,
-    "forks": 24,
+    "forks": 23,
     "isArchived": true,
     "createdAt": "2022-05-18T06:59:19Z",
     "starredAt": "2022-09-21T13:53:05Z",
@@ -3182,12 +3209,12 @@
       "dislikes-count",
       "dislike-button"
     ],
-    "stars": 13879,
+    "stars": 13880,
     "forks": 644,
     "isArchived": false,
     "createdAt": "2021-11-15T00:40:50Z",
     "starredAt": "2022-09-10T08:53:26Z",
-    "updatedAt": "2026-12-05T03:08:38Z"
+    "updatedAt": "2026-12-06T23:37:05Z"
   },
   {
     "name": "TW-Security-and-CTF-Resource",
@@ -3393,12 +3420,12 @@
       "css-framework",
       "sass"
     ],
-    "stars": 175142,
-    "forks": 79012,
+    "stars": 175144,
+    "forks": 79069,
     "isArchived": false,
     "createdAt": "2011-07-29T21:19:00Z",
     "starredAt": "2022-06-16T12:59:58Z",
-    "updatedAt": "2026-12-05T23:34:54Z"
+    "updatedAt": "2026-12-06T22:36:40Z"
   },
   {
     "name": "ARDU-swerve",
@@ -3431,12 +3458,12 @@
       "markdown",
       "hacktoberfest"
     ],
-    "stars": 24498,
-    "forks": 8411,
+    "stars": 24501,
+    "forks": 8410,
     "isArchived": false,
     "createdAt": "2020-07-15T11:20:48Z",
     "starredAt": "2022-06-09T11:27:12Z",
-    "updatedAt": "2026-12-06T00:03:09Z"
+    "updatedAt": "2026-12-06T19:34:08Z"
   },
   {
     "name": "sql-generator",
@@ -3472,7 +3499,7 @@
     "isArchived": false,
     "createdAt": "2022-05-12T08:05:38Z",
     "starredAt": "2022-06-08T16:17:54Z",
-    "updatedAt": "2026-12-02T10:59:50Z"
+    "updatedAt": "2026-12-06T23:00:30Z"
   },
   {
     "name": "ChatTriggers",
@@ -3534,12 +3561,12 @@
     "description": "Documentation for GitHub Copilot",
     "language": "Others",
     "topics": [],
-    "stars": 23137,
+    "stars": 23136,
     "forks": 2347,
     "isArchived": true,
     "createdAt": "2021-10-23T16:07:04Z",
     "starredAt": "2022-04-30T11:45:15Z",
-    "updatedAt": "2026-12-05T22:22:12Z"
+    "updatedAt": "2026-12-06T18:33:43Z"
   },
   {
     "name": "github-readme-activity-graph",
@@ -3558,12 +3585,12 @@
       "hacktoberfest2021",
       "hacktoberfest"
     ],
-    "stars": 2364,
+    "stars": 2366,
     "forks": 1485,
     "isArchived": false,
     "createdAt": "2020-11-10T11:21:45Z",
     "starredAt": "2022-04-26T01:26:27Z",
-    "updatedAt": "2026-12-04T18:39:25Z"
+    "updatedAt": "2026-12-06T18:26:58Z"
   },
   {
     "name": "social-distancing-android",
@@ -3595,12 +3622,12 @@
       "100joursdecode",
       "habit-tracking"
     ],
-    "stars": 7017,
-    "forks": 11501,
+    "stars": 7016,
+    "forks": 11499,
     "isArchived": false,
     "createdAt": "2016-06-22T02:25:16Z",
     "starredAt": "2022-04-09T02:02:36Z",
-    "updatedAt": "2026-12-04T13:21:47Z"
+    "updatedAt": "2026-12-06T13:52:11Z"
   },
   {
     "name": "awesome-cs-training",

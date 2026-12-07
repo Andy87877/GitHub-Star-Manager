@@ -1,50 +1,50 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-06T00:40:03+00:00",
-  "formattedUpdatedAt": "2026-12-06 08:40:03 (UTC+8)",
-  "repositoryCount": 179,
-  "previousRepositoryCount": 180,
-  "deltaCount": -1,
-  "formattedDelta": "-1",
+  "generatedAt": "2026-12-07T00:45:20+00:00",
+  "formattedUpdatedAt": "2026-12-07 08:45:20 (UTC+8)",
+  "repositoryCount": 180,
+  "previousRepositoryCount": 179,
+  "deltaCount": 1,
+  "formattedDelta": "+1",
   "source": "GitHub GraphQL API",
   "isLiveSnapshot": true,
-  "totalTopicCount": 612,
+  "totalTopicCount": 618,
   "focusedTopicCount": 30,
-  "otherRepositoryCount": 105,
+  "otherRepositoryCount": 104,
   "topicMinimumRepositoryCount": 2,
   "topicMaximumCategories": 30,
   "topicOtherCategory": "other",
   "analytics": {
-    "totalCount": 179,
-    "totalStars": 6428183,
-    "totalForks": 994059,
+    "totalCount": 180,
+    "totalStars": 6434636,
+    "totalForks": 994998,
     "archivedCount": 10,
-    "activeCount": 169,
+    "activeCount": 170,
     "languageBreakdown": {
       "Python": {
         "count": 42,
-        "percentage": 23.5
+        "percentage": 23.3
       },
       "TypeScript": {
         "count": 33,
-        "percentage": 18.4
+        "percentage": 18.3
       },
       "Others": {
         "count": 23,
         "percentage": 12.8
       },
       "JavaScript": {
-        "count": 18,
-        "percentage": 10.1
+        "count": 19,
+        "percentage": 10.6
       },
       "C++": {
         "count": 8,
-        "percentage": 4.5
+        "percentage": 4.4
       },
       "Java": {
         "count": 6,
-        "percentage": 3.4
+        "percentage": 3.3
       },
       "Jupyter Notebook": {
         "count": 5,
@@ -161,6 +161,10 @@
         "count": 7
       },
       {
+        "topic": "claude-code",
+        "count": 7
+      },
+      {
         "topic": "javascript",
         "count": 7
       },
@@ -169,11 +173,11 @@
         "count": 7
       },
       {
-        "topic": "awesome",
+        "topic": "ai-agents",
         "count": 6
       },
       {
-        "topic": "claude-code",
+        "topic": "awesome",
         "count": 6
       },
       {
@@ -189,11 +193,7 @@
         "count": 6
       },
       {
-        "topic": "ai-agents",
-        "count": 5
-      },
-      {
-        "topic": "nodejs",
+        "topic": "claude",
         "count": 5
       }
     ],
@@ -202,7 +202,7 @@
       "2023": 5,
       "2024": 26,
       "2025": 51,
-      "2026": 64
+      "2026": 65
     },
     "createdByYear": {
       "2011": 3,
@@ -220,7 +220,7 @@
       "2023": 14,
       "2024": 24,
       "2025": 29,
-      "2026": 23
+      "2026": 24
     }
   }
 }
