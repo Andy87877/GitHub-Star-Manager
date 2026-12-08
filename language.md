@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **180** 個公開 Star；資料快照：`2026-12-07 08:45:20 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **181** 個公開 Star；資料快照：`2026-12-08 14:17:41 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -30,6 +30,7 @@
 - [Processing（1）](#language-processing)
 - [Python（42）](#language-python)
 - [Rust（3）](#language-rust)
+- [Shell（1）](#language-shell)
 - [Svelte（1）](#language-svelte)
 - [TypeScript（33）](#language-typescript)
 - [Verilog（1）](#language-verilog)
@@ -298,6 +299,12 @@
 - [openai/codex](https://github.com/openai/codex) — Lightweight coding agent that runs in your terminal
 - [expressvpn/lightway](https://github.com/expressvpn/lightway) — Lightway Rust Open Source Workspace
 - [MaxOhn/rosu-pp](https://github.com/MaxOhn/rosu-pp) — PP and star calculation for all osu! gamemodes
+
+<a id="language-shell"></a>
+
+## Shell
+
+- [mattpocock/skills](https://github.com/mattpocock/skills) — Skills for Real Engineers. Straight from my .agents directory.
 
 <a id="language-svelte"></a>
 
