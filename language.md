@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **181** 個公開 Star；資料快照：`2026-12-12 17:58:08 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **182** 個公開 Star；資料快照：`2026-12-13 15:46:49 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -20,7 +20,7 @@
 - [JavaScript（19）](#language-javascript)
 - [Jupyter Notebook（5）](#language-jupyter-notebook)
 - [Kotlin（3）](#language-kotlin)
-- [Lean（1）](#language-lean)
+- [Lean（2）](#language-lean)
 - [Lua（1）](#language-lua)
 - [Markdown（3）](#language-markdown)
 - [MDX（3）](#language-mdx)
@@ -173,6 +173,7 @@
 
 ## Lean
 
+- [madeyexz/taiwan-law-lean](https://github.com/madeyexz/taiwan-law-lean) — Taiwan's Constitution, its amendments and 813 J.Y. Interpretations in Lean 4, plus 868 faults in Taiwan's statutes: found by a script, confirmed by an AI reading, each proved in Lean from the raw text
 - [openai/math](https://github.com/openai/math)
 
 <a id="language-lua"></a>

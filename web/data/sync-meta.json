@@ -1,42 +1,42 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-12T09:58:08+00:00",
-  "formattedUpdatedAt": "2026-12-12 17:58:08 (UTC+8)",
-  "repositoryCount": 181,
+  "generatedAt": "2026-12-13T07:46:49+00:00",
+  "formattedUpdatedAt": "2026-12-13 15:46:49 (UTC+8)",
+  "repositoryCount": 182,
   "previousRepositoryCount": 181,
-  "deltaCount": 0,
-  "formattedDelta": "0",
+  "deltaCount": 1,
+  "formattedDelta": "+1",
   "source": "GitHub GraphQL API",
   "isLiveSnapshot": true,
   "totalTopicCount": 618,
   "focusedTopicCount": 30,
-  "otherRepositoryCount": 105,
+  "otherRepositoryCount": 106,
   "topicMinimumRepositoryCount": 2,
   "topicMaximumCategories": 30,
   "topicOtherCategory": "other",
   "analytics": {
-    "totalCount": 181,
-    "totalStars": 6799603,
-    "totalForks": 1025434,
+    "totalCount": 182,
+    "totalStars": 6804009,
+    "totalForks": 1026137,
     "archivedCount": 10,
-    "activeCount": 171,
+    "activeCount": 172,
     "languageBreakdown": {
       "Python": {
         "count": 42,
-        "percentage": 23.2
+        "percentage": 23.1
       },
       "TypeScript": {
         "count": 33,
-        "percentage": 18.2
+        "percentage": 18.1
       },
       "Others": {
         "count": 23,
-        "percentage": 12.7
+        "percentage": 12.6
       },
       "JavaScript": {
         "count": 19,
-        "percentage": 10.5
+        "percentage": 10.4
       },
       "C++": {
         "count": 8,
@@ -48,7 +48,7 @@
       },
       "Jupyter Notebook": {
         "count": 5,
-        "percentage": 2.8
+        "percentage": 2.7
       },
       "Dart": {
         "count": 4,
@@ -60,83 +60,83 @@
       },
       "C#": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "Go": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "Kotlin": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "MDX": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "Markdown": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "PHP": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "Rust": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "Vue": {
         "count": 3,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       "C": {
         "count": 2,
         "percentage": 1.1
       },
+      "Lean": {
+        "count": 2,
+        "percentage": 1.1
+      },
       "Astro": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Batchfile": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "CMake": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Cuda": {
         "count": 1,
-        "percentage": 0.6
-      },
-      "Lean": {
-        "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Lua": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "PowerShell": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Processing": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Shell": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Svelte": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       },
       "Verilog": {
         "count": 1,
-        "percentage": 0.6
+        "percentage": 0.5
       }
     },
     "topTopics": [
@@ -206,7 +206,7 @@
       "2023": 5,
       "2024": 26,
       "2025": 51,
-      "2026": 66
+      "2026": 67
     },
     "createdByYear": {
       "2011": 3,
@@ -224,7 +224,7 @@
       "2023": 14,
       "2024": 24,
       "2025": 29,
-      "2026": 25
+      "2026": 26
     }
   }
 }
