@@ -1,15 +1,15 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-15T14:29:17+00:00",
-  "formattedUpdatedAt": "2026-12-15 22:29:17 (UTC+8)",
+  "generatedAt": "2026-12-16T08:51:28+00:00",
+  "formattedUpdatedAt": "2026-12-16 16:51:28 (UTC+8)",
   "repositoryCount": 182,
   "previousRepositoryCount": 182,
   "deltaCount": 0,
   "formattedDelta": "0",
   "source": "GitHub GraphQL API",
   "isLiveSnapshot": true,
-  "totalTopicCount": 618,
+  "totalTopicCount": 620,
   "focusedTopicCount": 30,
   "otherRepositoryCount": 106,
   "topicMinimumRepositoryCount": 2,
@@ -17,8 +17,8 @@
   "topicOtherCategory": "other",
   "analytics": {
     "totalCount": 182,
-    "totalStars": 6814969,
-    "totalForks": 1027324,
+    "totalStars": 6819053,
+    "totalForks": 1027797,
     "archivedCount": 10,
     "activeCount": 172,
     "languageBreakdown": {
@@ -177,10 +177,6 @@
         "count": 7
       },
       {
-        "topic": "ai-agents",
-        "count": 6
-      },
-      {
         "topic": "awesome",
         "count": 6
       },
@@ -195,6 +191,10 @@
       {
         "topic": "mcp",
         "count": 6
+      },
+      {
+        "topic": "ai-agents",
+        "count": 5
       },
       {
         "topic": "claude",
