@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **182** 個公開 Star；資料快照：`2026-12-25 07:18:00 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **183** 個公開 Star；資料快照：`2026-12-26 07:14:27 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -10,7 +10,7 @@
 - [Batchfile（1）](#language-batchfile)
 - [C（2）](#language-c)
 - [C#（3）](#language-c-sharp)
-- [C++（8）](#language-c-plus-plus)
+- [C++（9）](#language-c-plus-plus)
 - [CMake（1）](#language-cmake)
 - [Cuda（1）](#language-cuda)
 - [Dart（4）](#language-dart)
@@ -69,6 +69,7 @@
 
 ## C++
 
+- [vinichenzo279-wq/mkw100](https://github.com/vinichenzo279-wq/mkw100) — mkw100
 - [MitchellSternke/SuperMarioBros-C](https://github.com/MitchellSternke/SuperMarioBros-C) — An attempt to translate the original Super Mario Bros. for the NES to readable C/C++
 - [ntut-open-source-club/PTSD-Practice-Giraffe-Adventure](https://github.com/ntut-open-source-club/PTSD-Practice-Giraffe-Adventure)
 - [ntut-open-source-club/practical-tools-for-simple-design](https://github.com/ntut-open-source-club/practical-tools-for-simple-design) — A Game Framework for NTUT OOPL Course
