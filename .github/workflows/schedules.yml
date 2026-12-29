@@ -38,6 +38,12 @@ jobs:
       # Tests intentionally run before the live publication step. Mock CLI
       # output is isolated under artifacts/test-generated and cannot replace
       # README.md, language.md, or web/data/stars.json.
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests/unit -v
+
+      - name: Run performance benchmark tests
+        run: python -m unittest discover -s tests/performance -v
+
       - name: Run Robot Framework acceptance tests
         run: python -m robot --outputdir artifacts/robot tests
 

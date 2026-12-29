@@ -1,13 +1,13 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-29T02:07:09+00:00",
-  "formattedUpdatedAt": "2026-12-29 10:07:09 (UTC+8)",
+  "generatedAt": "2026-12-29T05:45:13+00:00",
+  "formattedUpdatedAt": "2026-12-29 13:45:13 (UTC+8)",
   "repositoryCount": 183,
   "previousRepositoryCount": 183,
   "deltaCount": 0,
   "formattedDelta": "0",
-  "source": "GitHub GraphQL API",
+  "source": "GitHub REST API",
   "isLiveSnapshot": true,
   "totalTopicCount": 630,
   "focusedTopicCount": 30,
@@ -17,8 +17,8 @@
   "topicOtherCategory": "other",
   "analytics": {
     "totalCount": 183,
-    "totalStars": 6880945,
-    "totalForks": 1032937,
+    "totalStars": 6881858,
+    "totalForks": 1033036,
     "archivedCount": 10,
     "activeCount": 173,
     "languageBreakdown": {

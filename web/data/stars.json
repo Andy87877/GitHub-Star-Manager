@@ -7,12 +7,12 @@
     "description": "mkw100",
     "language": "C++",
     "topics": [],
-    "stars": 31,
+    "stars": 33,
     "forks": 2,
     "isArchived": false,
     "createdAt": "2026-11-11T00:23:55Z",
     "starredAt": "2026-12-25T09:09:52Z",
-    "updatedAt": "2026-12-28T22:26:01Z"
+    "updatedAt": "2026-12-29T05:27:23Z"
   },
   {
     "name": "taiwan-law-lean",
@@ -37,12 +37,12 @@
     "description": "Skills for Real Engineers. Straight from my .agents directory.",
     "language": "Shell",
     "topics": [],
-    "stars": 359501,
-    "forks": 30431,
+    "stars": 359683,
+    "forks": 30444,
     "isArchived": false,
     "createdAt": "2026-02-03T11:15:53Z",
     "starredAt": "2026-12-08T04:49:20Z",
-    "updatedAt": "2026-12-29T02:06:16Z"
+    "updatedAt": "2026-12-29T05:42:40Z"
   },
   {
     "name": "Papermorph",
@@ -64,12 +64,12 @@
       "scorm",
       "text-to-video"
     ],
-    "stars": 3530,
+    "stars": 3532,
     "forks": 457,
     "isArchived": false,
     "createdAt": "2026-10-03T01:38:22Z",
     "starredAt": "2026-12-06T12:53:33Z",
-    "updatedAt": "2026-12-29T01:26:15Z"
+    "updatedAt": "2026-12-29T04:41:50Z"
   },
   {
     "name": "sarya-ecommerce",
@@ -95,31 +95,31 @@
     "language": "Python",
     "topics": [
       "agentic-ai",
+      "agentic-workflows",
+      "ai-agent",
       "ai-agents",
       "awesome-list",
+      "chinese-llm",
       "claude-code",
       "claude-skills",
+      "cli",
       "learning-roadmap",
+      "llm",
       "llm-agents",
       "mcp",
       "model-context-protocol",
-      "cli",
-      "tutorial",
-      "trilingual",
-      "agentic-workflows",
-      "ai-agent",
-      "chinese-llm",
-      "llm",
       "multi-agent-systems",
       "prompt-engineering",
-      "rag"
+      "rag",
+      "trilingual",
+      "tutorial"
     ],
-    "stars": 9367,
-    "forks": 1153,
+    "stars": 9368,
+    "forks": 1152,
     "isArchived": false,
     "createdAt": "2026-05-04T22:18:51Z",
     "starredAt": "2026-12-02T14:53:15Z",
-    "updatedAt": "2026-12-28T19:53:32Z"
+    "updatedAt": "2026-12-29T02:27:10Z"
   },
   {
     "name": "pii-guard",
@@ -141,7 +141,7 @@
       "traditional-chinese"
     ],
     "stars": 274,
-    "forks": 27,
+    "forks": 28,
     "isArchived": false,
     "createdAt": "2026-03-30T08:35:00Z",
     "starredAt": "2026-11-30T11:05:41Z",
@@ -181,12 +181,12 @@
       "slides",
       "vibe-coding"
     ],
-    "stars": 35243,
+    "stars": 35253,
     "forks": 2659,
     "isArchived": false,
     "createdAt": "2026-01-28T00:42:34Z",
     "starredAt": "2026-11-29T08:34:40Z",
-    "updatedAt": "2026-12-29T01:18:25Z"
+    "updatedAt": "2026-12-29T05:38:37Z"
   },
   {
     "name": "CLRS",
@@ -248,11 +248,11 @@
     "description": "record and replay the web",
     "language": "TypeScript",
     "topics": [
-      "session-replay",
-      "recorder",
-      "logrocket",
       "fullstory",
-      "hotjar"
+      "hotjar",
+      "logrocket",
+      "recorder",
+      "session-replay"
     ],
     "stars": 20585,
     "forks": 1766,
@@ -269,12 +269,12 @@
     "description": "",
     "language": "Lean",
     "topics": [],
-    "stars": 22317,
+    "stars": 22325,
     "forks": 2358,
     "isArchived": false,
     "createdAt": "2026-10-06T21:47:02Z",
     "starredAt": "2026-10-17T06:20:45Z",
-    "updatedAt": "2026-12-29T01:55:23Z"
+    "updatedAt": "2026-12-29T05:42:32Z"
   },
   {
     "name": "rea",
@@ -284,33 +284,33 @@
     "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
     "language": "TypeScript",
     "topics": [
-      "cli",
-      "mcp",
       "agent-skills",
-      "dsh-plugin",
-      "claude-code",
-      "rea",
-      "touhou",
-      "android",
-      "javascript",
-      "python",
-      "typescript",
-      "nodejs",
-      "linux",
       "ai",
-      "java",
+      "android",
+      "blood",
+      "claude-code",
+      "cli",
       "cpp",
-      "rust",
-      "react",
+      "dsh-plugin",
       "html",
-      "blood"
+      "java",
+      "javascript",
+      "linux",
+      "mcp",
+      "nodejs",
+      "python",
+      "rea",
+      "react",
+      "rust",
+      "touhou",
+      "typescript"
     ],
-    "stars": 514188,
-    "forks": 121839,
+    "stars": 514449,
+    "forks": 121865,
     "isArchived": false,
     "createdAt": "2026-04-14T00:51:32Z",
     "starredAt": "2026-10-14T00:12:42Z",
-    "updatedAt": "2026-12-29T02:06:44Z"
+    "updatedAt": "2026-12-29T05:45:02Z"
   },
   {
     "name": "oh-my-pi",
@@ -320,28 +320,28 @@
     "description": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
     "language": "TypeScript",
     "topics": [
-      "bun",
-      "cli",
-      "typescript",
       "ai-agent",
-      "coding-assistant",
-      "llm",
       "ai-coding-agent",
       "anthropic",
+      "bun",
       "claude",
+      "cli",
+      "coding-assistant",
+      "llm",
       "mcp",
       "multi-provider",
       "openai",
       "rust",
       "terminal",
-      "tui"
+      "tui",
+      "typescript"
     ],
-    "stars": 42147,
-    "forks": 5097,
+    "stars": 42162,
+    "forks": 5099,
     "isArchived": false,
     "createdAt": "2025-12-31T14:01:28Z",
     "starredAt": "2026-09-23T12:07:03Z",
-    "updatedAt": "2026-12-29T02:06:26Z"
+    "updatedAt": "2026-12-29T05:42:44Z"
   },
   {
     "name": "InfraTech",
@@ -366,11 +366,11 @@
     "description": "A curated list of awesome mathematics resources",
     "language": "Python",
     "topics": [
-      "awesome-list",
-      "mathematics",
       "awesome",
+      "awesome-list",
       "lecture-notes",
-      "list"
+      "list",
+      "mathematics"
     ],
     "stars": 17460,
     "forks": 1694,
@@ -407,20 +407,20 @@
       "interview",
       "interview-practice",
       "interview-questions",
+      "lld",
       "low-level-design",
       "machine-coding",
       "object-oriented-programming",
       "oops",
       "solid-principles",
-      "uml",
-      "lld"
+      "uml"
     ],
-    "stars": 28687,
+    "stars": 28690,
     "forks": 6798,
     "isArchived": false,
     "createdAt": "2023-11-17T10:15:12Z",
     "starredAt": "2026-09-01T10:39:14Z",
-    "updatedAt": "2026-12-29T01:25:27Z"
+    "updatedAt": "2026-12-29T05:00:43Z"
   },
   {
     "name": "awesome-gamedev-agent-skills",
@@ -432,31 +432,31 @@
     "topics": [
       "agent-skills",
       "awesome-list",
+      "bevy",
       "claude-code",
-      "game-development",
-      "gamedev",
-      "godot",
-      "kiro",
-      "unity",
-      "unreal",
       "codex",
       "cursor",
+      "game-dev",
+      "game-development",
+      "gamedev",
       "gemini-cli",
       "github-copilot",
-      "game-dev",
-      "bevy",
+      "godot",
+      "godot-engine",
+      "kiro",
       "phaser",
       "roblox",
       "threejs",
-      "godot-engine",
-      "unity3d"
+      "unity",
+      "unity3d",
+      "unreal"
     ],
-    "stars": 18948,
-    "forks": 2056,
+    "stars": 18997,
+    "forks": 2062,
     "isArchived": false,
     "createdAt": "2026-06-24T07:18:39Z",
     "starredAt": "2026-08-30T13:16:43Z",
-    "updatedAt": "2026-12-29T02:05:40Z"
+    "updatedAt": "2026-12-29T05:38:26Z"
   },
   {
     "name": "Card-master-browser-extension-public",
@@ -483,13 +483,13 @@
     "description": "GPU Accelerated JavaScript",
     "language": "JavaScript",
     "topics": [
+      "glsl",
+      "gpgpu",
       "gpu",
-      "webgl",
       "javascript",
       "math",
-      "gpgpu",
-      "glsl",
-      "nodejs"
+      "nodejs",
+      "webgl"
     ],
     "stars": 15542,
     "forks": 666,
@@ -536,31 +536,31 @@
     "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
     "language": "TypeScript",
     "topics": [
-      "computer-science",
-      "roadmap",
-      "developer-roadmap",
-      "frontend-roadmap",
-      "devops-roadmap",
-      "backend-roadmap",
-      "react-roadmap",
       "angular-roadmap",
-      "python-roadmap",
+      "backend-roadmap",
+      "blockchain-roadmap",
+      "computer-science",
+      "dba-roadmap",
+      "developer-roadmap",
+      "devops-roadmap",
+      "frontend-roadmap",
       "go-roadmap",
       "java-roadmap",
-      "dba-roadmap",
-      "vue-roadmap",
-      "blockchain-roadmap",
       "javascript-roadmap",
       "nodejs-roadmap",
+      "python-roadmap",
       "qa-roadmap",
-      "software-architect-roadmap"
+      "react-roadmap",
+      "roadmap",
+      "software-architect-roadmap",
+      "vue-roadmap"
     ],
-    "stars": 374736,
-    "forks": 45567,
+    "stars": 374744,
+    "forks": 45568,
     "isArchived": false,
     "createdAt": "2017-03-15T13:45:52Z",
     "starredAt": "2026-08-24T08:23:37Z",
-    "updatedAt": "2026-12-29T01:37:32Z"
+    "updatedAt": "2026-12-29T05:38:46Z"
   },
   {
     "name": "codex",
@@ -570,12 +570,12 @@
     "description": "Coding agent that runs in your terminal",
     "language": "Rust",
     "topics": [],
-    "stars": 140455,
-    "forks": 22243,
+    "stars": 140492,
+    "forks": 22248,
     "isArchived": false,
     "createdAt": "2025-04-13T05:37:54Z",
     "starredAt": "2026-08-23T12:04:04Z",
-    "updatedAt": "2026-12-29T02:03:12Z"
+    "updatedAt": "2026-12-29T05:42:41Z"
   },
   {
     "name": "GeoLibre",
@@ -585,23 +585,23 @@
     "description": "A lightweight, cloud-native GIS platform for visualizing, exploring, and analyzing geospatial data. It runs in the web browser, on the desktop, on mobile, and inside Jupyter notebooks.",
     "language": "TypeScript",
     "topics": [
+      "cesium",
       "data-science",
-      "geospatial",
-      "maplibre",
-      "maplibre-gl-js",
-      "tauri-app",
       "duckdb",
       "geolibre",
+      "geospatial",
       "gis",
-      "cesium",
-      "mapbox"
+      "mapbox",
+      "maplibre",
+      "maplibre-gl-js",
+      "tauri-app"
     ],
-    "stars": 9472,
-    "forks": 1103,
+    "stars": 9474,
+    "forks": 1104,
     "isArchived": false,
     "createdAt": "2026-05-27T19:34:31Z",
     "starredAt": "2026-08-22T02:17:01Z",
-    "updatedAt": "2026-12-29T00:05:44Z"
+    "updatedAt": "2026-12-29T05:36:19Z"
   },
   {
     "name": "dcim-list",
@@ -626,8 +626,8 @@
     "description": "Andy's GitHub Star 倉庫",
     "language": "Python",
     "topics": [
-      "data",
-      "ci-cd"
+      "ci-cd",
+      "data"
     ],
     "stars": 1,
     "forks": 0,
@@ -644,23 +644,23 @@
     "description": "12 Weeks, 24 Lessons, AI for All!",
     "language": "Jupyter Notebook",
     "topics": [
-      "deep-learning",
-      "artificial-intelligence",
-      "machine-learning",
       "ai",
-      "computer-vision",
-      "nlp",
+      "artificial-intelligence",
       "cnn",
-      "rnn",
+      "computer-vision",
+      "deep-learning",
       "gan",
-      "microsoft-for-beginners"
+      "machine-learning",
+      "microsoft-for-beginners",
+      "nlp",
+      "rnn"
     ],
-    "stars": 72304,
-    "forks": 14188,
+    "stars": 72313,
+    "forks": 14187,
     "isArchived": false,
     "createdAt": "2021-03-03T16:27:36Z",
     "starredAt": "2026-08-20T16:24:25Z",
-    "updatedAt": "2026-12-29T02:05:21Z"
+    "updatedAt": "2026-12-29T05:21:01Z"
   },
   {
     "name": "ai-agent-book",
@@ -684,12 +684,12 @@
       "rag",
       "reinforcement-learning"
     ],
-    "stars": 62447,
-    "forks": 7405,
+    "stars": 62457,
+    "forks": 7408,
     "isArchived": false,
     "createdAt": "2025-09-09T02:41:44Z",
     "starredAt": "2026-08-20T16:15:36Z",
-    "updatedAt": "2026-12-29T01:59:58Z"
+    "updatedAt": "2026-12-29T05:18:07Z"
   },
   {
     "name": "google-timeline-visualizer",
@@ -708,12 +708,12 @@
       "timeline-visualizer",
       "travel-video"
     ],
-    "stars": 3089,
+    "stars": 3092,
     "forks": 421,
     "isArchived": false,
     "createdAt": "2025-12-16T06:49:16Z",
     "starredAt": "2026-08-20T08:50:42Z",
-    "updatedAt": "2026-12-29T01:05:23Z"
+    "updatedAt": "2026-12-29T04:49:52Z"
   },
   {
     "name": "FRC8725-Website-Design-Docs",
@@ -739,8 +739,8 @@
     "language": "TypeScript",
     "topics": [
       "clarity",
-      "session-replay",
-      "heatmap"
+      "heatmap",
+      "session-replay"
     ],
     "stars": 2831,
     "forks": 299,
@@ -758,17 +758,17 @@
     "language": "Jupyter Notebook",
     "topics": [
       "ai",
-      "mlsys",
       "aiinfra",
       "aisys",
-      "dlsys"
+      "dlsys",
+      "mlsys"
     ],
-    "stars": 18314,
+    "stars": 18315,
     "forks": 2519,
     "isArchived": false,
     "createdAt": "2022-09-22T08:57:58Z",
     "starredAt": "2026-07-31T17:10:20Z",
-    "updatedAt": "2026-12-28T16:15:04Z"
+    "updatedAt": "2026-12-29T05:31:51Z"
   },
   {
     "name": "build-your-own-x",
@@ -778,19 +778,19 @@
     "description": "Master programming by recreating your favorite technologies from scratch.",
     "language": "Markdown",
     "topics": [
+      "awesome-list",
+      "free",
       "programming",
-      "tutorials",
       "tutorial-code",
       "tutorial-exercises",
-      "free",
-      "awesome-list"
+      "tutorials"
     ],
-    "stars": 571836,
-    "forks": 53271,
+    "stars": 571867,
+    "forks": 53276,
     "isArchived": false,
     "createdAt": "2018-05-09T12:03:18Z",
     "starredAt": "2026-07-29T07:04:18Z",
-    "updatedAt": "2026-12-29T02:06:56Z"
+    "updatedAt": "2026-12-29T05:44:57Z"
   },
   {
     "name": "codex-security",
@@ -816,12 +816,12 @@
       "typescript",
       "vulnerability-scanning"
     ],
-    "stars": 14923,
-    "forks": 1262,
+    "stars": 14926,
+    "forks": 1264,
     "isArchived": false,
     "createdAt": "2026-07-13T22:00:13Z",
     "starredAt": "2026-07-29T06:50:53Z",
-    "updatedAt": "2026-12-29T01:58:50Z"
+    "updatedAt": "2026-12-29T04:59:00Z"
   },
   {
     "name": "robotframework",
@@ -831,14 +831,14 @@
     "description": "Generic automation framework for acceptance testing and RPA",
     "language": "Python",
     "topics": [
-      "robotframework",
-      "testing",
-      "automation",
-      "testautomation",
       "attd",
+      "automation",
       "bdd",
+      "python",
+      "robotframework",
       "rpa",
-      "python"
+      "testautomation",
+      "testing"
     ],
     "stars": 12036,
     "forks": 2613,
@@ -887,12 +887,12 @@
     "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
     "language": "Others",
     "topics": [],
-    "stars": 243690,
-    "forks": 24253,
+    "stars": 243724,
+    "forks": 24256,
     "isArchived": false,
     "createdAt": "2026-01-27T03:53:13Z",
     "starredAt": "2026-06-18T11:19:22Z",
-    "updatedAt": "2026-12-29T02:06:08Z"
+    "updatedAt": "2026-12-29T05:42:29Z"
   },
   {
     "name": "whisper",
@@ -902,12 +902,12 @@
     "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
     "language": "Python",
     "topics": [],
-    "stars": 116699,
-    "forks": 14167,
+    "stars": 116724,
+    "forks": 14175,
     "isArchived": false,
     "createdAt": "2022-09-16T20:02:54Z",
     "starredAt": "2026-06-17T02:30:07Z",
-    "updatedAt": "2026-12-29T01:54:24Z"
+    "updatedAt": "2026-12-29T05:35:09Z"
   },
   {
     "name": "ticket-platform",
@@ -974,8 +974,8 @@
     "language": "Jupyter Notebook",
     "topics": [
       "deep-learning",
-      "keras-notebooks",
-      "keras"
+      "keras",
+      "keras-notebooks"
     ],
     "stars": 2200,
     "forks": 668,
@@ -992,21 +992,21 @@
     "description": "YOLOv4 / Scaled-YOLOv4 / YOLO - Neural Networks for Object Detection (Windows and Linux version of Darknet )",
     "language": "C",
     "topics": [
-      "dnn",
-      "deep-learning",
-      "deep-neural-networks",
-      "deep-learning-tutorial",
-      "object-detection",
       "computer-vision",
+      "deep-learning",
+      "deep-learning-tutorial",
+      "deep-neural-networks",
+      "dnn",
       "neural-network",
+      "object-detection",
+      "scaled-yolov4",
+      "scaledyolov4",
       "yolo",
       "yolov3",
-      "yolov4",
-      "scaled-yolov4",
-      "scaledyolov4"
+      "yolov4"
     ],
     "stars": 22133,
-    "forks": 7808,
+    "forks": 7807,
     "isArchived": false,
     "createdAt": "2016-12-02T11:14:00Z",
     "starredAt": "2026-04-30T10:31:37Z",
@@ -1065,29 +1065,29 @@
     "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.",
     "language": "Batchfile",
     "topics": [
-      "hwid",
-      "kms38",
-      "kms",
       "activator",
+      "hwid",
+      "kms",
+      "kms38",
       "massgrave",
       "massgravel",
-      "windows",
-      "windows-10",
-      "windows-11",
-      "office",
-      "ohook",
       "microsoft",
       "microsoft365",
+      "office",
       "office365",
+      "ohook",
       "powershell",
-      "tsforge"
+      "tsforge",
+      "windows",
+      "windows-10",
+      "windows-11"
     ],
-    "stars": 204886,
-    "forks": 19147,
+    "stars": 204903,
+    "forks": 19146,
     "isArchived": false,
     "createdAt": "2020-01-12T23:03:34Z",
     "starredAt": "2026-03-11T05:20:43Z",
-    "updatedAt": "2026-12-29T01:58:28Z"
+    "updatedAt": "2026-12-29T05:42:53Z"
   },
   {
     "name": "SuperMarioBros-CSharp-Remake",
@@ -1135,8 +1135,8 @@
     "topics": [
       "chrome-extension",
       "ntut",
-      "tat",
-      "ntut-npc"
+      "ntut-npc",
+      "tat"
     ],
     "stars": 11,
     "forks": 1,
@@ -1190,12 +1190,12 @@
       "pixel-art",
       "vscode-extension"
     ],
-    "stars": 10814,
-    "forks": 1836,
+    "stars": 10816,
+    "forks": 1837,
     "isArchived": false,
     "createdAt": "2026-02-08T19:14:11Z",
     "starredAt": "2026-02-26T08:30:10Z",
-    "updatedAt": "2026-12-29T01:34:55Z"
+    "updatedAt": "2026-12-29T05:43:04Z"
   },
   {
     "name": "Apptopia",
@@ -1220,32 +1220,32 @@
     "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
     "language": "TypeScript",
     "topics": [
-      "firebase",
-      "supabase",
-      "realtime",
-      "postgrest",
-      "postgres",
-      "postgresql",
-      "websockets",
-      "deno",
-      "embeddings",
-      "vectors",
+      "ai",
       "alternative",
       "auth",
       "database",
+      "deno",
+      "embeddings",
       "example",
+      "firebase",
       "nextjs",
       "oauth2",
       "pgvector",
       "postgis",
-      "ai"
+      "postgres",
+      "postgresql",
+      "postgrest",
+      "realtime",
+      "supabase",
+      "vectors",
+      "websockets"
     ],
-    "stars": 116571,
-    "forks": 14834,
+    "stars": 116576,
+    "forks": 14835,
     "isArchived": false,
     "createdAt": "2019-10-12T05:56:49Z",
     "starredAt": "2026-02-10T02:32:55Z",
-    "updatedAt": "2026-12-29T01:07:20Z"
+    "updatedAt": "2026-12-29T05:22:11Z"
   },
   {
     "name": "cuda-course",
@@ -1270,12 +1270,12 @@
     "description": "结巴中文分词",
     "language": "Python",
     "topics": [],
-    "stars": 35273,
+    "stars": 35274,
     "forks": 6661,
     "isArchived": false,
     "createdAt": "2012-09-29T07:52:01Z",
     "starredAt": "2026-02-02T11:26:58Z",
-    "updatedAt": "2026-12-28T17:45:24Z"
+    "updatedAt": "2026-12-29T02:57:22Z"
   },
   {
     "name": "prophet",
@@ -1286,15 +1286,15 @@
     "language": "Python",
     "topics": [
       "forecasting",
-      "r",
-      "python"
+      "python",
+      "r"
     ],
-    "stars": 20576,
-    "forks": 4672,
+    "stars": 20577,
+    "forks": 4673,
     "isArchived": false,
     "createdAt": "2016-11-16T01:50:08Z",
     "starredAt": "2026-01-29T09:00:39Z",
-    "updatedAt": "2026-12-28T19:14:20Z"
+    "updatedAt": "2026-12-29T03:01:07Z"
   },
   {
     "name": "openclaw",
@@ -1306,18 +1306,18 @@
     "topics": [
       "ai",
       "assistant",
-      "own-your-data",
-      "personal",
       "crustacean",
       "molty",
-      "openclaw"
+      "openclaw",
+      "own-your-data",
+      "personal"
     ],
-    "stars": 397001,
+    "stars": 397008,
     "forks": 83299,
     "isArchived": false,
     "createdAt": "2025-11-24T10:16:47Z",
     "starredAt": "2026-01-28T12:53:17Z",
-    "updatedAt": "2026-12-29T02:00:22Z"
+    "updatedAt": "2026-12-29T05:40:46Z"
   },
   {
     "name": "tickets",
@@ -1351,12 +1351,12 @@
       "python",
       "visualdesign"
     ],
-    "stars": 14456,
+    "stars": 14459,
     "forks": 1255,
     "isArchived": false,
     "createdAt": "2026-01-08T12:29:35Z",
     "starredAt": "2026-01-22T13:44:36Z",
-    "updatedAt": "2026-12-28T21:54:54Z"
+    "updatedAt": "2026-12-29T04:50:20Z"
   },
   {
     "name": "HelloGitHub",
@@ -1366,17 +1366,17 @@
     "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
     "language": "Python",
     "topics": [
+      "awesome",
       "github",
       "hellogithub",
-      "python",
-      "awesome"
+      "python"
     ],
-    "stars": 199114,
-    "forks": 13634,
+    "stars": 199163,
+    "forks": 13633,
     "isArchived": false,
     "createdAt": "2016-05-04T06:24:11Z",
     "starredAt": "2026-01-22T05:00:57Z",
-    "updatedAt": "2026-12-29T02:01:54Z"
+    "updatedAt": "2026-12-29T05:37:42Z"
   },
   {
     "name": "pik_tool",
@@ -1416,17 +1416,17 @@
     "description": "A Game Framework for NTUT OOPL Course",
     "language": "C++",
     "topics": [
+      "cplusplus",
+      "cpp",
+      "cpp17",
       "cross-platform",
       "educational-project",
       "game-2d",
       "game-engine",
       "glm",
+      "ntut",
       "sdl2",
-      "cpp",
-      "cpp17",
-      "wip",
-      "cplusplus",
-      "ntut"
+      "wip"
     ],
     "stars": 27,
     "forks": 26,
@@ -1443,20 +1443,20 @@
     "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
     "language": "TypeScript",
     "topics": [
-      "productivity",
+      "canvas",
       "collaboration",
       "diagrams",
       "drawing",
-      "whiteboard",
-      "canvas",
-      "hacktoberfest"
+      "hacktoberfest",
+      "productivity",
+      "whiteboard"
     ],
-    "stars": 138269,
-    "forks": 16795,
+    "stars": 138278,
+    "forks": 16794,
     "isArchived": false,
     "createdAt": "2020-01-02T01:04:43Z",
     "starredAt": "2025-11-16T15:42:03Z",
-    "updatedAt": "2026-12-29T02:00:40Z"
+    "updatedAt": "2026-12-29T05:39:42Z"
   },
   {
     "name": "NTUT-iSchoolMate",
@@ -1496,30 +1496,30 @@
     "description": "A list of useful payloads and bypass for Web Application Security and Pentest/CTF",
     "language": "Python",
     "topics": [
-      "pentest",
-      "payload",
-      "bypass",
-      "web-application",
-      "hacking",
-      "vulnerability",
       "bounty",
-      "methodology",
-      "privilege-escalation",
-      "penetration-testing",
-      "cheatsheet",
-      "security",
-      "enumeration",
       "bugbounty",
-      "redteam",
+      "bypass",
+      "cheatsheet",
+      "enumeration",
+      "hacking",
+      "hacktoberfest",
+      "methodology",
+      "payload",
       "payloads",
-      "hacktoberfest"
+      "penetration-testing",
+      "pentest",
+      "privilege-escalation",
+      "redteam",
+      "security",
+      "vulnerability",
+      "web-application"
     ],
-    "stars": 83981,
-    "forks": 17734,
+    "stars": 83987,
+    "forks": 17737,
     "isArchived": false,
     "createdAt": "2016-10-18T07:29:07Z",
     "starredAt": "2025-09-22T12:39:36Z",
-    "updatedAt": "2026-12-29T01:56:49Z"
+    "updatedAt": "2026-12-29T04:51:21Z"
   },
   {
     "name": "dify",
@@ -1529,31 +1529,31 @@
     "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
     "language": "Python",
     "topics": [
-      "ai",
-      "gpt",
-      "llm",
-      "openai",
-      "python",
       "agent",
-      "workflow",
-      "genai",
-      "automation",
-      "low-code",
-      "mcp",
-      "no-code",
       "agentic-ai",
       "agentic-framework",
       "agentic-workflow",
+      "ai",
+      "automation",
       "claude",
+      "deepseek",
+      "genai",
+      "gpt",
+      "llm",
+      "low-code",
+      "mcp",
+      "no-code",
+      "openai",
+      "python",
       "skills",
-      "deepseek"
+      "workflow"
     ],
-    "stars": 163885,
-    "forks": 26033,
+    "stars": 163896,
+    "forks": 26036,
     "isArchived": false,
     "createdAt": "2023-04-12T07:40:24Z",
     "starredAt": "2025-09-18T03:21:31Z",
-    "updatedAt": "2026-12-29T01:27:59Z"
+    "updatedAt": "2026-12-29T05:40:22Z"
   },
   {
     "name": "index-tts",
@@ -1571,12 +1571,12 @@
       "voice-clone",
       "zero-shot-tts"
     ],
-    "stars": 25709,
-    "forks": 2986,
+    "stars": 25715,
+    "forks": 2987,
     "isArchived": false,
     "createdAt": "2025-02-06T04:08:05Z",
     "starredAt": "2025-09-14T15:21:24Z",
-    "updatedAt": "2026-12-29T01:15:50Z"
+    "updatedAt": "2026-12-29T05:19:25Z"
   },
   {
     "name": "googletest",
@@ -1587,7 +1587,7 @@
     "language": "C++",
     "topics": [],
     "stars": 39948,
-    "forks": 11052,
+    "forks": 11051,
     "isArchived": false,
     "createdAt": "2015-07-28T15:07:53Z",
     "starredAt": "2025-09-08T03:19:46Z",
@@ -1666,12 +1666,12 @@
     "topics": [
       "breakout",
       "breakout-game",
+      "fortheloveofcode",
       "github-actions",
       "github-contribution-graph",
       "github-readme-profile",
       "svg",
-      "svg-animations",
-      "fortheloveofcode"
+      "svg-animations"
     ],
     "stars": 853,
     "forks": 90,
@@ -1724,16 +1724,16 @@
     "language": "Python",
     "topics": [
       "ai",
+      "codex",
       "gemini",
       "github",
+      "grok-cli",
       "ollama",
       "open-source",
       "openai",
       "openrouter",
       "self-hosted",
-      "wiki",
-      "codex",
-      "grok-cli"
+      "wiki"
     ],
     "stars": 18678,
     "forks": 2057,
@@ -1750,15 +1750,15 @@
     "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
     "language": "HTML",
     "topics": [
-      "free-for-developers",
-      "awesome-list"
+      "awesome-list",
+      "free-for-developers"
     ],
-    "stars": 146666,
-    "forks": 16012,
+    "stars": 146667,
+    "forks": 16011,
     "isArchived": false,
     "createdAt": "2015-03-18T21:06:26Z",
     "starredAt": "2025-08-13T15:43:14Z",
-    "updatedAt": "2026-12-29T01:54:19Z"
+    "updatedAt": "2026-12-29T05:25:27Z"
   },
   {
     "name": "awesome-python",
@@ -1769,18 +1769,18 @@
     "language": "Python",
     "topics": [
       "awesome",
+      "awesome-list",
       "python",
       "python-frameworks",
       "python-libraries",
-      "python-tools",
-      "awesome-list"
+      "python-tools"
     ],
-    "stars": 343190,
-    "forks": 29290,
+    "stars": 343229,
+    "forks": 29292,
     "isArchived": false,
     "createdAt": "2014-06-27T21:00:06Z",
     "starredAt": "2025-08-12T03:22:36Z",
-    "updatedAt": "2026-12-29T02:06:29Z"
+    "updatedAt": "2026-12-29T05:44:34Z"
   },
   {
     "name": "vibesort",
@@ -1805,21 +1805,21 @@
     "description": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.",
     "language": "JavaScript",
     "topics": [
-      "ai",
-      "github-copilot",
-      "prompt-engineering",
-      "hacktoberfest",
       "agent-skills",
       "agents",
+      "ai",
       "awesome",
-      "custom-agents"
+      "custom-agents",
+      "github-copilot",
+      "hacktoberfest",
+      "prompt-engineering"
     ],
-    "stars": 42524,
+    "stars": 42526,
     "forks": 5671,
     "isArchived": false,
     "createdAt": "2025-06-11T16:57:39Z",
     "starredAt": "2025-08-10T08:13:45Z",
-    "updatedAt": "2026-12-29T01:41:14Z"
+    "updatedAt": "2026-12-29T03:37:42Z"
   },
   {
     "name": "mcp-chrome",
@@ -1830,7 +1830,7 @@
     "language": "TypeScript",
     "topics": [],
     "stars": 12598,
-    "forks": 1152,
+    "forks": 1151,
     "isArchived": false,
     "createdAt": "2025-06-09T09:07:06Z",
     "starredAt": "2025-08-09T18:12:35Z",
@@ -1862,28 +1862,28 @@
     "description": "🗂 The essential checklist for modern web development, for humans and AI agents",
     "language": "MDX",
     "topics": [
-      "frontend",
-      "front-end-development",
-      "front-end-developer-tool",
-      "guidelines",
-      "checklist",
-      "reference",
-      "web-development",
-      "html",
-      "css",
-      "javascript",
-      "lists",
-      "resources",
       "ai-agent",
       "ai-agents",
-      "rules"
+      "checklist",
+      "css",
+      "front-end-developer-tool",
+      "front-end-development",
+      "frontend",
+      "guidelines",
+      "html",
+      "javascript",
+      "lists",
+      "reference",
+      "resources",
+      "rules",
+      "web-development"
     ],
-    "stars": 75111,
+    "stars": 75113,
     "forks": 6772,
     "isArchived": false,
     "createdAt": "2017-10-16T10:12:36Z",
     "starredAt": "2025-08-09T04:29:47Z",
-    "updatedAt": "2026-12-29T01:08:31Z"
+    "updatedAt": "2026-12-29T05:19:49Z"
   },
   {
     "name": "hardtime.nvim",
@@ -1893,10 +1893,10 @@
     "description": "Break bad habits, master Vim motions",
     "language": "Lua",
     "topics": [
+      "lua",
       "neovim",
-      "vim",
       "neovim-plugin",
-      "lua"
+      "vim"
     ],
     "stars": 3911,
     "forks": 51,
@@ -1915,18 +1915,18 @@
     "topics": [
       "python",
       "python3",
-      "unittest",
-      "tutorial",
       "test-automation",
       "testing",
-      "unit-testing"
+      "tutorial",
+      "unit-testing",
+      "unittest"
     ],
     "stars": 235,
     "forks": 100,
     "isArchived": false,
     "createdAt": "2013-01-12T17:34:57Z",
     "starredAt": "2025-08-08T05:33:52Z",
-    "updatedAt": "2026-10-15T01:52:27Z"
+    "updatedAt": "2026-12-29T03:06:01Z"
   },
   {
     "name": "gpt-oss",
@@ -1937,7 +1937,7 @@
     "language": "Python",
     "topics": [],
     "stars": 20652,
-    "forks": 2243,
+    "forks": 2242,
     "isArchived": false,
     "createdAt": "2025-06-23T16:43:33Z",
     "starredAt": "2025-08-06T19:38:43Z",
@@ -2006,12 +2006,12 @@
       "mcp",
       "mcp-server"
     ],
-    "stars": 35624,
-    "forks": 5660,
+    "stars": 35626,
+    "forks": 5661,
     "isArchived": false,
     "createdAt": "2025-03-04T16:42:04Z",
     "starredAt": "2025-07-27T06:31:11Z",
-    "updatedAt": "2026-12-29T01:58:20Z"
+    "updatedAt": "2026-12-29T04:13:37Z"
   },
   {
     "name": "dataease",
@@ -2021,14 +2021,14 @@
     "description": "🔥 人人可用的开源 BI 工具，数据可视化神器。An open-source BI tool alternative to Tableau.",
     "language": "Java",
     "topics": [
-      "tableau",
-      "data-visualization",
-      "superset",
       "apache-doris",
-      "data-analysis",
       "business-intelligence",
+      "data-analysis",
+      "data-visualization",
       "echarts",
-      "kettle"
+      "kettle",
+      "superset",
+      "tableau"
     ],
     "stars": 24822,
     "forks": 4236,
@@ -2076,11 +2076,11 @@
     "language": "TypeScript",
     "topics": [],
     "stars": 93277,
-    "forks": 12109,
+    "forks": 12110,
     "isArchived": false,
     "createdAt": "2024-11-19T01:10:17Z",
     "starredAt": "2025-07-22T03:36:46Z",
-    "updatedAt": "2026-12-29T01:49:48Z"
+    "updatedAt": "2026-12-29T05:26:22Z"
   },
   {
     "name": "context-engineering-intro-zh",
@@ -2105,12 +2105,12 @@
     "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
     "language": "TypeScript",
     "topics": [],
-    "stars": 160828,
-    "forks": 24903,
+    "stars": 160842,
+    "forks": 24907,
     "isArchived": false,
     "createdAt": "2025-02-22T17:41:21Z",
     "starredAt": "2025-07-09T04:31:40Z",
-    "updatedAt": "2026-12-29T01:44:27Z"
+    "updatedAt": "2026-12-29T05:40:55Z"
   },
   {
     "name": "TicketPlatform",
@@ -2137,16 +2137,16 @@
     "topics": [
       "cloudflare",
       "docs",
-      "mdx",
+      "hacktoberfest",
       "markdown",
-      "hacktoberfest"
+      "mdx"
     ],
-    "stars": 5638,
-    "forks": 17919,
+    "stars": 5639,
+    "forks": 17922,
     "isArchived": false,
     "createdAt": "2020-09-03T20:29:26Z",
     "starredAt": "2025-06-18T08:01:41Z",
-    "updatedAt": "2026-12-29T01:00:36Z"
+    "updatedAt": "2026-12-29T04:33:14Z"
   },
   {
     "name": "generative_agents",
@@ -2201,11 +2201,11 @@
     "description": "Make your URL looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooonger",
     "language": "Astro",
     "topics": [
-      "cloudflare",
-      "url-longener",
-      "url-shortener",
       "astro",
-      "hacktoberfest"
+      "cloudflare",
+      "hacktoberfest",
+      "url-longener",
+      "url-shortener"
     ],
     "stars": 268,
     "forks": 7,
@@ -2269,10 +2269,10 @@
     "topics": [
       "active-directory",
       "frontend",
+      "hackthebox",
       "password-manager",
       "red-team",
-      "windows",
-      "hackthebox"
+      "windows"
     ],
     "stars": 96,
     "forks": 7,
@@ -2307,10 +2307,10 @@
     "description": "漫画柜下载器，带图形界面，纯python。已打包exe，可直接运行",
     "language": "Python",
     "topics": [
-      "manhuagui",
       "manga-downloader",
-      "spider",
-      "manhuagui-downloader"
+      "manhuagui",
+      "manhuagui-downloader",
+      "spider"
     ],
     "stars": 124,
     "forks": 16,
@@ -2350,12 +2350,12 @@
       "awesome",
       "deepseek"
     ],
-    "stars": 40283,
-    "forks": 4419,
+    "stars": 40285,
+    "forks": 4421,
     "isArchived": false,
     "createdAt": "2024-01-11T02:43:17Z",
     "starredAt": "2025-02-03T11:30:11Z",
-    "updatedAt": "2026-12-29T02:06:38Z"
+    "updatedAt": "2026-12-29T03:27:36Z"
   },
   {
     "name": "DeepSeek-V3",
@@ -2366,11 +2366,11 @@
     "language": "Python",
     "topics": [],
     "stars": 105090,
-    "forks": 16734,
+    "forks": 16735,
     "isArchived": false,
     "createdAt": "2024-12-26T09:52:40Z",
     "starredAt": "2025-02-03T09:26:25Z",
-    "updatedAt": "2026-12-29T01:47:42Z"
+    "updatedAt": "2026-12-29T04:09:24Z"
   },
   {
     "name": "TREM-Lite",
@@ -2417,11 +2417,11 @@
     "topics": [
       "circuit",
       "digital-circuits",
-      "logisim",
-      "simulator",
-      "logic-gates",
       "education",
-      "logic"
+      "logic",
+      "logic-gates",
+      "logisim",
+      "simulator"
     ],
     "stars": 6257,
     "forks": 630,
@@ -2439,14 +2439,14 @@
     "language": "Others",
     "topics": [
       "chinese",
-      "markdown",
-      "copywriting",
-      "css",
       "chinese-simplified",
       "chinese-traditional",
-      "guideline",
+      "copywriting",
+      "css",
       "documentation",
-      "leancloud"
+      "guideline",
+      "leancloud",
+      "markdown"
     ],
     "stars": 15901,
     "forks": 1827,
@@ -2463,18 +2463,18 @@
     "description": "🔥 Stay motivated and show off your contribution streak! 🌟 Display your total contributions, current streak, and longest streak on your GitHub profile README",
     "language": "PHP",
     "topics": [
+      "dynamic",
+      "github",
+      "github-profile",
+      "github-readme-stats",
+      "hacktoberfest",
+      "php",
       "profile",
       "profile-readme",
       "readme",
-      "github",
-      "github-profile",
-      "dynamic",
       "readme-stats",
-      "streak",
       "stats",
-      "github-readme-stats",
-      "hacktoberfest",
-      "php"
+      "streak"
     ],
     "stars": 7230,
     "forks": 1821,
@@ -2491,13 +2491,13 @@
     "description": "Disaster Prevention Information Platform (防災資訊整合平台)",
     "language": "Dart",
     "topics": [
+      "android",
+      "dart",
       "dpip",
       "eathquake",
       "flutter",
-      "trem",
-      "android",
       "ios",
-      "dart"
+      "trem"
     ],
     "stars": 284,
     "forks": 28,
@@ -2544,12 +2544,12 @@
     "description": "An App for Taipei Tech students. NTUT Life TAT, convenient, concise, fast, powerful, enrich your NTUT life!",
     "language": "Dart",
     "topics": [
-      "flutter",
-      "ios",
       "android",
-      "tat",
+      "flutter",
+      "hacktoberfest",
+      "ios",
       "ntut",
-      "hacktoberfest"
+      "tat"
     ],
     "stars": 52,
     "forks": 17,
@@ -2566,15 +2566,15 @@
     "description": "A tool to generate your GitHub summary card for profile README",
     "language": "TypeScript",
     "topics": [
-      "profile-summary",
       "github-action",
       "github-profile-readme",
-      "trigger-action",
-      "summary-cards",
-      "star",
+      "hacktoberfest",
       "profile-readme",
+      "profile-summary",
       "readme-stats",
-      "hacktoberfest"
+      "star",
+      "summary-cards",
+      "trigger-action"
     ],
     "stars": 3726,
     "forks": 527,
@@ -2591,8 +2591,8 @@
     "description": "這裡是北科課程好朋友，提供使用者以輕鬆的方式查詢與檢視課程資訊！ ",
     "language": "TypeScript",
     "topics": [
-      "taipei-tech",
-      "ntut"
+      "ntut",
+      "taipei-tech"
     ],
     "stars": 36,
     "forks": 2,
@@ -2624,20 +2624,20 @@
     "description": "Build and share delightful machine learning apps, all in Python. 🌟 Star to support our work!",
     "language": "Python",
     "topics": [
-      "machine-learning",
-      "models",
-      "ui",
-      "ui-components",
-      "interface",
-      "python",
+      "data-analysis",
       "data-science",
       "data-visualization",
       "deep-learning",
-      "data-analysis",
+      "deploy",
       "gradio",
       "gradio-interface",
+      "interface",
+      "machine-learning",
+      "models",
+      "python",
       "python-notebook",
-      "deploy"
+      "ui",
+      "ui-components"
     ],
     "stars": 44443,
     "forks": 3761,
@@ -2654,11 +2654,11 @@
     "description": "Report issues and discuss improvements / feature requests around TETR.IO",
     "language": "Others",
     "topics": [
-      "game",
-      "stacker-game",
       "block-game",
+      "game",
+      "issue-tracker",
       "puzzle-game",
-      "issue-tracker"
+      "stacker-game"
     ],
     "stars": 513,
     "forks": 19,
@@ -2711,12 +2711,12 @@
     "description": "A local chatbot fine-tuned by bilibili user comments.",
     "language": "Python",
     "topics": [],
-    "stars": 3120,
+    "stars": 3119,
     "forks": 363,
     "isArchived": false,
     "createdAt": "2024-05-06T09:02:52Z",
     "starredAt": "2024-05-14T10:25:45Z",
-    "updatedAt": "2026-12-28T07:06:15Z"
+    "updatedAt": "2026-12-29T02:34:42Z"
   },
   {
     "name": "linux",
@@ -2726,12 +2726,12 @@
     "description": "Linux kernel source tree",
     "language": "C",
     "topics": [],
-    "stars": 258243,
-    "forks": 66922,
+    "stars": 258256,
+    "forks": 66926,
     "isArchived": false,
     "createdAt": "2011-09-04T22:48:12Z",
     "starredAt": "2024-05-14T03:33:31Z",
-    "updatedAt": "2026-12-29T01:58:57Z"
+    "updatedAt": "2026-12-29T05:38:32Z"
   },
   {
     "name": "arduino-songs",
@@ -2763,12 +2763,12 @@
       "voice-cloneai",
       "voice-cloning"
     ],
-    "stars": 65568,
+    "stars": 65574,
     "forks": 6952,
     "isArchived": false,
     "createdAt": "2024-01-14T18:05:21Z",
     "starredAt": "2024-04-13T02:01:25Z",
-    "updatedAt": "2026-12-29T01:33:15Z"
+    "updatedAt": "2026-12-29T05:37:27Z"
   },
   {
     "name": "TREM-tauri",
@@ -2778,15 +2778,15 @@
     "description": "Taiwan Real-time Earthquake Monitoring（臺灣即時地震監測）",
     "language": "Vue",
     "topics": [
-      "earthquake",
-      "monitoring",
-      "trem",
-      "vue3",
       "cross-platform",
+      "earthquake",
+      "earthquake-early-warning",
+      "monitoring",
       "taiwan",
       "tauri",
+      "trem",
       "vue",
-      "earthquake-early-warning"
+      "vue3"
     ],
     "stars": 156,
     "forks": 13,
@@ -2803,12 +2803,12 @@
     "description": "Taiwan Real-time Earthquake Monitoring Lite ( 臺灣即時地震監測 輕量版 )",
     "language": "JavaScript",
     "topics": [
-      "trem",
       "earthquake",
-      "monitoring",
+      "earthquake-early-warning",
       "eew",
       "electron",
-      "earthquake-early-warning"
+      "monitoring",
+      "trem"
     ],
     "stars": 113,
     "forks": 16,
@@ -2870,28 +2870,28 @@
     "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
     "language": "TypeScript",
     "topics": [
+      "careers",
+      "certification",
+      "community",
+      "curriculum",
+      "d3",
+      "education",
+      "freecodecamp",
+      "javascript",
       "learn-to-code",
+      "math",
+      "nodejs",
       "nonprofits",
       "programming",
-      "nodejs",
       "react",
-      "d3",
-      "careers",
-      "education",
-      "teachers",
-      "javascript",
-      "certification",
-      "curriculum",
-      "math",
-      "community",
-      "freecodecamp"
+      "teachers"
     ],
-    "stars": 460681,
-    "forks": 46899,
+    "stars": 460687,
+    "forks": 46901,
     "isArchived": false,
     "createdAt": "2014-12-24T17:49:19Z",
     "starredAt": "2024-03-21T07:09:39Z",
-    "updatedAt": "2026-12-29T02:04:44Z"
+    "updatedAt": "2026-12-29T05:39:50Z"
   },
   {
     "name": "uniqlo",
@@ -2916,30 +2916,30 @@
     "description": "SpotX patcher used for patching the desktop version of Spotify",
     "language": "PowerShell",
     "topics": [
-      "spotify",
-      "spotify-desktop-client",
-      "spotify-desktop",
-      "spotify-adblocker",
-      "spotify-ads",
-      "windows",
-      "spotify-windows",
-      "spotify-no-ads",
-      "spotify-no-update",
-      "spotify-ad-blocker",
-      "spotify-ad-free",
-      "adblock",
-      "spotx",
       "ad-block",
       "ad-blocker",
+      "adblock",
       "adblocker",
-      "spotify-ads-remove"
+      "spotify",
+      "spotify-ad-blocker",
+      "spotify-ad-free",
+      "spotify-adblocker",
+      "spotify-ads",
+      "spotify-ads-remove",
+      "spotify-desktop",
+      "spotify-desktop-client",
+      "spotify-no-ads",
+      "spotify-no-update",
+      "spotify-windows",
+      "spotx",
+      "windows"
     ],
-    "stars": 24096,
+    "stars": 24100,
     "forks": 1198,
     "isArchived": false,
     "createdAt": "2021-08-11T18:01:20Z",
     "starredAt": "2023-12-02T16:20:56Z",
-    "updatedAt": "2026-12-29T01:24:25Z"
+    "updatedAt": "2026-12-29T05:27:34Z"
   },
   {
     "name": "2023-Robot",
@@ -2965,18 +2965,18 @@
     "language": "Others",
     "topics": [
       "chatgpt",
+      "gpt-3-5",
+      "gpt-4",
       "jailbreak",
       "openai",
-      "prompt",
-      "gpt-4",
-      "gpt-3-5"
+      "prompt"
     ],
-    "stars": 13733,
-    "forks": 1419,
+    "stars": 13734,
+    "forks": 1420,
     "isArchived": false,
     "createdAt": "2023-02-15T09:48:18Z",
     "starredAt": "2023-03-17T14:55:26Z",
-    "updatedAt": "2026-12-29T01:47:11Z"
+    "updatedAt": "2026-12-29T04:23:24Z"
   },
   {
     "name": "prompts.chat",
@@ -2986,10 +2986,10 @@
     "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
     "language": "MDX",
     "topics": [
-      "chatgpt",
       "ai",
       "artificial-intelligence",
       "awesome-list",
+      "chatgpt",
       "chatgpt-prompts",
       "claude",
       "gemini",
@@ -3002,15 +3002,15 @@
       "openai",
       "prompt-engineering",
       "prompts",
-      "typescript",
-      "prompts-chat"
+      "prompts-chat",
+      "typescript"
     ],
-    "stars": 181738,
+    "stars": 181743,
     "forks": 22972,
     "isArchived": false,
     "createdAt": "2022-12-05T13:54:13Z",
     "starredAt": "2023-02-25T14:23:45Z",
-    "updatedAt": "2026-12-29T02:05:23Z"
+    "updatedAt": "2026-12-29T05:21:51Z"
   },
   {
     "name": "-Prototype-AIVTuber",
@@ -3020,20 +3020,20 @@
     "description": "a open-source Artificial Intelligence Virtual Youtuber (AI VTuber), (this project is deprecated)",
     "language": "JavaScript",
     "topics": [
-      "javascript",
-      "nodejs",
       "ai",
       "aws-sdk",
       "devpattarapong",
       "gpt-3",
+      "javascript",
+      "nodejs",
       "openai",
+      "plugins",
       "ponlponl123",
       "tts",
-      "vtuber",
       "twitch-api",
       "twitch-tv",
-      "plugins",
-      "vtube-studio"
+      "vtube-studio",
+      "vtuber"
     ],
     "stars": 435,
     "forks": 47,
@@ -3053,12 +3053,12 @@
       "monkeytype",
       "typingtest"
     ],
-    "stars": 21250,
+    "stars": 21251,
     "forks": 3480,
     "isArchived": false,
     "createdAt": "2020-05-14T17:41:09Z",
     "starredAt": "2022-11-19T06:02:05Z",
-    "updatedAt": "2026-12-28T17:13:31Z"
+    "updatedAt": "2026-12-29T05:09:47Z"
   },
   {
     "name": "review-heatmap",
@@ -3086,17 +3086,17 @@
     "description": "Data on COVID-19 (coronavirus) cases, deaths, hospitalizations, tests • All countries • Updated daily by Our World in Data",
     "language": "Python",
     "topics": [
-      "covid-19",
-      "covid",
       "coronavirus",
+      "covid",
+      "covid-19",
       "sars-cov-2"
     ],
-    "stars": 5653,
+    "stars": 5654,
     "forks": 3549,
     "isArchived": true,
     "createdAt": "2020-03-09T16:00:06Z",
     "starredAt": "2022-10-11T17:07:01Z",
-    "updatedAt": "2026-12-27T19:58:09Z"
+    "updatedAt": "2026-12-29T03:50:48Z"
   },
   {
     "name": "Speech2TextSummary",
@@ -3123,10 +3123,10 @@
     "topics": [
       "game",
       "game-2d",
-      "javascript-game",
       "game-development",
       "gamedev",
-      "games"
+      "games",
+      "javascript-game"
     ],
     "stars": 7032,
     "forks": 1314,
@@ -3144,15 +3144,15 @@
     "language": "JavaScript",
     "topics": [
       "rtfm",
-      "translation",
-      "stfw"
+      "stfw",
+      "translation"
     ],
-    "stars": 36217,
-    "forks": 5804,
+    "stars": 36219,
+    "forks": 5805,
     "isArchived": false,
     "createdAt": "2015-03-28T16:52:40Z",
     "starredAt": "2022-09-28T15:03:22Z",
-    "updatedAt": "2026-12-29T01:45:56Z"
+    "updatedAt": "2026-12-29T05:42:05Z"
   },
   {
     "name": "github-profile-achievements",
@@ -3162,13 +3162,13 @@
     "description": "A collection listing all Achievements available on the GitHub profile 🏆",
     "language": "Markdown",
     "topics": [
-      "github",
-      "github-profile",
+      "achievement",
       "achievements",
       "badge",
       "badges",
-      "achievement",
-      "galaxy-brain"
+      "galaxy-brain",
+      "github",
+      "github-profile"
     ],
     "stars": 5104,
     "forks": 450,
@@ -3186,10 +3186,10 @@
     "language": "Python",
     "topics": [
       "github",
-      "readme-stats",
-      "profile-readme",
       "github-api",
-      "github-wrapped"
+      "github-wrapped",
+      "profile-readme",
+      "readme-stats"
     ],
     "stars": 15891,
     "forks": 117,
@@ -3208,8 +3208,8 @@
     "topics": [
       "earthquake",
       "earthquake-early-warning",
-      "trem",
-      "electron"
+      "electron",
+      "trem"
     ],
     "stars": 116,
     "forks": 23,
@@ -3257,14 +3257,14 @@
     "language": "JavaScript",
     "topics": [
       "chrome-extension",
-      "youtube",
+      "dislike",
+      "dislike-button",
+      "dislikes",
+      "dislikes-count",
       "firefox",
       "firefox-addon",
       "firefox-extension",
-      "dislike",
-      "dislikes",
-      "dislikes-count",
-      "dislike-button"
+      "youtube"
     ],
     "stars": 13905,
     "forks": 644,
@@ -3300,11 +3300,11 @@
     "description": "Contest Management System",
     "language": "Python",
     "topics": [
-      "programming-contests",
-      "programming-competitions",
-      "grading-system",
       "competitive-programming",
-      "competitive-programming-contests"
+      "competitive-programming-contests",
+      "grading-system",
+      "programming-competitions",
+      "programming-contests"
     ],
     "stars": 1050,
     "forks": 424,
@@ -3336,15 +3336,15 @@
     "description": "✒︎ Simply Awesome Blog Starter built with SvelteKit and Love ❤",
     "language": "Svelte",
     "topics": [
-      "svelte",
-      "blog-starter",
-      "qwer",
-      "sveltekit",
-      "svelte-qwer",
       "blog",
+      "blog-starter",
+      "giscus",
       "jamstack",
       "markdown",
-      "giscus"
+      "qwer",
+      "svelte",
+      "svelte-qwer",
+      "sveltekit"
     ],
     "stars": 476,
     "forks": 49,
@@ -3361,24 +3361,24 @@
     "description": "It is a simple python package to play videos in the terminal using characters as pixels",
     "language": "Python",
     "topics": [
-      "video",
-      "terminal",
-      "opencv",
-      "python",
-      "ascii",
-      "play-videos",
       "ansi-colors",
-      "cli",
-      "opensource",
-      "python3",
-      "pip",
-      "ffmpeg",
-      "wav",
-      "portaudio",
-      "pixel",
+      "ascii",
+      "ascii-art",
       "bash",
+      "cli",
       "console",
-      "ascii-art"
+      "ffmpeg",
+      "opencv",
+      "opensource",
+      "pip",
+      "pixel",
+      "play-videos",
+      "portaudio",
+      "python",
+      "python3",
+      "terminal",
+      "video",
+      "wav"
     ],
     "stars": 1881,
     "forks": 152,
@@ -3425,19 +3425,19 @@
     "description": "2021 年成為 Web 開發人員的路線圖 台灣正體中文版",
     "language": "Others",
     "topics": [
-      "developer-roadmap",
-      "frontend",
       "backend",
-      "devops",
-      "taiwanese",
-      "taiwan",
-      "roadmap",
+      "backend-roadmap",
       "computer-science",
-      "engineering",
-      "study-plan",
+      "developer-roadmap",
+      "devops",
       "devops-roadmap",
+      "engineering",
+      "frontend",
       "frontend-roadmap",
-      "backend-roadmap"
+      "roadmap",
+      "study-plan",
+      "taiwan",
+      "taiwanese"
     ],
     "stars": 6581,
     "forks": 738,
@@ -3469,20 +3469,20 @@
     "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
     "language": "JavaScript",
     "topics": [
-      "css",
       "bootstrap",
-      "javascript",
-      "html",
-      "scss",
+      "css",
       "css-framework",
-      "sass"
+      "html",
+      "javascript",
+      "sass",
+      "scss"
     ],
-    "stars": 175700,
-    "forks": 78568,
+    "stars": 175699,
+    "forks": 78570,
     "isArchived": false,
     "createdAt": "2011-07-29T21:19:00Z",
     "starredAt": "2022-06-16T12:59:58Z",
-    "updatedAt": "2026-12-29T01:33:05Z"
+    "updatedAt": "2026-12-29T02:31:56Z"
   },
   {
     "name": "ARDU-swerve",
@@ -3507,20 +3507,20 @@
     "description": "🚀 Generate GitHub profile README easily with the latest add-ons like visitors count, GitHub stats, etc using minimal UI.",
     "language": "TypeScript",
     "topics": [
-      "github",
-      "readme",
-      "generator",
-      "react",
       "gatsby",
+      "generator",
+      "github",
+      "hacktoberfest",
       "markdown",
-      "hacktoberfest"
+      "react",
+      "readme"
     ],
-    "stars": 24512,
-    "forks": 8403,
+    "stars": 24511,
+    "forks": 8402,
     "isArchived": false,
     "createdAt": "2020-07-15T11:20:48Z",
     "starredAt": "2022-06-09T11:27:12Z",
-    "updatedAt": "2026-12-28T18:59:59Z"
+    "updatedAt": "2026-12-29T02:57:21Z"
   },
   {
     "name": "sql-generator",
@@ -3530,26 +3530,26 @@
     "description": "结构化复杂 SQL 生成器（SQL Generator）是由程序员鱼皮开源的纯前端在线工具，支持用 JSON 模板以类似函数调用与嵌套传参的方式编写结构化语句并一键生成完整的复杂 SQL，也可作为通用重复代码生成器使用。项目面向大数据离线分析、Hive 与 Spark 数仓开发及日常 MySQL 查询场景，内置静态参数替换、参数透传、括号嵌套子查询解析与可视化调用树分析功能，有效降低上千行重复 SQL 的维护成本。技术栈基于 Vue 3、TypeScript、Vite、Ant Design Vue 与 Monaco Editor 构建，代码轻量清晰、重逻辑轻页面，适合前端开发者学习递归解析算法与代码编辑器集成，在线体验地址为 http://sql.yupi.icu",
     "language": "Vue",
     "topics": [
-      "bigdata",
-      "hive",
-      "javascript",
-      "json",
-      "spark",
-      "sql",
-      "mysql",
-      "typescript",
-      "vite",
-      "vue",
-      "monaco-editor",
-      "vue3",
       "ant-design-vue",
+      "bigdata",
       "code-generator",
       "data-warehouse",
       "developer-tools",
       "frontend",
+      "hive",
+      "javascript",
+      "json",
+      "monaco-editor",
+      "mysql",
       "online-tool",
+      "spark",
+      "sql",
       "sql-generator",
-      "template-engine"
+      "template-engine",
+      "typescript",
+      "vite",
+      "vue",
+      "vue3"
     ],
     "stars": 3414,
     "forks": 682,
@@ -3566,13 +3566,13 @@
     "description": "A framework for Minecraft Forge that allows for client modifications to be scripted in JavaScript",
     "language": "Kotlin",
     "topics": [
+      "forge",
+      "forge-mod",
+      "hacktoberfest",
       "minecraft",
-      "minecraft-mod",
       "minecraft-forge",
       "minecraft-forge-mod",
-      "forge-mod",
-      "forge",
-      "hacktoberfest"
+      "minecraft-mod"
     ],
     "stars": 198,
     "forks": 41,
@@ -3589,19 +3589,19 @@
     "description": "This repository will assist you in creating a more beautiful and appealing github profile, and you will have access to a comprehensive range of tools and tutorials for beautifying your github profile.  🪄 ⭐  ",
     "language": "Others",
     "topics": [
+      "awsome",
+      "awsome-profile",
+      "beautifygithubprofile",
       "github",
+      "github-api",
       "github-profile",
       "github-profile-readme",
+      "githubprofile",
+      "markdown",
       "profile",
       "profile-readme",
       "readme",
-      "readme-profile",
-      "beautifygithubprofile",
-      "githubprofile",
-      "awsome",
-      "awsome-profile",
-      "github-api",
-      "markdown"
+      "readme-profile"
     ],
     "stars": 12657,
     "forks": 709,
@@ -3618,12 +3618,12 @@
     "description": "Documentation for GitHub Copilot",
     "language": "Others",
     "topics": [],
-    "stars": 23121,
+    "stars": 23122,
     "forks": 2343,
     "isArchived": true,
     "createdAt": "2021-10-23T16:07:04Z",
     "starredAt": "2022-04-30T11:45:15Z",
-    "updatedAt": "2026-12-28T22:44:47Z"
+    "updatedAt": "2026-12-29T04:58:45Z"
   },
   {
     "name": "github-readme-activity-graph",
@@ -3633,14 +3633,14 @@
     "description": "A dynamically generated activity graph to show your GitHub activities of last 31 days.",
     "language": "TypeScript",
     "topics": [
-      "readme",
+      "contribution",
       "dynamic",
       "github-activity",
       "graph",
-      "contribution",
-      "statistics",
+      "hacktoberfest",
       "hacktoberfest2021",
-      "hacktoberfest"
+      "readme",
+      "statistics"
     ],
     "stars": 2373,
     "forks": 1488,
@@ -3672,12 +3672,12 @@
     "description": "Fork this template for the 100 days journal - to keep yourself accountable (multiple languages available)",
     "language": "Others",
     "topics": [
-      "challenge",
-      "learn-to-code",
-      "learn-coding",
       "100daysofcode",
       "100joursdecode",
-      "habit-tracking"
+      "challenge",
+      "habit-tracking",
+      "learn-coding",
+      "learn-to-code"
     ],
     "stars": 7015,
     "forks": 11469,
@@ -3694,10 +3694,10 @@
     "description": "台灣資訊培訓相關資源彙整",
     "language": "Others",
     "topics": [
-      "toi",
-      "ais3",
       "acm",
+      "ais3",
       "apcs",
+      "toi",
       "zerojudge"
     ],
     "stars": 595,

@@ -290,6 +290,23 @@
 - [x] 重新同步 `Andy87877` 164 筆最新真實 Star 快照
 - [x] 完整更新活文件 (`README.md`、`docs/architecture.md`、`docs/iterate.md`、`docs/task.md`、`docs/AGENT.md`)
 
+## Phase 31：電資風格亮色視覺系統重構、全模組零卡頓效能引擎、MVC/OOP/SOLID 深度重構與三層自動化測試 (Unit + Robot + Performance)
+
+- [x] 視覺與 UI/UX 重塑：導入「電資工程儀表板 / 亮色電路藍圖 (EE/CS Light Schematic)」設計系統（亮色為主、工程網格、等寬遙測字體、硬體狀態 LED、IC 晶片品牌圖示、高對比可讀性與深色示波器副主題）
+- [x] 全模組零卡頓效能引擎：移除卡片與區塊昂貴 `backdrop-filter` 合成負擔、建立預先索引查詢引擎 (`RepositoryQueryEngine`)、快取 `Intl.DateTimeFormat`、實作分區髒檢查局部重繪 (Dirty-Check Partial DOM Updates)、`requestAnimationFrame` 繪製排程、被動捲動監聽與 CSS `content-visibility: auto` 隔離
+- [x] 前端 MVC / OOP / SOLID 模組化重構：將 `web/js/` 依單一責任與依賴反轉原則拆分為 `services/` (`StorageService`, `GitHubDataSource`, `RepositoryQueryEngine`, `AnalyticsEngine`, `CsvExportService`, `PerformanceMonitor`) 與 `views/` (`ViewHelpers`, `RepositoryRenderer`, `AnalyticsRenderer`, `StarView`)，並以 `app.js` 作為 Composition Root
+- [x] 後端 Python SOLID/DIP 強化：新增 `IAnalyticsCalculator` 抽象介面並強化 `SyncController` 建構子依賴注入與 `renderers.py` 文件同步
+- [x] 互動體驗強化：搜尋欄快速清除鈕、常用語言依專案數降冪排序、點擊卡片 Topic 標籤直接篩選、點擊數據分析語言/Topic 互動篩選、視覺化柱狀時間軸直方圖、新增快捷鍵 (`a`, `r`) 與即時渲染延遲遙測顯示
+- [x] 三層自動化測試建設：
+  - [x] Python 單元測試 (`tests/unit/`：23 項測試全數 PASS)
+  - [x] 效能基準測試 (`tests/performance/`：7 項高規模 2,000～5,000 筆壓測 SLA 與前端防卡頓契約測試全數 PASS)
+  - [x] Robot Framework 驗收測試擴充 (`tests/*.robot`：42 項契約與整合測試全數 PASS)
+- [x] CI/CD 升級：更新 `.github/workflows/ci-pages.yml` 與 `schedules.yml` 完整執行 Unit + Performance + Robot 三層測試驗證
+- [x] 本機全套測試驗證與真實瀏覽器桌面 (1440px) / 手機 (390px) 零卡頓、零水平溢位與零 console 錯誤 QA
+- [x] 同步更新所有活文件 (`docs/AGENT.md`, `docs/architecture.md`, `docs/iterate.md`, `docs/task.md`, `README.md`)
+- [x] Commit 並 Push 至 `main` 分支，追蹤確認 GitHub Actions CI/CD 全數成功部署
+
+
 
 
 

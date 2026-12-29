@@ -148,10 +148,11 @@ class MarkdownTopicRenderer(IRenderer):
                 f"來源：[Andy87877 的 GitHub Stars]({profile_url})。"
             ),
             "",
-            "這是一個不需要資料庫的 GitHub Star 個人知識庫：Python 同步器負責"
-            "抓取與產生靜態資料，網站則提供即時搜尋、聚焦 Topic、語言篩選、"
-            "Table（預設）／Cards 雙模式、最愛 ⭐ 標註、動態分頁、數據分析 Dashboard、"
-            "排序、本機研究筆記與 CSV 匯出。",
+            "這是一個不需要資料庫的電資工程風 GitHub Star 個人知識庫：Python 同步器負責"
+            "抓取與產生靜態資料，亮色電路藍圖（EE/CS Light Schematic）網站則提供即時預先索引搜尋、"
+            "多選語言／聚焦 Topic（支援 OR/AND 邏輯閘切換）、Table（預設）／Cards 雙模式、"
+            "最愛 ⭐ 標註、動態分頁、互動式頻譜數據分析 Dashboard、零卡頓局部渲染引擎、排序、"
+            "本機研究筆記與 CSV 匯出。",
             "",
         ]
 
@@ -217,18 +218,21 @@ class MarkdownTopicRenderer(IRenderer):
             "python main.py --export csv",
             "```",
             "",
-            "瀏覽 `http://127.0.0.1:8000`。執行 Robot Framework 驗收測試：",
+            "瀏覽 `http://127.0.0.1:8000`。執行三層自動化測試（單元測試、效能基準測試與 Robot Framework 驗收測試）：",
             "",
             "```powershell",
+            "python -m unittest discover -s tests/unit -v",
+            "python -m unittest discover -s tests/performance -v",
             "python -m robot --outputdir artifacts/robot-reports tests",
             "```",
             "",
             "## 架構摘要",
             "",
-            "- Python：`Repository` Model、`AnalyticsCalculator` (SRP 數據計算服務)、"
+            "- Python：`Repository` Model、`IAnalyticsCalculator`／`AnalyticsCalculator` (SRP/DIP 數據計算服務)、"
             "可替換 GitHub Client／分類／渲染策略、`SyncController`、原子檔案發布器。",
-            "- JavaScript：`StarModel`、`StarView`、`StarController` 前端 MVC，支援最愛⭐標註、"
-            "動態分頁與 📊 數據分析 Dashboard。",
+            "- JavaScript：`StarModel`、`StarView`、`StarController` 前端 MVC，搭配 `web/js/services/`"
+            "（`StorageService`、`GitHubDataSource`、`RepositoryQueryEngine`、`AnalyticsEngine`、"
+            "`CsvExportService`、`PerformanceMonitor`）與 `web/js/views/` 子渲染器，實現嚴格 OOP／SOLID 與零卡頓渲染。",
             "- 詳細設計、演進、待辦與協作規範分別見 `docs/architecture.md`、"
             "`docs/iterate.md`、`docs/task.md`、`docs/AGENT.md`。",
             "",

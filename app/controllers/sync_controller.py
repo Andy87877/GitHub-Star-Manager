@@ -7,15 +7,18 @@ from typing import Any, Dict, Optional
 import json
 import os
 
-from app.services.analytics import AnalyticsCalculator
+from app.services.analytics import AnalyticsCalculator, IAnalyticsCalculator
 from app.services.categorizers import (
     FocusedTopicPolicy,
+    ICategorizer,
+    ITopicSelectionPolicy,
     LanguageCategorizer,
     TopicCategorizer,
 )
 from app.services.github_client import GitHubClientFactory, IGitHubClient
 from app.services.publisher import AtomicFilePublisher, IOutputPublisher
 from app.services.renderers import (
+    IRenderer,
     JSONDatasetRenderer,
     MarkdownLanguageRenderer,
     MarkdownTopicRenderer,
@@ -35,25 +38,36 @@ class SyncController:
         client: Optional[IGitHubClient] = None,
         client_type: str = "auto",
         publisher: Optional[IOutputPublisher] = None,
+        language_categorizer: Optional[ICategorizer] = None,
+        topic_categorizer: Optional[ICategorizer] = None,
+        topic_policy: Optional[ITopicSelectionPolicy] = None,
+        analytics_calculator: Optional[IAnalyticsCalculator] = None,
+        language_renderer: Optional[IRenderer] = None,
+        topic_renderer: Optional[IRenderer] = None,
+        dataset_renderer: Optional[IRenderer] = None,
+        metadata_renderer: Optional[SyncMetadataRenderer] = None,
     ) -> None:
         token = os.environ.get("GITHUB_TOKEN")
         self.client = client or GitHubClientFactory.create_client(
             client_type=client_type, token=token
         )
         self.publisher = publisher or AtomicFilePublisher()
-        self.language_categorizer = LanguageCategorizer(sort_categories=True)
-        self.topic_policy = FocusedTopicPolicy(
+        self.language_categorizer = language_categorizer or LanguageCategorizer(
+            sort_categories=True
+        )
+        self.topic_policy = topic_policy or FocusedTopicPolicy(
             minimum_repository_count=2,
             maximum_categories=30,
         )
-        self.topic_categorizer = TopicCategorizer(
+        self.topic_categorizer = topic_categorizer or TopicCategorizer(
             sort_categories=False,
             selection_policy=self.topic_policy,
         )
-        self.language_renderer = MarkdownLanguageRenderer()
-        self.topic_renderer = MarkdownTopicRenderer()
-        self.dataset_renderer = JSONDatasetRenderer()
-        self.metadata_renderer = SyncMetadataRenderer()
+        self.analytics_calculator = analytics_calculator or AnalyticsCalculator()
+        self.language_renderer = language_renderer or MarkdownLanguageRenderer()
+        self.topic_renderer = topic_renderer or MarkdownTopicRenderer()
+        self.dataset_renderer = dataset_renderer or JSONDatasetRenderer()
+        self.metadata_renderer = metadata_renderer or SyncMetadataRenderer()
 
     def sync(
         self,
@@ -106,7 +120,7 @@ class SyncController:
             delta_count = 0
             formatted_delta = "0"
 
-        analytics_data = AnalyticsCalculator.calculate(repositories)
+        analytics_data = self.analytics_calculator.compute(repositories)
         metadata: Dict[str, Any] = {
             "username": username,
             "profileUrl": f"https://github.com/{username}?tab=stars",

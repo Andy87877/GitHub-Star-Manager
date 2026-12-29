@@ -57,6 +57,8 @@ Metadata Computes Delta And Formatted Time
 Static Pages Workflow Verifies Before Deploying
     ${workflow}=    Get File    ${CURDIR}${/}..${/}.github${/}workflows${/}ci-pages.yml
     Should Contain    ${workflow}    name: CI and deploy static site
+    Should Contain    ${workflow}    python -m unittest discover -s tests/unit
+    Should Contain    ${workflow}    python -m unittest discover -s tests/performance
     Should Contain    ${workflow}    python -m robot
     Should Contain    ${workflow}    needs: verify
     Should Contain    ${workflow}    actions/upload-pages-artifact@v4

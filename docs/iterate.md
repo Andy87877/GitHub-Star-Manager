@@ -478,6 +478,43 @@
   - Robot Framework 測試套件 37 項測試全數 37 / 37 PASS 100% 通過！
 - **狀態**：完成。
 
+---
+
+## Iteration 31：電資亮色電路藍圖重構（EE/CS Light Schematic）、全模組零卡頓引擎、MVC/OOP/SOLID 深度重構與三層自動化測試
+
+- **日期**：2026-12-29
+- **使用者回饋與目標**：
+  - 原網站過於籠統缺乏特色，期望打造**以亮色為主的電資工程感（EE/CS）**視覺與高質感 UI/UX。
+  - **全模組不得出現卡頓現象**，並嚴格落實 **MVC / OOP / SOLID**。
+  - 補齊**單元測試、Robot Framework 測試與效能測試**，邊寫邊同步更新 `docs/` 活文件，並 `git push` 至 `main` 確認 GitHub Actions CI/CD 全數成功。
+- **根因診斷（舊版卡頓與單調主因）**：
+  1. 視覺過於泛用紫藍 Glassmorphism，在卡片、統計列、工具列與分頁條全面套用 `backdrop-filter: blur(12px~16px)` 與 `transition: all`，捲動時造成 GPU 反覆合成重繪。
+  2. `StarView.js` 在表格與卡片迴圈內對每一列重複 `new Intl.DateTimeFormat(...)`（單頁至全量高達數百次配置），造成主執行緒停頓。
+  3. `StarModel.js` 為 574 行單體類別，且每次輸入搜尋或排序均重組全文陣列與呼叫 `Date.parse()`；`StarController.render()` 無差異檢查，連微互動也全量重建晶片與表格 DOM 並重置水平捲動位置；捲動監聽未使用 `{ passive: true }`。
+- **架構與設計決策**：
+  - **電資亮色電路藍圖視覺系統 (`web/index.html`, `web/css/style.css`)**：
+    - 以潔淨實驗室陶瓷白表面 + 淡藍工程點陣／96px 毫米網格為基底，導入電路鈷藍 (`#0057ff`)、邏輯青 (`#0284c7`)、訊號綠 (`#059669`)、鍍金銅 (`#d97706`) 高對比訊號色系，客製矽晶片 IC 星形 SVG 標誌、`EECS.KB` 徽章、`SYS.SIGNAL` 狀態燈、`CH-01..CH-04` 四通道遙測卡、`>_` 指令搜尋列（含一鍵清除與 `/` 鍵帽）與雙軸直方圖頻譜分析 Modal；深色模式升級為單幀瞬切之示波器分析儀配色。
+  - **前端 MVC + SOLID 服務化重構 (`web/js/`)**：
+    - 建立 `web/js/services/`：`StorageService`（含記憶體快取 + LSP `MemoryStorageService`）、`GitHubDataSource`（`AbortController` 防競態）、`RepositoryQueryEngine`（預先索引 `_baseSearchIndex`、`_topicSet`、數值時間戳與 OCP `SORT_STRATEGIES`）、`AnalyticsEngine`（版本記憶化）、`CsvExportService`（公式注入防禦）、`PerformanceMonitor`（高精度遙測 + `requestAnimationFrame` 合併排程）。
+    - 建立 `web/js/views/` 子模組：`ViewHelpers`（模組級快取 `Intl.DateTimeFormat`）、`RepositoryRenderer`（`TableViewRenderer` / `CardViewRenderer` 策略模式）、`AnalyticsRenderer`（互動點擊篩選 + 直方圖）、`StarView`（`_signatures` 分區髒檢查 + 保留晶片 `scrollLeft`）。
+    - `web/js/app.js` 作為 Composition Root 完整組裝依賴；`StarController.js` 改用 rAF 佇列、被動捲動監聽與擴充快捷鍵（`/`, `Esc`, `t`, `a`, `r`, `d`, `?`）。
+  - **後端 Python SOLID 強化 (`app/`)**：
+    - `app/services/analytics.py` 新增 `IAnalyticsCalculator` 介面；`SyncController` 支援完整建構子依賴注入；更新 `renderers.py` 同步 README 三層測試指令與架構說明。
+  - **三層自動化測試與 CI/CD 升級**：
+    - 新增 `tests/unit/`（23 項單元測試，0.021s 全數通過）。
+    - 新增 `tests/performance/test_performance_benchmarks.py`（7 項效能與防卡頓測試，0.165s 全數通過，產出 `artifacts/perf-reports/benchmark.json`）。
+    - 擴充 `tests/test_web_contract.robot`、`tests/test_cli_sync.robot` 並新增 `tests/test_performance.robot`（42 / 42 全數通過）。
+    - 更新 `.github/workflows/ci-pages.yml` 與 `schedules.yml` 於部署與同步前強制執行 Unit + Performance + Robot 三層測試。
+- **實測效能數據與真實瀏覽器 QA**：
+  - 後端 ETL 基準：183 筆真實快照端到端 `1.30ms`；5,000 筆分類 `3.39ms`、統計 `6.48ms`；2,000 筆渲染 `32.52ms`、完整同步寫入 `44.74ms`；前端 CSS+JS gzip 傳輸僅 `27.7 KB`。
+  - 真實瀏覽器（`1440×900` 桌面 + `390×844` 手機）QA：
+    - Console 0 error / 0 warning；實測搜尋與篩選延遲 `QUERY 0.0–0.2ms · DOM 2.0–5.7ms`。
+    - 驗證搜尋清除、多選 Topic OR/AND 邏輯閘切換、Cards 點擊 `#topic` 篩選、Analytics 點擊語言頻譜條篩選、筆記儲存、快捷鍵 Modal、深／淺主題切換與分頁導航全部正常。
+    - `390×844` 手機版整頁寬度 `375px <= 390px` 零水平溢位，Table 僅於 `.table-shell` 內平滑橫向捲動。
+    - 依瀏覽器 QA 回饋進一步微調：`LANG BUS` 改依專案數量降冪排序（Python / TypeScript / JavaScript 置前）、右下回頂按鈕移至右側安全槽避免重疊 `末頁 »`、移除 `body` 變色延遲讓主題單幀瞬切、最佳化橫向捲動條視覺。
+- **狀態**：推送至 `main` 並驗證遠端 GitHub Actions CI/CD。
+
+
 
 
 

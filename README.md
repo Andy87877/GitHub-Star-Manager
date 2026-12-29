@@ -1,8 +1,8 @@
 # Andy87877 的 GitHub Stars
 
-> 收錄 **183** 個公開 Star；資料快照：`2026-12-29 10:07:09 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **183** 個公開 Star；資料快照：`2026-12-29 13:45:13 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
-這是一個不需要資料庫的 GitHub Star 個人知識庫：Python 同步器負責抓取與產生靜態資料，網站則提供即時搜尋、聚焦 Topic、語言篩選、Table（預設）／Cards 雙模式、最愛 ⭐ 標註、動態分頁、數據分析 Dashboard、排序、本機研究筆記與 CSV 匯出。
+這是一個不需要資料庫的電資工程風 GitHub Star 個人知識庫：Python 同步器負責抓取與產生靜態資料，亮色電路藍圖（EE/CS Light Schematic）網站則提供即時預先索引搜尋、多選語言／聚焦 Topic（支援 OR/AND 邏輯閘切換）、Table（預設）／Cards 雙模式、最愛 ⭐ 標註、動態分頁、互動式頻譜數據分析 Dashboard、零卡頓局部渲染引擎、排序、本機研究筆記與 CSV 匯出。
 
 ## 📊 數據圖表與統計視覺化
 
@@ -57,16 +57,16 @@ pie title 程式語言分佈 Top 10
 
 | 專案名稱 | 主要語言 | Stars ⭐ | 描述摘要 |
 | :--- | :---: | :---: | :--- |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `571,836` | Master programming by recreating your favorite technologies from scratch. |
-| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `514,188` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,681` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,001` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,736` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `359,501` | Skills for Real Engineers. Straight from my .agents directory. |
-| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,190` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
-| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,243` | Linux kernel source tree |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `243,690` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
-| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `204,886` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `571,867` | Master programming by recreating your favorite technologies from scratch. |
+| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `514,449` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,687` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,008` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
+| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,744` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `359,683` | Skills for Real Engineers. Straight from my .agents directory. |
+| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,229` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
+| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,256` | Linux kernel source tree |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `243,724` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
+| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `204,903` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
 
 ## 資料即時性與數據分析
 
@@ -91,16 +91,18 @@ python main.py --analytics
 python main.py --export csv
 ```
 
-瀏覽 `http://127.0.0.1:8000`。執行 Robot Framework 驗收測試：
+瀏覽 `http://127.0.0.1:8000`。執行三層自動化測試（單元測試、效能基準測試與 Robot Framework 驗收測試）：
 
 ```powershell
+python -m unittest discover -s tests/unit -v
+python -m unittest discover -s tests/performance -v
 python -m robot --outputdir artifacts/robot-reports tests
 ```
 
 ## 架構摘要
 
-- Python：`Repository` Model、`AnalyticsCalculator` (SRP 數據計算服務)、可替換 GitHub Client／分類／渲染策略、`SyncController`、原子檔案發布器。
-- JavaScript：`StarModel`、`StarView`、`StarController` 前端 MVC，支援最愛⭐標註、動態分頁與 📊 數據分析 Dashboard。
+- Python：`Repository` Model、`IAnalyticsCalculator`／`AnalyticsCalculator` (SRP/DIP 數據計算服務)、可替換 GitHub Client／分類／渲染策略、`SyncController`、原子檔案發布器。
+- JavaScript：`StarModel`、`StarView`、`StarController` 前端 MVC，搭配 `web/js/services/`（`StorageService`、`GitHubDataSource`、`RepositoryQueryEngine`、`AnalyticsEngine`、`CsvExportService`、`PerformanceMonitor`）與 `web/js/views/` 子渲染器，實現嚴格 OOP／SOLID 與零卡頓渲染。
 - 詳細設計、演進、待辦與協作規範分別見 `docs/architecture.md`、`docs/iterate.md`、`docs/task.md`、`docs/AGENT.md`。
 
 ## 📄 授權條款 (License)

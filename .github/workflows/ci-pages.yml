@@ -1,4 +1,4 @@
-# Robot CI gates the pure-static GitHub Pages deployment.
+# Unit, Performance, and Robot CI gates the pure-static GitHub Pages deployment.
 name: CI and deploy static site
 
 on:
@@ -35,6 +35,12 @@ jobs:
       - name: Install project dependencies
         run: python -m pip install -r config/requirements.txt
 
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests/unit -v
+
+      - name: Run performance benchmark tests
+        run: python -m unittest discover -s tests/performance -v
+
       - name: Run Robot Framework acceptance tests
         run: python -m robot --outputdir artifacts/robot tests
 
@@ -48,12 +54,14 @@ jobs:
           assert meta['isLiveSnapshot'] is True;
           assert pathlib.Path('web/index.html').is_file()"
 
-      - name: Upload Robot report
+      - name: Upload test and performance reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: robot-report-${{ github.run_id }}
-          path: artifacts/robot
+          name: test-reports-${{ github.run_id }}
+          path: |
+            artifacts/robot
+            artifacts/perf-reports
           if-no-files-found: error
           retention-days: 14
 

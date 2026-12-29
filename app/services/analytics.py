@@ -1,15 +1,29 @@
 """
 Analytics calculator service for GitHub Star Manager.
-Implements SRP (Single Responsibility Principle) for computing repository dataset metrics.
+Implements SRP (Single Responsibility Principle) and DIP (Dependency Inversion Principle)
+for computing repository dataset metrics.
 """
 
-from typing import List, Dict, Any, Optional
-from collections import Counter, defaultdict
+from abc import ABC, abstractmethod
+from collections import Counter
+from typing import Any, Dict, List
 from app.models.repository import Repository
 
 
-class AnalyticsCalculator:
+class IAnalyticsCalculator(ABC):
+    """Abstract interface for repository analytics computation."""
+
+    @abstractmethod
+    def compute(self, repositories: List[Repository]) -> Dict[str, Any]:
+        """Compute statistical metrics for a repository collection."""
+
+
+class AnalyticsCalculator(IAnalyticsCalculator):
     """Computes statistical metrics and distributions for repository collections."""
+
+    def compute(self, repositories: List[Repository]) -> Dict[str, Any]:
+        """Instance method implementing IAnalyticsCalculator."""
+        return self.calculate(repositories)
 
     @staticmethod
     def calculate(repositories: List[Repository]) -> Dict[str, Any]:
@@ -24,6 +38,7 @@ class AnalyticsCalculator:
                 "languageBreakdown": {},
                 "topTopics": [],
                 "starredByYear": {},
+                "createdByYear": {},
             }
 
         total_count = len(repositories)

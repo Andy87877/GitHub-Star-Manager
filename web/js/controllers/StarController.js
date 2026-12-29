@@ -1,10 +1,14 @@
 /**
- * Frontend Controller: translates user intent into Model updates and View work.
+ * StarController (MVC Controller)
+ * Coordinates user intents, rAF-coalesced rendering, passive scroll monitoring,
+ * keyboard shortcuts, and interactive filtering with zero main-thread jank.
  */
+
 export class StarController {
-  constructor(model, view) {
+  constructor(model, view, { performanceMonitor = null } = {}) {
     this.model = model;
     this.view = view;
+    this.performanceMonitor = performanceMonitor || model.performanceMonitor;
     this.activeNoteRepoName = null;
   }
 
@@ -12,87 +16,133 @@ export class StarController {
     this.view.applyTheme(this.model.getTheme());
     this.bindEvents();
     await this.model.loadCachedDataset();
-    this.render();
+    this.renderNow();
     await this.refreshLiveData({ announce: false });
   }
 
+  scheduleRender() {
+    this.performanceMonitor.scheduleFrame('ui-render', () => this.renderNow());
+  }
+
   render() {
-    const paginatedRepos = this.model.getPaginatedRepositories();
-    const paginationInfo = {
-      currentPage: this.model.currentPage,
-      totalPages: this.model.getTotalPages(),
-      pageSize: this.model.pageSize,
-      totalCount: this.model.filteredRepositories.length
-    };
-    this.view.renderStats(this.model.getStatistics());
-    this.view.renderStatus(this.model.dataStatus);
-    this.view.renderActiveFilters(this.model.filters);
-    this.view.renderFilters(
-      this.model.languages,
-      this.model.topics,
-      this.model.filters
-    );
-    this.view.renderRepositories(
-      paginatedRepos,
-      this.model.notes,
-      this.model.favorites,
-      this.model.viewMode,
-      paginationInfo,
-      this.model.filters.sortBy
-    );
-    this.view.renderViewToggle(this.model.viewMode);
-    this.syncControls();
+    this.scheduleRender();
+  }
+
+  renderNow() {
+    this.performanceMonitor.measureRender(() => {
+      const paginatedRepos = this.model.getPaginatedRepositories();
+      const paginationInfo = {
+        currentPage: this.model.currentPage,
+        totalPages: this.model.getTotalPages(),
+        pageSize: this.model.pageSize,
+        totalCount: this.model.filteredRepositories.length
+      };
+      const v = this.model.versions;
+      const repoSignature = [
+        this.model.viewMode,
+        this.model.filters.sortBy,
+        this.model.currentPage,
+        this.model.pageSize,
+        v.dataset,
+        v.filters,
+        v.notes,
+        v.favorites,
+        v.view,
+        v.page
+      ].join(':');
+
+      this.view.renderStats(this.model.getStatistics());
+      this.view.renderStatus(this.model.dataStatus);
+      this.view.renderSearchClear(this.model.filters.keyword);
+      this.view.renderActiveFilters(this.model.filters);
+      this.view.renderFilters(
+        this.model.languages,
+        this.model.topics,
+        this.model.filters,
+        this.model.languageCounts
+      );
+      this.view.renderRepositories(
+        paginatedRepos,
+        this.model.notes,
+        this.model.favorites,
+        this.model.viewMode,
+        paginationInfo,
+        this.model.filters.sortBy,
+        repoSignature
+      );
+      this.view.renderViewToggle(this.model.viewMode);
+      this.syncControls();
+    });
+    this.view.renderTelemetry(this.performanceMonitor.getTelemetry());
   }
 
   syncControls() {
-    document.getElementById('searchInput').value = this.model.filters.keyword;
-    document.getElementById('sortSelect').value = this.model.filters.sortBy;
-    document.getElementById('archiveSelect').value = this.model.filters.archive;
+    const searchInput = this.view.searchInput || document.getElementById('searchInput');
+    if (searchInput && document.activeElement !== searchInput) {
+      searchInput.value = this.model.filters.keyword;
+    }
+    const sortSelect = document.getElementById('sortSelect');
+    if (sortSelect) sortSelect.value = this.model.filters.sortBy;
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) archiveSelect.value = this.model.filters.archive;
   }
 
   updateFilter(name, value) {
     this.model.filters[name] = value;
     this.model.applyFilters();
-    this.render();
+    this.scheduleRender();
   }
 
   async refreshLiveData({ announce = true } = {}) {
     this.view.setRefreshBusy(true);
     try {
       const count = await this.model.refreshFromGitHub();
-      this.render();
+      this.scheduleRender();
       if (announce) this.view.showToast(`已取得 GitHub 即時資料，共 ${count} 筆。`, 'success');
     } catch (error) {
       this.model.markLiveRefreshFailed(error);
-      this.render();
-      if (announce) this.view.showToast(this.model.dataStatus.message, 'warning');
+      this.scheduleRender();
+      if (announce && error?.name !== 'AbortError') {
+        this.view.showToast(this.model.dataStatus.message, 'warning');
+      }
     } finally {
       this.view.setRefreshBusy(false);
     }
   }
 
   bindEvents() {
-    let debounceTimer;
-    document.getElementById('searchInput').addEventListener('input', event => {
+    let debounceTimer = null;
+    const searchInput = this.view.searchInput || document.getElementById('searchInput');
+    searchInput.addEventListener('input', event => {
+      const value = event.target.value;
+      this.view.renderSearchClear(value);
       window.clearTimeout(debounceTimer);
-      debounceTimer = window.setTimeout(
-        () => this.updateFilter('keyword', event.target.value),
-        160
-      );
+      debounceTimer = window.setTimeout(() => {
+        this.updateFilter('keyword', value);
+      }, 100);
     });
+
+    if (this.view.clearSearchBtn) {
+      this.view.clearSearchBtn.addEventListener('click', () => {
+        window.clearTimeout(debounceTimer);
+        searchInput.value = '';
+        this.updateFilter('keyword', '');
+        searchInput.focus();
+      });
+    }
 
     if (document.getElementById('languageSelect')) {
       document.getElementById('languageSelect').addEventListener('change', event => {
         if (event.target.value === 'all') this.model.clearLanguages();
         else this.model.toggleLanguage(event.target.value);
-        this.render();
+        this.scheduleRender();
       });
     }
     if (document.getElementById('topicSelect')) {
       document.getElementById('topicSelect').addEventListener('change', event => {
         if (event.target.value === 'all') this.model.clearTopics();
         else this.model.toggleTopic(event.target.value);
-        this.render();
+        this.scheduleRender();
       });
     }
     [
@@ -109,34 +159,34 @@ export class StarController {
       const chip = event.target.closest('[data-lang]');
       if (chip) {
         this.model.toggleLanguage(chip.dataset.lang);
-        this.render();
+        this.scheduleRender();
       }
     });
+
     document.getElementById('topicChips').addEventListener('click', event => {
       const chip = event.target.closest('[data-topic]');
       if (chip) {
         this.model.toggleTopic(chip.dataset.topic);
-        this.render();
+        this.scheduleRender();
       }
     });
 
     document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      window.clearTimeout(debounceTimer);
       this.model.clearFilters();
-      this.render();
-      document.getElementById('searchInput').focus();
+      searchInput.value = '';
+      this.scheduleRender();
+      searchInput.focus();
     });
 
     document.getElementById('viewModeToggle').addEventListener('click', event => {
       const button = event.target.closest('[data-view-mode]');
       if (!button) return;
       this.model.setViewMode(button.dataset.viewMode);
-      this.render();
+      this.scheduleRender();
     });
 
-    document.getElementById('refreshDataBtn').addEventListener(
-      'click',
-      () => this.refreshLiveData()
-    );
+    document.getElementById('refreshDataBtn').addEventListener('click', () => this.refreshLiveData());
 
     if (this.view.activeFiltersBar) {
       this.view.activeFiltersBar.addEventListener('click', event => {
@@ -144,7 +194,7 @@ export class StarController {
         if (toggleModeBtn) {
           const newMode = this.model.filters.topicMatchMode === 'all' ? 'any' : 'all';
           this.model.setTopicMatchMode(newMode);
-          this.render();
+          this.scheduleRender();
           return;
         }
 
@@ -153,15 +203,16 @@ export class StarController {
           const filterName = removeBtn.dataset.filter;
           const filterValue = removeBtn.dataset.value;
           if (filterName === 'keyword') {
+            searchInput.value = '';
             this.updateFilter('keyword', '');
           } else if (filterName === 'language') {
             if (filterValue) this.model.toggleLanguage(filterValue);
             else this.model.clearLanguages();
-            this.render();
+            this.scheduleRender();
           } else if (filterName === 'topic') {
             if (filterValue) this.model.toggleTopic(filterValue);
             else this.model.clearTopics();
-            this.render();
+            this.scheduleRender();
           } else if (filterName === 'archive') {
             this.updateFilter('archive', 'active');
           }
@@ -170,7 +221,8 @@ export class StarController {
 
         if (event.target.id === 'clearAllActiveFiltersBtn') {
           this.model.clearFilters();
-          this.render();
+          searchInput.value = '';
+          this.scheduleRender();
         }
       });
     }
@@ -181,25 +233,49 @@ export class StarController {
         this.updateFilter('sortBy', th.dataset.sortBy);
         return;
       }
+
+      const cardTopic = event.target.closest('[data-card-topic]');
+      if (cardTopic) {
+        const topic = cardTopic.dataset.cardTopic;
+        if (topic) {
+          this.model.toggleTopic(topic);
+          this.scheduleRender();
+          this.view.showToast(`已切換篩選標籤 #${topic}`, 'info');
+        }
+        return;
+      }
+
       const copyBtn = event.target.closest('.copy-url-btn');
       if (copyBtn) {
         const url = copyBtn.dataset.url;
         try {
           await navigator.clipboard.writeText(url);
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = '✓';
+          copyBtn.classList.add('copied');
+          window.setTimeout(() => {
+            copyBtn.textContent = prev;
+            copyBtn.classList.remove('copied');
+          }, 1100);
           this.view.showToast('已複製專案 URL 到剪貼簿！', 'success');
         } catch {
           this.view.showToast(`專案 URL: ${url}`, 'info');
         }
         return;
       }
+
       const favBtn = event.target.closest('.toggle-fav-btn');
       if (favBtn) {
         const fullName = favBtn.dataset.fullName;
         const isFav = this.model.toggleFavorite(fullName);
-        this.render();
-        this.view.showToast(isFav ? `已標註 ${fullName} 為最愛` : `已取消 ${fullName} 最愛標註`, 'info');
+        this.scheduleRender();
+        this.view.showToast(
+          isFav ? `已標註 ${fullName} 為最愛` : `已取消 ${fullName} 最愛標註`,
+          'info'
+        );
         return;
       }
+
       const noteBtn = event.target.closest('.edit-note-btn');
       if (noteBtn) {
         this.activeNoteRepoName = noteBtn.dataset.fullName;
@@ -211,15 +287,28 @@ export class StarController {
       }
     });
 
+    // Passive + rAF-throttled scroll listener (zero scroll jank)
     if (this.view.backToTopBtn) {
-      window.addEventListener('scroll', () => {
-        this.view.backToTopBtn.hidden = window.scrollY < 300;
-      });
+      let lastHidden = true;
+      window.addEventListener(
+        'scroll',
+        () => {
+          this.performanceMonitor.scheduleFrame('scroll-top-btn', () => {
+            const shouldHide = window.scrollY < 320;
+            if (shouldHide !== lastHidden) {
+              lastHidden = shouldHide;
+              this.view.backToTopBtn.hidden = shouldHide;
+            }
+          });
+        },
+        { passive: true }
+      );
       this.view.backToTopBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
 
+    // Note Modal
     this.view.saveNoteBtn.addEventListener('click', () => this.saveNote());
     this.view.closeNoteModalBtn.addEventListener('click', () => this.view.closeNoteModal());
     this.view.noteModal.addEventListener('click', event => {
@@ -229,7 +318,7 @@ export class StarController {
       if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') this.saveNote();
     });
 
-    // Analytics Modal Events
+    // Analytics Modal + interactive click-to-filter inside Analytics
     this.view.analyticsBtn.addEventListener('click', event => {
       this.view.openAnalyticsModal(this.model.calculateAnalytics(), event.currentTarget);
     });
@@ -237,46 +326,68 @@ export class StarController {
       this.view.closeAnalyticsModal();
     });
     this.view.analyticsModal.addEventListener('click', event => {
-      if (event.target === this.view.analyticsModal) this.view.closeAnalyticsModal();
+      if (event.target === this.view.analyticsModal) {
+        this.view.closeAnalyticsModal();
+        return;
+      }
+      const langTrigger = event.target.closest('[data-analytics-lang]');
+      if (langTrigger) {
+        const lang = langTrigger.dataset.analyticsLang;
+        this.model.clearLanguages();
+        this.model.toggleLanguage(lang);
+        this.view.closeAnalyticsModal();
+        this.scheduleRender();
+        this.view.showToast(`已篩選主要語言：${lang}`, 'info');
+        return;
+      }
+      const topicTrigger = event.target.closest('[data-analytics-topic]');
+      if (topicTrigger) {
+        const topic = topicTrigger.dataset.analyticsTopic;
+        this.model.clearTopics();
+        this.model.toggleTopic(topic);
+        this.view.closeAnalyticsModal();
+        this.scheduleRender();
+        this.view.showToast(`已篩選 Topic：#${topic}`, 'info');
+      }
     });
 
     // Pagination Events
     if (this.view.pageSizeSelect) {
       this.view.pageSizeSelect.addEventListener('change', event => {
         this.model.setPageSize(event.target.value);
-        this.render();
+        this.scheduleRender();
       });
     }
     if (this.view.firstPageBtn) {
       this.view.firstPageBtn.addEventListener('click', () => {
         this.model.setPage(1);
-        this.render();
+        this.scheduleRender();
         this.scrollToRepositories();
       });
     }
     if (this.view.prevPageBtn) {
       this.view.prevPageBtn.addEventListener('click', () => {
         this.model.setPage(this.model.currentPage - 1);
-        this.render();
+        this.scheduleRender();
         this.scrollToRepositories();
       });
     }
     if (this.view.nextPageBtn) {
       this.view.nextPageBtn.addEventListener('click', () => {
         this.model.setPage(this.model.currentPage + 1);
-        this.render();
+        this.scheduleRender();
         this.scrollToRepositories();
       });
     }
     if (this.view.lastPageBtn) {
       this.view.lastPageBtn.addEventListener('click', () => {
         this.model.setPage(this.model.getTotalPages());
-        this.render();
+        this.scheduleRender();
         this.scrollToRepositories();
       });
     }
 
-    // Shortcuts Modal Events
+    // Shortcuts Modal
     if (this.view.shortcutsBtn) {
       this.view.shortcutsBtn.addEventListener('click', event => {
         this.view.openShortcutsModal(event.currentTarget);
@@ -293,18 +404,23 @@ export class StarController {
       });
     }
 
+    // Global Keyboard Deck
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         if (this.view.noteModal.classList.contains('active')) this.view.closeNoteModal();
-        if (this.view.analyticsModal.classList.contains('active')) this.view.closeAnalyticsModal();
-        if (this.view.shortcutsModal?.classList.contains('active')) this.view.closeShortcutsModal();
+        else if (this.view.analyticsModal.classList.contains('active')) this.view.closeAnalyticsModal();
+        else if (this.view.shortcutsModal?.classList.contains('active')) this.view.closeShortcutsModal();
+        else if (document.activeElement === searchInput) searchInput.blur();
+        return;
       }
+
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       const tagName = document.activeElement?.tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tagName)) return;
 
       if (event.key === '/') {
         event.preventDefault();
-        document.getElementById('searchInput').focus();
+        searchInput.focus();
       } else if (event.key === '?') {
         event.preventDefault();
         this.view.toggleShortcutsModal();
@@ -312,46 +428,56 @@ export class StarController {
         event.preventDefault();
         const nextMode = this.model.viewMode === 'table' ? 'cards' : 'table';
         this.model.setViewMode(nextMode);
-        this.render();
+        this.scheduleRender();
       } else if (event.key === 'd' || event.key === 'D') {
         event.preventDefault();
-        const current = document.documentElement.dataset.theme;
-        const next = current === 'dark' ? 'light' : 'dark';
-        this.model.setTheme(next);
-        this.view.applyTheme(next);
+        this.toggleTheme();
+      } else if (event.key === 'a' || event.key === 'A') {
+        event.preventDefault();
+        if (this.view.analyticsModal.classList.contains('active')) {
+          this.view.closeAnalyticsModal();
+        } else {
+          this.view.openAnalyticsModal(this.model.calculateAnalytics());
+        }
+      } else if (event.key === 'r' || event.key === 'R') {
+        event.preventDefault();
+        this.openRandomRepository();
       }
     });
 
-    this.view.themeToggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme;
-      const next = current === 'dark' ? 'light' : 'dark';
-      this.model.setTheme(next);
-      this.view.applyTheme(next);
-    });
+    this.view.themeToggleBtn.addEventListener('click', () => this.toggleTheme());
+    document.getElementById('randomBtn').addEventListener('click', () => this.openRandomRepository());
+    document.getElementById('exportCsvBtn').addEventListener('click', () => this.exportCsv());
+  }
 
-    document.getElementById('randomBtn').addEventListener('click', () => {
-      const repository = this.model.getRandomRepository();
-      if (!repository) {
-        this.view.showToast('目前沒有符合條件的專案。', 'warning');
-        return;
-      }
-      const opened = window.open(repository.url, '_blank', 'noopener,noreferrer');
-      if (opened) opened.opener = null;
-    });
+  toggleTheme() {
+    const current = document.documentElement.dataset.theme;
+    const next = current === 'dark' ? 'light' : 'dark';
+    this.model.setTheme(next);
+    this.view.applyTheme(next);
+  }
 
-    document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const blob = new Blob(
-        ['\ufeff', this.model.exportToCSV()],
-        { type: 'text/csv;charset=utf-8' }
-      );
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `andy87877-github-stars-${new Date().toISOString().slice(0, 10)}.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
-      this.view.showToast('已匯出目前篩選結果。', 'success');
+  openRandomRepository() {
+    const repository = this.model.getRandomRepository();
+    if (!repository) {
+      this.view.showToast('目前沒有符合條件的專案。', 'warning');
+      return;
+    }
+    const opened = window.open(repository.url, '_blank', 'noopener,noreferrer');
+    if (opened) opened.opener = null;
+  }
+
+  exportCsv() {
+    const blob = new Blob(['\ufeff', this.model.exportToCSV()], {
+      type: 'text/csv;charset=utf-8'
     });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `andy87877-github-stars-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+    this.view.showToast('已匯出目前篩選結果。', 'success');
   }
 
   saveNote() {
@@ -359,7 +485,7 @@ export class StarController {
     this.model.setNote(this.activeNoteRepoName, this.view.noteTextarea.value);
     this.view.closeNoteModal();
     this.view.showToast('研究筆記已儲存在這個瀏覽器。', 'success');
-    this.render();
+    this.scheduleRender();
   }
 
   scrollToRepositories() {

@@ -5,71 +5,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Andy87877 GitHub Star Manager</title>
-  <meta name="description" content="即時搜尋與整理 Andy87877 的公開 GitHub Stars，支援語言、Topic、封存狀態、排序、研究筆記與 CSV 匯出。">
+  <title>Andy87877 GitHub Star Manager // EE/CS Knowledge Workbench</title>
+  <meta name="description" content="電資工程風格的 Andy87877 GitHub Stars 即時知識庫工作台，支援預先索引秒搜、多選語言與 Topic 邏輯閘篩選、頻譜數據分析、本機研究筆記與 CSV 匯出。">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
   <a class="skip-link" href="#repositories">跳至專案清單</a>
-  <div class="bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow-2" aria-hidden="true"></div>
 
   <div class="container">
     <header class="navbar">
       <a class="brand" href="https://github.com/Andy87877?tab=stars" target="_blank" rel="noopener noreferrer"
         aria-label="前往 Andy87877 的 GitHub Stars">
-        <span class="brand-icon" aria-hidden="true">★</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2V6M18 2V6M24 2V6M12 30V34M18 30V34M24 30V34M2 12H6M2 18H6M2 24H6M30 12H34M30 18H34M30 24H34"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="7" y="7" width="22" height="22" rx="3" stroke="currentColor" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+            <path d="M18 11.5L19.85 15.65L24.35 16.15L20.95 19.15L21.95 23.6L18 21.3L14.05 23.6L15.05 19.15L11.65 16.15L16.15 15.65L18 11.5Z"
+              fill="currentColor"/>
+          </svg>
+        </span>
         <span class="brand-title">
-          <strong>GitHub Star Manager</strong>
-          <small>Andy87877 的開源知識庫</small>
+          <span class="brand-heading-row">
+            <strong>GitHub Star Manager</strong>
+            <span class="brand-badge">EECS.KB</span>
+          </span>
+          <small>Andy87877 開源知識庫 · 零資料庫靜態索引工作台</small>
         </span>
       </a>
       <nav class="nav-actions" aria-label="收藏庫工具">
-        <button id="analyticsBtn" type="button" class="btn">📊 數據分析</button>
-        <button id="randomBtn" type="button" class="btn btn-primary">🎲 隨機探索</button>
+        <button id="analyticsBtn" type="button" class="btn" title="開啟頻譜與數據分析 (a)">📊 數據分析</button>
+        <button id="randomBtn" type="button" class="btn btn-primary" title="隨機探索專案 (r)">🎲 隨機探索</button>
         <button id="exportCsvBtn" type="button" class="btn">⇩ 匯出 CSV</button>
         <button id="shortcutsBtn" type="button" class="btn btn-icon-only" aria-label="鍵盤快捷鍵指南" title="鍵盤快捷鍵指南 (?)">⌨️</button>
-        <button id="themeToggleBtn" type="button" class="btn btn-icon-only" aria-label="切換為深色主題">🌙</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-icon-only" aria-label="切換為深色主題" title="切換為深色主題 (d)">🌙</button>
       </nav>
     </header>
 
     <section id="dataStatus" class="data-status" data-state="loading" aria-live="polite" aria-atomic="true">
-      <span class="status-dot" aria-hidden="true"></span>
-      <div>
-        <strong id="dataStatusTitle">資料載入中</strong>
+      <div class="status-led-wrap" aria-hidden="true">
+        <span class="status-dot"></span>
+      </div>
+      <div class="status-copy">
+        <div class="status-headline">
+          <span class="status-code">SYS.SIGNAL</span>
+          <strong id="dataStatusTitle">資料載入中</strong>
+        </div>
         <p id="dataStatusDetail">正在讀取版本庫快照…</p>
       </div>
-      <button id="refreshDataBtn" type="button" class="btn btn-compact">同步中…</button>
+      <div class="status-actions">
+        <span id="renderLatencyBadge" class="telemetry-pill" aria-label="查詢與渲染耗時">QUERY 0.0ms · DOM 0.0ms</span>
+        <button id="refreshDataBtn" type="button" class="btn btn-compact">SYNCING…</button>
+      </div>
     </section>
 
     <section class="stats-banner" aria-label="收藏庫統計">
-      <div class="stat-card">
-        <span class="stat-icon" aria-hidden="true">📦</span>
-        <div class="stat-info">
-          <strong id="totalReposCount" class="stat-value">0</strong>
-          <span class="stat-label">目前結果</span>
+      <div class="stat-card stat-ch-1">
+        <div class="stat-card-head">
+          <span class="stat-channel">CH-01 // NODES</span>
+          <span class="stat-unit">MATCHED</span>
         </div>
+        <strong id="totalReposCount" class="stat-value">0</strong>
+        <span class="stat-label">目前符合條件專案</span>
       </div>
-      <div class="stat-card">
-        <span class="stat-icon" aria-hidden="true">⭐</span>
-        <div class="stat-info">
-          <strong id="totalStarsCount" class="stat-value">0</strong>
-          <span class="stat-label">專案累計 Stars</span>
+      <div class="stat-card stat-ch-2">
+        <div class="stat-card-head">
+          <span class="stat-channel">CH-02 // STARS</span>
+          <span class="stat-unit">CUMULATIVE</span>
         </div>
+        <strong id="totalStarsCount" class="stat-value">0</strong>
+        <span class="stat-label">收藏庫累計 Stars</span>
       </div>
-      <div class="stat-card">
-        <span class="stat-icon" aria-hidden="true">📝</span>
-        <div class="stat-info">
-          <strong id="totalNotesCount" class="stat-value">0</strong>
-          <span class="stat-label">本機研究筆記</span>
+      <div class="stat-card stat-ch-3">
+        <div class="stat-card-head">
+          <span class="stat-channel">CH-03 // STACKS</span>
+          <span class="stat-unit">LANGUAGES</span>
         </div>
+        <strong id="totalLanguagesCount" class="stat-value">0</strong>
+        <span class="stat-label">涵蓋程式語言種類</span>
+      </div>
+      <div class="stat-card stat-ch-4">
+        <div class="stat-card-head">
+          <span class="stat-channel">CH-04 // LOCAL</span>
+          <span class="stat-unit">NOTES / PINS</span>
+        </div>
+        <strong id="totalNotesCount" class="stat-value">0 / 0</strong>
+        <span class="stat-label">本機筆記 / 最愛標註</span>
       </div>
     </section>
 
     <section class="toolbar" aria-labelledby="filterHeading">
       <div class="toolbar-heading">
         <div>
+          <span class="section-eyebrow">BUS // QUERY &amp; FILTER MATRIX</span>
           <h1 id="filterHeading">探索收藏專案</h1>
           <p id="resultsSummary" aria-live="polite">正在整理專案…</p>
         </div>
@@ -82,72 +111,78 @@
         </div>
       </div>
 
-      <label class="search-box" for="searchInput">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <span class="sr-only">搜尋收藏專案</span>
-        <input id="searchInput" class="search-input" type="search" placeholder="搜尋名稱、描述、語言、Topic 或個人筆記（按 / 聚焦）"
-          autocomplete="off" spellcheck="false">
-      </label>
+      <div class="search-row">
+        <label class="search-box" for="searchInput">
+          <span class="search-prompt" aria-hidden="true">&gt;_</span>
+          <span class="sr-only">搜尋收藏專案</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋專案名稱、描述、語言、Topic 或個人研究筆記…"
+            autocomplete="off" spellcheck="false">
+          <button id="clearSearchBtn" type="button" class="search-clear-btn" aria-label="清除搜尋關鍵字" title="清除搜尋" hidden>✕</button>
+          <kbd class="search-kbd-hint" aria-hidden="true">/</kbd>
+        </label>
 
-      <div class="filter-controls">
-        <label class="filter-group">
-          <span class="filter-label">狀態 / 標註</span>
-          <select id="archiveSelect" class="select-custom">
-            <option value="active">使用中 (非 Archived)</option>
-            <option value="all">全部專案</option>
-            <option value="favorites">⭐ 僅限最愛</option>
-            <option value="notes">📝 僅有筆記</option>
-            <option value="archived">僅限 Archived</option>
-          </select>
-        </label>
-        <label class="filter-group">
-          <span class="filter-label">排序方式</span>
-          <select id="sortSelect" class="select-custom">
-            <option value="starred-desc">最近收藏</option>
-            <option value="created-desc">創建時間 (新 → 舊)</option>
-            <option value="created-asc">創建時間 (舊 → 新)</option>
-            <option value="updated-desc">最近更新</option>
-            <option value="stars-desc">Stars 由高到低</option>
-            <option value="stars-asc">Stars 由低到高</option>
-            <option value="name-asc">名稱 A–Z</option>
-          </select>
-        </label>
+        <div class="filter-controls">
+          <label class="filter-group">
+            <span class="filter-label">STATE</span>
+            <select id="archiveSelect" class="select-custom" aria-label="狀態與標註篩選">
+              <option value="active">使用中 (非 Archived)</option>
+              <option value="all">全部專案</option>
+              <option value="favorites">⭐ 僅限最愛</option>
+              <option value="notes">📝 僅有筆記</option>
+              <option value="archived">僅限 Archived</option>
+            </select>
+          </label>
+          <label class="filter-group">
+            <span class="filter-label">SORT</span>
+            <select id="sortSelect" class="select-custom" aria-label="排序方式">
+              <option value="starred-desc">最近收藏</option>
+              <option value="created-desc">創建時間 (新 → 舊)</option>
+              <option value="created-asc">創建時間 (舊 → 新)</option>
+              <option value="updated-desc">最近更新</option>
+              <option value="stars-desc">Stars 由高到低</option>
+              <option value="stars-asc">Stars 由低到高</option>
+              <option value="name-asc">名稱 A–Z</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       <div id="activeFiltersBar" class="active-filters-bar" hidden>
-        <span class="active-filters-label">目前篩選：</span>
+        <span class="active-filters-label">ACTIVE PIPELINE</span>
         <div id="activeFiltersContainer" class="active-filters-container"></div>
       </div>
 
       <div class="chip-group">
         <div class="chip-group-header">
-          <span class="chip-label">主要語言 <small class="chip-sublabel">(可複選)</small></span>
+          <span class="chip-label">LANG BUS</span>
+          <small class="chip-sublabel">主要語言 · 可複選</small>
         </div>
         <div id="languageChips" class="chips-container" aria-label="主要語言複選篩選"></div>
       </div>
 
       <div class="chip-group">
         <div class="chip-group-header">
-          <span class="chip-label">熱門 Topic <small class="chip-sublabel">(可複選)</small></span>
+          <span class="chip-label">TOPIC PINS</span>
+          <small class="chip-sublabel">熱門標籤 · 可複選</small>
         </div>
         <div>
           <div id="topicChips" class="chips-container" aria-label="熱門 Topic 複選篩選"></div>
-          <p class="topic-policy-note">支援多標籤複選過濾；未命中聚焦分類的 repositories 收在最底下的 other，低頻標籤亦可透過上方搜尋框直接查找。</p>
+          <p class="topic-policy-note">支援多選標籤與 OR / AND 邏輯閘切換；未命中聚焦分類之節點收納於最末端的 other，其餘低頻標籤可由上方指令搜尋欄即時比對。</p>
         </div>
       </div>
     </section>
 
-    <main id="repositories">
-      <div id="repoGrid" class="repo-grid" aria-live="polite"></div>
+    <main id="repositories" class="repo-stage">
+      <div id="repoGrid" class="table-shell" aria-live="polite"></div>
       <section id="emptyState" class="empty-state" hidden>
-        <span aria-hidden="true">⌕</span>
+        <span class="empty-code" aria-hidden="true">0x00 // NO SIGNAL</span>
         <h2>找不到符合條件的專案</h2>
-        <p>縮短關鍵字、改選其他分類，或按「清除篩選」重新開始。</p>
+        <p>請縮短關鍵字、切換 OR/AND 邏輯閘，或點擊「清除篩選」重置查詢條件。</p>
       </section>
 
       <div id="paginationBar" class="pagination-bar" hidden>
         <div class="pagination-size">
-          <label for="pageSizeSelect">每頁顯示：</label>
+          <label for="pageSizeSelect">PAGE SIZE</label>
           <select id="pageSizeSelect" class="select-custom select-sm">
             <option value="20">20 筆</option>
             <option value="50">50 筆</option>
@@ -168,7 +203,7 @@
     <footer class="site-footer">
       <div class="footer-content">
         <div class="footer-brand">
-          <span class="footer-logo">⭐ GitHub Star Manager</span>
+          <span class="footer-logo">EECS.KB // GitHub Star Manager</span>
           <span class="license-badge" title="CC0 1.0 Universal Public Domain Dedication">
             <span class="license-icon">CC0</span> 1.0 Universal
           </span>
@@ -179,7 +214,7 @@
           Released under the <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-Hant" target="_blank"
             rel="noopener noreferrer">CC0-1.0 Universal License</a> (Public Domain Dedication).
         </p>
-        <p class="footer-subtext">無資料庫的高效 GitHub Star 個人知識庫管理系統。</p>
+        <p class="footer-subtext">電資亮色電路藍圖工作台 · MVC / OOP / SOLID · 無資料庫即時索引架構</p>
       </div>
     </footer>
   </div>
@@ -189,16 +224,17 @@
       aria-describedby="noteModalDescription">
       <header class="modal-header">
         <div>
+          <span class="modal-eyebrow">MODULE // LAB NOTE</span>
           <h2 id="noteModalTitle">編輯研究筆記</h2>
-          <p id="noteModalDescription">筆記只儲存在目前的瀏覽器，不會上傳 GitHub。</p>
+          <p id="noteModalDescription">筆記僅儲存於本機瀏覽器 `localStorage`，不會上傳 GitHub。</p>
         </div>
         <button id="closeNoteModalBtn" type="button" class="close-btn" aria-label="關閉筆記視窗">×</button>
       </header>
-      <p class="note-repository">專案：<strong id="noteRepoName"></strong></p>
-      <label for="noteTextarea">筆記內容</label>
-      <textarea id="noteTextarea" class="textarea-custom" placeholder="記下用途、研究心得或下一步…"></textarea>
+      <p class="note-repository">NODE：<strong id="noteRepoName" class="mono-label"></strong></p>
+      <label class="modal-field-label" for="noteTextarea">筆記內容</label>
+      <textarea id="noteTextarea" class="textarea-custom" placeholder="記下架構重點、實測心得或後續研究事項…"></textarea>
       <footer class="modal-actions">
-        <span>Ctrl／⌘ + Enter 儲存</span>
+        <span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> 快速儲存</span>
         <button id="saveNoteBtn" type="button" class="btn btn-primary">儲存筆記</button>
       </footer>
     </section>
@@ -208,8 +244,9 @@
     <section class="modal-content modal-large" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
       <header class="modal-header">
         <div>
-          <h2 id="analyticsModalTitle">📊 Star 知識庫數據分析</h2>
-          <p>實時計算語言分佈、Topic 覆蓋與收藏統計</p>
+          <span class="modal-eyebrow">MODULE // TELEMETRY &amp; SPECTRUM</span>
+          <h2 id="analyticsModalTitle">📊 Star 知識庫頻譜與數據分析</h2>
+          <p>即時記憶化計算語言頻譜、Topic 覆蓋與雙軸年度分佈</p>
         </div>
         <button id="closeAnalyticsModalBtn" type="button" class="close-btn" aria-label="關閉數據分析視窗">×</button>
       </header>
@@ -221,16 +258,19 @@
     <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
       <header class="modal-header">
         <div>
+          <span class="modal-eyebrow">MODULE // KEYMAP</span>
           <h2 id="shortcutsModalTitle">⌨️ 鍵盤快捷鍵說明 (Shortcuts)</h2>
-          <p>按下 <strong>?</strong> 鍵可隨時切換本說明</p>
+          <p>按下 <strong>?</strong> 鍵可隨時開啟或關閉本說明</p>
         </div>
         <button id="closeShortcutsModalBtn" type="button" class="close-btn" aria-label="關閉快捷鍵說明視窗">×</button>
       </header>
       <div class="shortcuts-list">
-        <div class="shortcut-item"><kbd>/</kbd> <span>快速聚焦搜尋列</span></div>
-        <div class="shortcut-item"><kbd>Esc</kbd> <span>關閉視窗 / 清除聚焦</span></div>
-        <div class="shortcut-item"><kbd>t</kbd> <span>切換 Table / Cards 模式</span></div>
-        <div class="shortcut-item"><kbd>d</kbd> <span>切換深色 / 淺色主題</span></div>
+        <div class="shortcut-item"><kbd>/</kbd> <span>快速聚焦指令搜尋列</span></div>
+        <div class="shortcut-item"><kbd>Esc</kbd> <span>關閉彈窗 / 退出搜尋聚焦</span></div>
+        <div class="shortcut-item"><kbd>t</kbd> <span>切換 Table / Cards 顯示模式</span></div>
+        <div class="shortcut-item"><kbd>a</kbd> <span>開啟或關閉頻譜數據分析</span></div>
+        <div class="shortcut-item"><kbd>r</kbd> <span>隨機抽樣開啟一個符合條件專案</span></div>
+        <div class="shortcut-item"><kbd>d</kbd> <span>切換亮色藍圖 / 深色示波器主題</span></div>
         <div class="shortcut-item"><kbd>?</kbd> <span>開啟鍵盤快捷鍵指南</span></div>
       </div>
     </section>

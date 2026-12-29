@@ -1,21 +1,15 @@
 # GitHub-Star-Manager 架構設計
 
-更新日期：2026-08-21
+更新日期：2026-12-29
 
 ## 1. 系統定位與真實邊界
 
-GitHub-Star-Manager 是 **靜態 GitHub Pages 網站 + Python 產生器**，不是持續運行的後端服務，也沒有資料庫。
+GitHub-Star-Manager 是 **靜態 GitHub Pages 電資知識庫工作台 + Python ETL 產生器**，無資料庫與常駐後端服務。
 
 系統提供兩條資料路徑：
 
-1. **瀏覽器即時路徑**：開啟頁面後先顯示版本庫快照，再直接向 GitHub 公開 REST API 取得 `Andy87877` 當下的公開 Stars。成功時畫面標示「GitHub 即時資料」；失敗時保留快照並明確標示降級。
+1. **瀏覽器即時路徑**：開啟頁面後先以毫秒級速度渲染版本庫快照，再由 `GitHubDataSource`（含 `AbortController` 防競態機制）向 GitHub 公開 REST API 取得 `Andy87877` 當下公開 Stars。成功時 `SYS.SIGNAL` 綠燈標示「GitHub 即時資料」；失敗時保留快照並降級標示。
 2. **版本庫快照路徑**：Python 同步器由本機、手動 workflow 或每日 03:00（Asia/Taipei）排程執行，產生 `README.md`（Topic 聚焦總覽）、`language.md`（主要程式語言分類）、`web/data/stars.json`、`web/data/sync-meta.json`。
-
-因此：
-
-- 網頁可以在使用者開啟時取得當下公開資料，但受 GitHub 未登入 API 額度、網路與 CORS 狀態影響。
-- README 是「最近一次成功 workflow／本機同步的快照」，以 Focus Topic 為導覽核心，內嵌 Mermaid 圖表與數據統計。
-- GitHub Pages 已於遠端成功部署；本次尚未 push 的程式與 workflow 修改，仍須由使用者日後 push 才會取代線上版本。
 
 ## 2. 系統資料流
 
@@ -28,243 +22,164 @@ flowchart LR
     PUBLISH --> LANG["language.md (Languages)"]
     PUBLISH --> JSON["web/data/stars.json"]
     PUBLISH --> META["web/data/sync-meta.json"]
-    JSON --> WEB["靜態 Web MVC"]
+    JSON --> WEB["靜態 Web MVC + SOLID Services"]
     META --> WEB
-    GH -->|"頁面開啟後即時刷新"| WEB
-    WEB --> NOTES["localStorage 研究筆記"]
+    GH -->|"背景即時同步 (AbortController)"| WEB
+    WEB --> NOTES["LocalStorageService (快取層 + localStorage)"]
 ```
 
-`localStorage` 筆記只存在目前瀏覽器，不會進入 GitHub、JSON 或 Markdown。
+`localStorage` 筆記與最愛標註僅存在本機瀏覽器，不會上傳 GitHub、JSON 或 Markdown。
 
 ## 3. 目錄與責任
 
 ```text
 GitHub-Star-Manager/
-├── LICENSE                           # 全新獨立 CC0-1.0 Universal 授權宣告檔
-├── README.md                         # 專案入口與 Topic 聚焦分類總覽 (含 Mermaid 視覺化圖表)
-├── language.md                       # 依主要程式語言分類之專案清單
-├── main.py                           # CLI 與 web/ 預覽入口 (支援 --analytics, --export)
+├── LICENSE                                  # CC0-1.0 Universal 授權全文
+├── README.md                                # 專案入口與 Focus Topic 總覽（含 Mermaid 圖表與 Top 10 Showcase）
+├── language.md                              # 依主要程式語言分類清單
+├── main.py                                  # CLI 與 web/ 預覽入口（--analytics, --export, --serve）
 ├── app/
-│   ├── models/repository.py          # 領域 Model
+│   ├── models/repository.py                 # 領域 Model（Repository）
 │   ├── services/
-│   │   ├── github_client.py          # REST / GraphQL / Mock Client
-│   │   ├── categorizers.py           # Language / Topic Strategy
-│   │   ├── analytics.py             # AnalyticsCalculator (SRP 數據計算服務)
-│   │   ├── renderers.py              # Markdown / JSON View renderer
-│   │   └── publisher.py              # 安全原子發布
-│   └── controllers/sync_controller.py
+│   │   ├── github_client.py                 # IGitHubClient + REST / GraphQL / Mock / Factory
+│   │   ├── categorizers.py                  # ICategorizer + ITopicSelectionPolicy + FocusedTopicPolicy
+│   │   ├── analytics.py                     # IAnalyticsCalculator + AnalyticsCalculator
+│   │   ├── renderers.py                     # IRenderer + Markdown / JSON / Metadata Renderers
+│   │   └── publisher.py                     # IOutputPublisher + AtomicFilePublisher
+│   └── controllers/sync_controller.py       # SyncController（全建構子 DIP 依賴注入）
 ├── web/
-│   ├── index.html                    # GitHub Pages 入口
-│   ├── css/style.css
+│   ├── index.html                           # EE/CS Light Schematic 靜態入口
+│   ├── css/style.css                        # 亮色電路藍圖 + 深色示波器設計系統（零 backdrop-filter）
 │   ├── data/
-│   │   ├── stars.json                # 可發布快照
-│   │   └── sync-meta.json            # 時間、來源、筆數證據與 analytics 快照
+│   │   ├── stars.json                       # 可發布快照
+│   │   └── sync-meta.json                   # 時間、來源、筆數與 analytics 快照
 │   └── js/
-│       ├── models/StarModel.js       # 資料控制、篩選、最愛、分頁與前端 analytics 計算
-│       ├── views/StarView.js        # DOM 渲染、Analytics Modal、Table/Cards 與分頁列
-│       ├── controllers/StarController.js # 事件綁定與 MVC 協調
-│       └── app.js
+│       ├── app.js                           # Composition Root（前端 DIP 組裝入口）
+│       ├── models/
+│       │   └── StarModel.js                 # 領域狀態 Store 與版本計數器（Dirty-Check 依據）
+│       ├── services/
+│       │   ├── StorageService.js            # IStorageService / LocalStorageService（含記憶體快取） / MemoryStorageService
+│       │   ├── GitHubDataSource.js          # IRepositoryDataSource / GitHubDataSource（含 AbortController）
+│       │   ├── RepositoryQueryEngine.js     # 預先索引查詢引擎 + SORT_STRATEGIES + FocusedTopicPolicy
+│       │   ├── AnalyticsEngine.js           # 記憶化頻譜與雙軸時間軸統計引擎
+│       │   ├── CsvExportService.js          # 公式前綴轉義 RFC-4180 CSV 匯出服務
+│       │   └── PerformanceMonitor.js        # 高精度計時與 rAF 畫面合併排程器
+│       ├── views/
+│       │   ├── ViewHelpers.js               # 模組級快取 Intl.DateTimeFormat、XSS 轉義、電資語言色票
+│       │   ├── RepositoryRenderer.js        # TableViewRenderer / CardViewRenderer 策略渲染器
+│       │   ├── AnalyticsRenderer.js         # 互動頻譜條 + 雙軸示波器直方圖渲染器
+│       │   └── StarView.js                  # 分區髒檢查局部重繪 View 協調器
+│       └── controllers/
+│           └── StarController.js            # 事件委派、rAF 渲染佇列、被動捲動監聽與快捷鍵組
 ├── docs/
+│   ├── AGENT.md
 │   ├── architecture.md
 │   ├── iterate.md
-│   ├── task.md
-│   ├── refer.md
-│   └── AGENT.md
+│   └── task.md
 ├── config/requirements.txt
-├── tests/*.robot                     # 26 項 Robot Framework 自動化測試
+├── tests/
+│   ├── unit/                                # 23 項 Python 單元測試（unittest）
+│   ├── performance/                         # 7 項高規模效能壓測與防卡頓 SLA 測試
+│   ├── test_helper.py                       # Robot Python 橋接器
+│   └── *.robot                              # 42 項 Robot Framework 驗收測試
 ├── .github/workflows/
-│   ├── ci-pages.yml                  # Robot CI + 純靜態 Pages CD
-│   └── schedules.yml                 # 每日同步真實快照
-└── artifacts/                        # 本機測試與 Robot 報告輸出；不進版控
+│   ├── ci-pages.yml                         # Unit + Performance + Robot CI 驗證後部署純靜態 Pages
+│   └── schedules.yml                        # 每日三層測試先行、再同步提交快照
+└── artifacts/                               # 本機測試、Robot 與效能報表（.gitignore 排除）
 ```
 
-## 4. MVC
+## 4. MVC 與 OOP / SOLID 架構
 
-### 4.1 Python 產生器
-
-| 層 | 類別 | 責任 |
-|---|---|---|
-| Model | `Repository` | 封裝 repository 欄位與 JSON 命名轉換 |
-| View | Markdown／JSON renderers | 將領域物件轉成 README、Topic 索引、網站資料與 CLI 輸出 |
-| Controller | `SyncController` | 調度 Extract → Validate → Transform → Analytics → Render → Publish |
-| Service | `AnalyticsCalculator` | 獨立計算語言分佈、Topic 覆蓋、Star/Fork 統計與年度趨勢 |
-
-網路傳輸與檔案發布屬於 Controller 依賴的 Infrastructure Service，不塞進領域模型。
-
-### 4.2 瀏覽器
-
-| 層 | 類別 | 責任 |
-|---|---|---|
-| Model | `StarModel` | 快照／即時資料、正規化、篩選、排序、筆記、最愛⭐標註、分頁狀態與數據分析 |
-| View | `StarView` | DOM 輸出、狀態、卡片、Table、筆記 Modal、數據分析 Dashboard Modal、Toast |
-| Controller | `StarController` | 綁定事件（鍵盤捷徑 `/`與`Esc`）、更新 Model、調頁與視圖重繪 |
-
-`app.js` 只負責組裝三個物件。
-
-## 5. OOP 與 SOLID 對應
+### 4.1 Python 後端
 
 | 原則 | 落實方式 |
 |---|---|
-| SRP | GitHub Client 只抓資料；Categorizer 只分類；AnalyticsCalculator 只算指標；Renderer 只格式化；Publisher 只發布 |
-| OCP | 新增 Client、分類策略、分析演算法或輸出格式，不必修改其他具體類別 |
-| LSP | REST、GraphQL、Mock 都符合 `IGitHubClient`；測試可替換實作 |
-| ISP | `IGitHubClient`、`IRenderer`、`IOutputPublisher` 都是小型專用介面 |
-| DIP | `SyncController` 接收抽象 Client 與 Publisher；測試注入 Empty／Mock Client |
+| **SRP** | Client 僅負責傳輸；Categorizer 僅負責分類；AnalyticsCalculator 僅計算指標；Renderer 僅格式化；Publisher 僅原子寫入 |
+| **OCP** | 新增 API Client、分類策略、Topic 政策、分析器或渲染器無須修改現有類別 |
+| **LSP** | `GitHubRESTClient`、`GitHubGraphQLClient`、`MockGitHubClient` 皆可互換實作 `IGitHubClient`；`AnalyticsCalculator` 可替換任何 `IAnalyticsCalculator` |
+| **ISP** | `IGitHubClient`、`ICategorizer`、`ITopicSelectionPolicy`、`IAnalyticsCalculator`、`IRenderer`、`IOutputPublisher` 均為精簡單一介面 |
+| **DIP** | `SyncController` 建構子接受所有抽象介面注入，高層調度不直接綁定具體實作 |
+
+### 4.2 Web 前端（MVC + SOLID Services）
 
 ```mermaid
 classDiagram
-    class IGitHubClient {
-      <<interface>>
-      +fetch_starred_repositories(username, limit)
-    }
-    class GitHubRESTClient
-    class GitHubGraphQLClient
-    class MockGitHubClient
-    class IOutputPublisher {
-      <<interface>>
-      +publish(output_dir, files)
-    }
-    class AtomicFilePublisher
-    class SyncController
-    IGitHubClient <|.. GitHubRESTClient
-    IGitHubClient <|.. GitHubGraphQLClient
-    IGitHubClient <|.. MockGitHubClient
-    IOutputPublisher <|.. AtomicFilePublisher
-    SyncController --> IGitHubClient
-    SyncController --> IOutputPublisher
+    class app_js["app.js (Composition Root)"]
+    class StarController
+    class StarModel
+    class StarView
+    class IStorageService
+    class LocalStorageService
+    class MemoryStorageService
+    class GitHubDataSource
+    class RepositoryQueryEngine
+    class AnalyticsEngine
+    class CsvExportService
+    class PerformanceMonitor
+    class TableViewRenderer
+    class CardViewRenderer
+    class AnalyticsRenderer
+
+    app_js --> StarModel
+    app_js --> StarView
+    app_js --> StarController
+    StarController --> StarModel
+    StarController --> StarView
+    StarController --> PerformanceMonitor
+    StarModel --> IStorageService
+    StarModel --> GitHubDataSource
+    StarModel --> RepositoryQueryEngine
+    StarModel --> AnalyticsEngine
+    StarModel --> CsvExportService
+    StarModel --> PerformanceMonitor
+    IStorageService <|.. LocalStorageService
+    IStorageService <|.. MemoryStorageService
+    StarView --> TableViewRenderer
+    StarView --> CardViewRenderer
+    StarView --> AnalyticsRenderer
+    StarView --> PerformanceMonitor
 ```
 
-## 6. 發布安全不變量
+## 5. 電資亮色視覺系統（EE/CS Light Schematic）
 
-以下條件任一不成立，就不得覆寫有效快照：
+- **主調（Light Primary）**：潔淨實驗室陶瓷白表面（`#ffffff`）搭配淡藍工程草圖底圖（`#f3f6fb`）與純 CSS 24px 點陣 + 96px 毫米網格，無昂貴背景模糊。
+- **電資訊號色系**：電路導線鈷藍（`#0057ff`）為主訊號色、邏輯青（`#0284c7`）為輔助訊號、訊號綠（`#059669`）標示 `ACTIVE / LIVE`、鍍金銅（`#d97706`）標示最愛 ★、邏輯紅（`#dc2626`）標示錯誤。
+- **副主題（Dark Oscilloscope）**：透過右上切換鈕或鍵盤 `d` 單幀瞬切至深色示波器分析儀配色（`#0b111c` 底色 + `#38bdf8` 訊號藍）。
+- **資訊架構與辨識度**：
+  - 客製 inline SVG 矽晶片 IC 星形標誌與 `EECS.KB` 識別徽章。
+  - `SYS.SIGNAL` 硬體 LED 狀態列與即時延遲遙測徽章（`QUERY x.xms · DOM x.xms`）。
+  - 4 通道遙測計數器（`CH-01 // NODES`、`CH-02 // STARS`、`CH-03 // STACKS`、`CH-04 // LOCAL`）。
+  - `>_` 指令風格搜尋列（內建一鍵清除 `✕` 與 `/` 機械鍵帽提示）、熱門語言依專案數降冪排序之 `LANG BUS`、`TOPIC PINS`（支援多選 OR/AND 邏輯閘切換與點擊卡片標籤快速篩選）。
+  - 互動式頻譜分析 Modal：點擊語言頻譜或 Topic 標籤直接套用篩選，並以純 CSS 直方圖呈現 Starred 與 Created 雙軸年度分佈。
 
-- GitHub HTTP／GraphQL 回應成功。
-- 每一頁都能完整解析；不能拿部分頁面當成功。
-- repository 具備 `full_name` 與 HTTPS URL。
-- 預設取得筆數大於 0。
-- 所有輸出先寫入同目錄暫存檔，再以 `os.replace` 發布。
-- 輸出路徑解析後必須仍在指定 `output_dir`。
+## 6. 全模組零卡頓效能架構（Zero-Lag Engine）
 
-Mock 測試只能輸出至 `artifacts/test-generated/`。Workflow 必須先測試，再進行真實同步，避免測試資料污染正式輸出。
+針對原先版本常見卡頓根因逐一消除：
 
-## 7. 即時性與資料格式
+1. **零 `backdrop-filter` 合成負擔**：移除所有滾動面板與卡片的毛玻璃模糊濾鏡與 `transition: all`，避免捲動時 GPU 反覆重繪背景紋理。
+2. **預先索引查詢引擎（`RepositoryQueryEngine`）**：於資料匯入時一次建立 `_baseSearchIndex`（小寫全文）、`_topicSet`（`O(1)` 集合查詢）、`_hasFocusedTopic` 與數值時間戳（`_starredTs`, `_createdTs`, `_updatedTs`），消除每次搜尋字串拼接與排序中 `O(N log N)` 次 `Date.parse()`。
+3. **快取 `Intl.DateTimeFormat`（`ViewHelpers`）**：於模組載入時建立唯一實例，消除過往每列重建格式化器的 50–100ms 停頓。
+4. **分區髒檢查局部重繪（`StarView._signatures`）與捲動位置保留**：僅重繪簽章變動的區段，避免切頁或狀態更新時反覆重建晶片列或重置水平捲動位置。
+5. **`requestAnimationFrame` 合併排程與被動捲動監聽**：`PerformanceMonitor.scheduleFrame()` 合併同幀內連續狀態異動；回頂按鈕採 `{ passive: true }` + rAF 節流；清單列與卡片套用 `content-visibility: auto` 與 `contain: layout style`。
+6. **記憶化分析與記憶體快取儲存**：`AnalyticsEngine` 依資料與筆記版本快取計算結果；`LocalStorageService` 以 `Map` 快取讀取，減少同步 I/O。
 
-REST 使用 `Accept: application/vnd.github.star+json`，取得：
+## 7. 發布安全不變量與資料策略
 
-- `starred_at`
-- repository 名稱、網址、描述、主要語言、Topics
-- Stars、Forks、Archived、`updated_at`
+- GitHub HTTP／GraphQL 任一頁失敗或取得 0 筆時拋出錯誤，絕不覆寫上一份有效快照。
+- `AtomicFilePublisher` 先寫入同目錄暫存檔並檢查路徑邊界，最後以 `os.replace` 原子替換。
+- `FocusedTopicPolicy` 保留至少涵蓋 2 個專案、最多 30 個高頻聚焦 Topic，未命中者統一去重收至最底下的 `other`；全部原始 Topics 仍保存於 `stars.json` 與全文索引。
 
-GraphQL 在 `GITHUB_TOKEN` 存在時使用 cursor pagination；無 Token 時使用公開 REST pagination。兩者輸出同一個 `Repository` Model。
+## 8. 三層自動化測試與 CI/CD 管線
 
-### 7.1 Topic 聚焦政策
-
-GitHub 原始 Topics 屬於高基數、低一致性的標籤資料。本次快照有 469 個不同 Topics，其中 401 個只出現一次；若全部做成目錄，導航反而失去作用。
-
-系統將「保存」和「導航」分離：
-
-- `web/data/stars.json` 與全文搜尋保存全部原始 Topics。
-- `FocusedTopicPolicy` 只選擇至少涵蓋 2 個 repositories 的 Topics。
-- 依涵蓋數由高到低排序，同分時依名稱排序。
-- `topic.md` 與網站 Topic 控制項最多顯示前 30 個。
-- 未命中任何聚焦 Topic 的 repository 收進最底下的 `other`，且只出現一次。
-- `other` 是導覽用 catch-all，不會覆寫或刪除 repository 的原始 Topics。
-- 門檻與上限封裝於可替換的 `ITopicSelectionPolicy`，不寫死在 Renderer。
-
-`web/data/sync-meta.json` 範例：
-
-```json
-{
-  "username": "Andy87877",
-  "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-07-31T17:14:40+00:00",
-  "repositoryCount": 153,
-  "source": "GitHub REST API",
-  "isLiveSnapshot": true,
-  "totalTopicCount": 486,
-  "focusedTopicCount": 30,
-  "otherRepositoryCount": 92
-}
-```
-
-## 8. UI／UX 與無障礙
-
-- 預設僅顯示未封存專案；可切換全部或 Archived。
-- 搜尋涵蓋名稱、描述、語言、Topics 與本機筆記。
-- Topic 下拉呈現 30 個聚焦 Topic 與最底下的 `other`；全部原始 Topics 仍可全文搜尋。
-- 提供清除篩選、結果數、即時資料來源、重新同步與空狀態。
-- Table 是新使用者的預設與主要模式，適合快速掃描、比較與大量管理；工具列也將 Table 排在 Cards 前面。
-- Cards 是次要探索模式，適合閱讀描述與標籤；使用者主動切換後仍會保存選擇。
-- `StarModel.readViewMode()` 集中負責預設值與 `localStorage` 偏好；View 只反映狀態，Controller 只傳遞切換意圖。
-- Cards／Table 使用同一份 Model 篩選結果，切換不會清除條件。
-- Table 提供 Repository、語言、Stars、Forks、收藏日期、狀態與筆記操作；窄螢幕使用明確的水平捲動容器。
-- Modal 支援 Escape、背景點擊、焦點移入／回復、Ctrl／⌘ + Enter 儲存。
-- 所有互動元件具 label／ARIA／`focus-visible`；支援 `prefers-reduced-motion`。
-- 斷點 768px、480px 調整導覽、篩選、卡片與 Modal。
-
-## 9. 自動化與驗證
-
-### 9.1 Workflow 分工
-
-| Workflow | 觸發 | 責任 |
+| 測試層級 | 位置與指令 | 涵蓋範圍與最新實測 |
 |---|---|---|
-| `ci-pages.yml` | push、pull request、手動 | Python 3.12 安裝 `config/requirements.txt`、Robot 驗收、快照契約；`main` 成功後打包 `web/` 並部署 Pages |
-| `schedules.yml` | 每日 03:00（Asia/Taipei）、手動 | 先跑 Robot，再同步真實 Stars、驗證 metadata，最後只提交有變更的產物 |
+| **單元測試（Unit）** | `tests/unit/`<br>`python -m unittest discover -s tests/unit -v` | 23 項測試：Repository Model、Categorizers、FocusedTopicPolicy、IAnalyticsCalculator、Renderers、AtomicFilePublisher、REST/GraphQL Clients、SyncController DIP 與 Delta（~21ms） |
+| **效能測試（Performance）** | `tests/performance/`<br>`python -m unittest discover -s tests/performance -v` | 7 項基準測試：183 筆真實快照（1.30ms）、5,000 筆分類（3.39ms）與統計（6.48ms）、2,000 筆渲染（32.52ms）與完整同步（44.74ms）、前端防卡頓 CSS/JS 不變量與 gzip 大小預算（27.7 KB < 35 KB） |
+| **驗收測試（Robot Framework）** | `tests/*.robot`<br>`python -m robot --outputdir artifacts/robot-reports tests` | 42 項契約與端對端整合測試（涵蓋分類、渲染、CLI、根目錄不變量、CI 權限隔離、Web 無障礙、電資設計系統、SOLID 模組化、零卡頓引擎與自動串接單元／效能測試） |
 
-Pages 現已啟用，網址為
-`https://andy87877.github.io/GitHub-Star-Manager/`。本地新版 workflow 不使用
-Ruby、Bundler 或 Jekyll，會先完成 CI，再將 `web/` 發布為靜態 artifact。
+`ci-pages.yml` 與 `schedules.yml` 皆於發布／部署前依序執行 Unit → Performance → Robot 三層驗證，僅在全數 PASS 後才打包 `web/` 部署至 GitHub Pages（`https://andy87877.github.io/GitHub-Star-Manager/`）或提交快照。
 
-GitHub 遠端稽核（2026-07-29）顯示舊 `Deploy Jekyll site to Pages` 有 3 次失敗，
-其中最新一次仍停在 `actions/configure-pages`。之後 GitHub 產生的
-`Deploy Jekyll with GitHub Pages dependencies preinstalled` 已連續成功 2 次，
-並建立可用 Pages 網站；本地新版在這個已成功的唯一 workflow 路徑上加入 Robot
-與靜態 artifact，避免再建立一套重複部署。
+## 9. 安全、隱私與授權
 
-### 9.2 Robot Framework
-
-Robot Framework 覆蓋：
-
-- Language／Topic 分類與 fallback。
-- Markdown／JSON renderer。
-- REST Star media type 契約與 `starred_at`。
-- 空資料不得覆寫。
-- Mock CLI 輸出隔離。
-- Workflow 先測試、後同步。
-- Web 無障礙與即時資料靜態契約。
-- Topic 聚焦／`other` catch-all 政策與 Cards／Table 顯示契約。
-- Table 為新使用者預設、排列在 Cards 前面，且明確偏好可以持久化。
-- 純靜態 Pages workflow 必須先驗證再部署，且不得依賴 Jekyll。
-- CLI `--analytics` 摘要與 `--export csv` 資料集匯出契約。
-- 前端 📊 數據分析 Dashboard Modal 計算與 DOM 契約。
-- 前端 ⭐ 最愛標註與篩選契約。
-- 前端動態分頁 (Pagination) 控制項與導覽契約。
-- 資料快照 JSON 完整性契約 (`web/data/stars.json` & `web/data/sync-meta.json` 解析與無 Git 衝突標記驗證)。
-- 數據異動增減計算與在地化台北時間 (`formattedUpdatedAt`) 契約。
-- GitHub Actions 排程 Workflow 豐富 Commit 訊息 (Title & Body) 契約。
-- 網頁頁尾 CC0-1.0 授權聲明與 Andy87877 版權標誌 DOM 契約。
-- 專案根目錄全新獨立 `LICENSE` 檔案與 CC0 1.0 內容契約。
-- 前端 ⌨️ 鍵盤快捷鍵指南 Modal (`shortcutsModal`) 與 `?` / `t` / `d` / `/` 快捷鍵契約。
-- README.md Top 10 Starred Showcase 精選展示表格契約。
-- 前端目前篩選條件標籤列 (`activeFiltersBar`) 與可點擊 Table 標頭排序 (`sortable-th`) 契約。
-- 前端 CSV 導出公式前綴符號轉義規避 (`csvSafe`) 契約。
-- Markdown 渲染器描述字元轉義 (`_clean_inline_text`) 契約。
-- GitHub Actions CI/CD 雙 Job 權限隔離與最少權限 (Least-Privilege) 契約。
-- 專案創建時間 (`createdAt` / `created_at`) 領域模型序列化與資料管道契約。
-- 前端多語言與多 Topic 複選過濾 (`toggleLanguage`, `toggleTopic`, `topicMatchMode`) 與動態條件移除契約。
-- 前端動態分頁頁碼與極致導航控制 (`firstPageBtn`, `prevPageBtn`, `nextPageBtn`, `lastPageBtn`, `pageIndicator`) 契約。
-
-目前完整涵蓋 37 項 Robot 契約，100% 通過。測試報告統一寫入 `artifacts/robot-reports/`。真實瀏覽器已從 `main.py --serve` 提供的 `web/` 驗證：Mermaid 圓餅圖、Top 10 展示表格與視覺化長條圖在 README 完美呈現、數據分析 Modal 顯示正常（包含年度 Star 收藏趨勢與專案創建年代分佈）、多選標籤與語言複選過濾順暢、Topic 聯集/交集匹配模式切換正常、目前篩選條件標籤列無多餘雜訊且支援單一項目移除、點擊標頭排序順暢、專案創建時間排序流暢、分頁頁碼動態計算與平滑首末頁切換極致流暢、CSV 導出相容性良善、鍵盤快捷鍵指南與快速鍵順暢、複製 URL 與回到頂部順暢、頁尾 Andy87877 CC0-1.0 版權聲明顯示正常、390px 下整頁無水平溢位且 Table 容器可獨立捲動，console 無 error／warning。
-
-## 10. 安全與隱私
-
-- 前端只存取公開 GitHub 資料，不嵌入 Token。
-- Token 僅由環境變數／GitHub Actions Secret 傳入 Python。
-- API 文字輸出至 HTML 前會 escape；repository URL 僅允許 HTTPS。
-- 外部連結使用 `noopener noreferrer`。
-- 個人筆記不上傳；CSV 由瀏覽器本機產生。
-
-## 11. 授權與版權宣告
-
-- 本專案採用 **[CC0-1.0 Universal (CC0 1.0 公眾領域貢獻宣告)](LICENSE)** 授權。
-- 根目錄包含完整 [LICENSE](LICENSE) 法律文本；`README.md`、`language.md` 與 Web 應用頁尾 (`web/index.html`) 均有對接聲明。
+- 前端僅讀取公開資料，不嵌入 Token；所有外部 URL 驗證為 `https:` 並加註 `noopener noreferrer`，動態文字完整 HTML Escape，CSV 匯出具備公式前綴（`=`, `+`, `-`, `@`）防禦。
+- 本專案採用 **[CC0-1.0 Universal](LICENSE)** 授權，頁尾與 Markdown 文件完整標示 Andy87877 版權與授權聲明。
