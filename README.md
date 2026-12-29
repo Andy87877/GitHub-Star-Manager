@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars
 
-> 收錄 **183** 個公開 Star；資料快照：`2026-12-29 13:45:13 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **184** 個公開 Star；資料快照：`2026-12-30 07:59:07 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 這是一個不需要資料庫的電資工程風 GitHub Star 個人知識庫：Python 同步器負責抓取與產生靜態資料，亮色電路藍圖（EE/CS Light Schematic）網站則提供即時預先索引搜尋、多選語言／聚焦 Topic（支援 OR/AND 邏輯閘切換）、Table（預設）／Cards 雙模式、最愛 ⭐ 標註、動態分頁、互動式頻譜數據分析 Dashboard、零卡頓局部渲染引擎、排序、本機研究筆記與 CSV 匯出。
 
@@ -35,18 +35,18 @@ pie title 程式語言分佈 Top 10
     "Jupyter Notebook" : 5
     "Dart" : 4
     "HTML" : 4
-    "C#" : 3
+    "PHP" : 4
 ```
 
 ### 熱門 Topic 涵蓋專案進度條
 
 | Topic 標籤 | 涵蓋專案數 | 視覺化進度條 |
 | :--- | :---: | :--- |
-| **#ai** | 12 筆 (6.6%) | `███` |
+| **#ai** | 12 筆 (6.5%) | `███` |
 | **#hacktoberfest** | 11 筆 (6.0%) | `██` |
-| **#python** | 10 筆 (5.5%) | `██` |
-| **#github** | 8 筆 (4.4%) | `██` |
-| **#llm** | 8 筆 (4.4%) | `██` |
+| **#python** | 10 筆 (5.4%) | `██` |
+| **#github** | 8 筆 (4.3%) | `██` |
+| **#llm** | 8 筆 (4.3%) | `██` |
 | **#awesome-list** | 7 筆 (3.8%) | `██` |
 | **#claude-code** | 7 筆 (3.8%) | `██` |
 | **#javascript** | 7 筆 (3.8%) | `██` |
@@ -57,16 +57,16 @@ pie title 程式語言分佈 Top 10
 
 | 專案名稱 | 主要語言 | Stars ⭐ | 描述摘要 |
 | :--- | :---: | :---: | :--- |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `571,867` | Master programming by recreating your favorite technologies from scratch. |
-| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `514,449` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,687` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,008` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,744` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `359,683` | Skills for Real Engineers. Straight from my .agents directory. |
-| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,229` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
-| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,256` | Linux kernel source tree |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `243,724` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
-| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `204,903` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `572,083` | Master programming by recreating your favorite technologies from scratch. |
+| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `515,608` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,708` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,049` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
+| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,783` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `360,759` | Skills for Real Engineers. Straight from my .agents directory. |
+| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,434` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
+| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,363` | Linux kernel source tree |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `243,929` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
+| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `204,982` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
 
 ## 資料即時性與數據分析
 
@@ -75,7 +75,7 @@ pie title 程式語言分佈 Top 10
 - `Refresh GitHub Stars snapshot` workflow 每日 03:00（Asia/Taipei）及手動觸發同步本 README、`language.md` 與 `web/data/stars.json`。
 - 每次 push／pull request 都先執行 Robot 驗收；`main` 驗證成功後才打包純靜態網站並部署 GitHub Pages。
 - 同步採失敗關閉策略：API 錯誤、分頁不完整或取得 0 筆時，不會覆寫上一份有效資料。
-- 原始資料共有 **630** 個 Topics；本 README 依 Focus Topic 原則精選 **30** 個高頻標籤，未命中聚焦標籤的專案收進最底下的 `other` （**106** 個 repositories）。
+- 原始資料共有 **630** 個 Topics；本 README 依 Focus Topic 原則精選 **30** 個高頻標籤，未命中聚焦標籤的專案收進最底下的 `other` （**107** 個 repositories）。
 
 ## 特別感謝
 
@@ -143,7 +143,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [html（4）](#topic-html)
 - [ntut（4）](#topic-ntut)
 - [profile-readme（4）](#topic-profile-readme)
-- [other（106）](#topic-other)
+- [other（107）](#topic-other)
 
 ---
 
@@ -477,6 +477,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## other
 
+- [chingyen06/Database-System](https://github.com/chingyen06/Database-System)
 - [vinichenzo279-wq/mkw100](https://github.com/vinichenzo279-wq/mkw100) — mkw100
 - [madeyexz/taiwan-law-lean](https://github.com/madeyexz/taiwan-law-lean) — Taiwan's Constitution, its amendments and 813 J.Y. Interpretations in Lean 4, plus 868 faults in Taiwan's statutes: found by a script, confirmed by an AI reading, each proved in Lean from the raw text
 - [mattpocock/skills](https://github.com/mattpocock/skills) — Skills for Real Engineers. Straight from my .agents directory.

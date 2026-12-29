@@ -1,42 +1,42 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-29T05:45:13+00:00",
-  "formattedUpdatedAt": "2026-12-29 13:45:13 (UTC+8)",
-  "repositoryCount": 183,
+  "generatedAt": "2026-12-29T23:59:07+00:00",
+  "formattedUpdatedAt": "2026-12-30 07:59:07 (UTC+8)",
+  "repositoryCount": 184,
   "previousRepositoryCount": 183,
-  "deltaCount": 0,
-  "formattedDelta": "0",
-  "source": "GitHub REST API",
+  "deltaCount": 1,
+  "formattedDelta": "+1",
+  "source": "GitHub GraphQL API",
   "isLiveSnapshot": true,
   "totalTopicCount": 630,
   "focusedTopicCount": 30,
-  "otherRepositoryCount": 106,
+  "otherRepositoryCount": 107,
   "topicMinimumRepositoryCount": 2,
   "topicMaximumCategories": 30,
   "topicOtherCategory": "other",
   "analytics": {
-    "totalCount": 183,
-    "totalStars": 6881858,
-    "totalForks": 1033036,
+    "totalCount": 184,
+    "totalStars": 6886516,
+    "totalForks": 1033525,
     "archivedCount": 10,
-    "activeCount": 173,
+    "activeCount": 174,
     "languageBreakdown": {
       "Python": {
         "count": 42,
-        "percentage": 23.0
+        "percentage": 22.8
       },
       "TypeScript": {
         "count": 33,
-        "percentage": 18.0
+        "percentage": 17.9
       },
       "Others": {
         "count": 23,
-        "percentage": 12.6
+        "percentage": 12.5
       },
       "JavaScript": {
         "count": 19,
-        "percentage": 10.4
+        "percentage": 10.3
       },
       "C++": {
         "count": 9,
@@ -58,6 +58,10 @@
         "count": 4,
         "percentage": 2.2
       },
+      "PHP": {
+        "count": 4,
+        "percentage": 2.2
+      },
       "C#": {
         "count": 3,
         "percentage": 1.6
@@ -75,10 +79,6 @@
         "percentage": 1.6
       },
       "Markdown": {
-        "count": 3,
-        "percentage": 1.6
-      },
-      "PHP": {
         "count": 3,
         "percentage": 1.6
       },
@@ -206,7 +206,7 @@
       "2023": 5,
       "2024": 26,
       "2025": 51,
-      "2026": 68
+      "2026": 69
     },
     "createdByYear": {
       "2011": 3,
@@ -224,7 +224,7 @@
       "2023": 14,
       "2024": 24,
       "2025": 29,
-      "2026": 27
+      "2026": 28
     }
   }
 }

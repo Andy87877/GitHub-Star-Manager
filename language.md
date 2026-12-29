@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **183** 個公開 Star；資料快照：`2026-12-29 13:45:13 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **184** 個公開 Star；資料快照：`2026-12-30 07:59:07 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -25,7 +25,7 @@
 - [Markdown（3）](#language-markdown)
 - [MDX（3）](#language-mdx)
 - [Others（23）](#language-others)
-- [PHP（3）](#language-php)
+- [PHP（4）](#language-php)
 - [PowerShell（1）](#language-powershell)
 - [Processing（1）](#language-processing)
 - [Python（42）](#language-python)
@@ -231,6 +231,7 @@
 
 ## PHP
 
+- [chingyen06/Database-System](https://github.com/chingyen06/Database-System)
 - [bschen410/ticket-platform](https://github.com/bschen410/ticket-platform)
 - [DenverCoder1/github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) — 🔥 Stay motivated and show off your contribution streak! 🌟 Display your total contributions, current streak, and longest streak on your GitHub profile README
 - [goodjack/uniqlo](https://github.com/goodjack/uniqlo)
