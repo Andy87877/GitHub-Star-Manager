@@ -1,0 +1,868 @@
+{
+  "username": "Andy87877",
+  "profileUrl": "https://github.com/Andy87877?tab=stars",
+  "generatedAt": "2026-12-31T08:06:31+00:00",
+  "formattedUpdatedAt": "2026-12-31 16:06:31 (UTC+8)",
+  "repositoryCount": 184,
+  "previousRepositoryCount": 183,
+  "deltaCount": 1,
+  "formattedDelta": "+1",
+  "source": "GitHub REST API",
+  "isLiveSnapshot": true,
+  "totalTopicCount": 630,
+  "focusedTopicCount": 30,
+  "otherRepositoryCount": 107,
+  "topicMinimumRepositoryCount": 2,
+  "topicMaximumCategories": 30,
+  "topicOtherCategory": "other",
+  "analytics": {
+    "totalCount": 184,
+    "totalStars": 6894981,
+    "totalForks": 1034464,
+    "avgStars": 37473,
+    "medianStars": 1565,
+    "p90Stars": 117068,
+    "avgForkRatio": 22.44,
+    "maxStarsRepo": {
+      "fullName": "codecrafters-io/build-your-own-x",
+      "stars": 572465,
+      "language": "Markdown",
+      "url": "https://github.com/codecrafters-io/build-your-own-x"
+    },
+    "archivedCount": 10,
+    "activeCount": 174,
+    "uniqueLanguagesCount": 29,
+    "uniqueTopicsCount": 630,
+    "uniqueOwnersCount": 155,
+    "languageBreakdown": {
+      "Python": {
+        "count": 43,
+        "percentage": 23.4,
+        "totalStars": 1414926,
+        "avgStars": 32905,
+        "totalForks": 168626,
+        "starShare": 20.5
+      },
+      "TypeScript": {
+        "count": 33,
+        "percentage": 17.9,
+        "totalStars": 2434771,
+        "avgStars": 73781,
+        "totalForks": 394041,
+        "starShare": 35.3
+      },
+      "Others": {
+        "count": 23,
+        "percentage": 12.5,
+        "totalStars": 414275,
+        "avgStars": 18012,
+        "totalForks": 54148,
+        "starShare": 6.0
+      },
+      "JavaScript": {
+        "count": 19,
+        "percentage": 10.3,
+        "totalStars": 341063,
+        "avgStars": 17951,
+        "totalForks": 96982,
+        "starShare": 4.9
+      },
+      "C++": {
+        "count": 9,
+        "percentage": 4.9,
+        "totalStars": 42402,
+        "avgStars": 4711,
+        "totalForks": 11710,
+        "starShare": 0.6
+      },
+      "Java": {
+        "count": 6,
+        "percentage": 3.3,
+        "totalStars": 59810,
+        "avgStars": 9968,
+        "totalForks": 11674,
+        "starShare": 0.9
+      },
+      "Jupyter Notebook": {
+        "count": 5,
+        "percentage": 2.7,
+        "totalStars": 97446,
+        "avgStars": 19489,
+        "totalForks": 17882,
+        "starShare": 1.4
+      },
+      "Dart": {
+        "count": 4,
+        "percentage": 2.2,
+        "totalStars": 1867,
+        "avgStars": 467,
+        "totalForks": 149,
+        "starShare": 0.0
+      },
+      "PHP": {
+        "count": 4,
+        "percentage": 2.2,
+        "totalStars": 7251,
+        "avgStars": 1813,
+        "totalForks": 1824,
+        "starShare": 0.1
+      },
+      "C#": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 130,
+        "avgStars": 43,
+        "totalForks": 45,
+        "starShare": 0.0
+      },
+      "Go": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 35797,
+        "avgStars": 11932,
+        "totalForks": 5706,
+        "starShare": 0.5
+      },
+      "HTML": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 147390,
+        "avgStars": 49130,
+        "totalForks": 16207,
+        "starShare": 2.1
+      },
+      "Kotlin": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 3390,
+        "avgStars": 1130,
+        "totalForks": 523,
+        "starShare": 0.0
+      },
+      "MDX": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 262637,
+        "avgStars": 87546,
+        "totalForks": 47691,
+        "starShare": 3.8
+      },
+      "Markdown": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 582708,
+        "avgStars": 194236,
+        "totalForks": 55066,
+        "starShare": 8.5
+      },
+      "Rust": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 141175,
+        "avgStars": 47058,
+        "totalForks": 22416,
+        "starShare": 2.0
+      },
+      "Vue": {
+        "count": 3,
+        "percentage": 1.6,
+        "totalStars": 3660,
+        "avgStars": 1220,
+        "totalForks": 699,
+        "starShare": 0.1
+      },
+      "C": {
+        "count": 2,
+        "percentage": 1.1,
+        "totalStars": 280617,
+        "avgStars": 140308,
+        "totalForks": 74797,
+        "starShare": 4.1
+      },
+      "Lean": {
+        "count": 2,
+        "percentage": 1.1,
+        "totalStars": 22489,
+        "avgStars": 11244,
+        "totalForks": 2378,
+        "starShare": 0.3
+      },
+      "Astro": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 268,
+        "avgStars": 268,
+        "totalForks": 7,
+        "starShare": 0.0
+      },
+      "Batchfile": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 205212,
+        "avgStars": 205212,
+        "totalForks": 19161,
+        "starShare": 3.0
+      },
+      "CMake": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 6,
+        "avgStars": 6,
+        "totalForks": 13,
+        "starShare": 0.0
+      },
+      "Cuda": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 4237,
+        "avgStars": 4237,
+        "totalForks": 726,
+        "starShare": 0.1
+      },
+      "Lua": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 3912,
+        "avgStars": 3912,
+        "totalForks": 51,
+        "starShare": 0.1
+      },
+      "PowerShell": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 24163,
+        "avgStars": 24163,
+        "totalForks": 1203,
+        "starShare": 0.4
+      },
+      "Processing": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 54,
+        "avgStars": 54,
+        "totalForks": 11,
+        "starShare": 0.0
+      },
+      "Shell": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 362847,
+        "avgStars": 362847,
+        "totalForks": 30679,
+        "starShare": 5.3
+      },
+      "Svelte": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 476,
+        "avgStars": 476,
+        "totalForks": 49,
+        "starShare": 0.0
+      },
+      "Verilog": {
+        "count": 1,
+        "percentage": 0.5,
+        "totalStars": 2,
+        "avgStars": 2,
+        "totalForks": 0,
+        "starShare": 0.0
+      }
+    },
+    "topTopics": [
+      {
+        "topic": "ai",
+        "count": 12
+      },
+      {
+        "topic": "hacktoberfest",
+        "count": 11
+      },
+      {
+        "topic": "python",
+        "count": 10
+      },
+      {
+        "topic": "github",
+        "count": 8
+      },
+      {
+        "topic": "llm",
+        "count": 8
+      },
+      {
+        "topic": "awesome-list",
+        "count": 7
+      },
+      {
+        "topic": "claude-code",
+        "count": 7
+      },
+      {
+        "topic": "javascript",
+        "count": 7
+      },
+      {
+        "topic": "openai",
+        "count": 7
+      },
+      {
+        "topic": "awesome",
+        "count": 6
+      },
+      {
+        "topic": "cli",
+        "count": 6
+      },
+      {
+        "topic": "markdown",
+        "count": 6
+      },
+      {
+        "topic": "mcp",
+        "count": 6
+      },
+      {
+        "topic": "ai-agents",
+        "count": 5
+      },
+      {
+        "topic": "android",
+        "count": 5
+      }
+    ],
+    "topicCooccurrences": [
+      {
+        "topicA": "ai",
+        "topicB": "openai",
+        "count": 4
+      },
+      {
+        "topicA": "earthquake",
+        "topicB": "earthquake-early-warning",
+        "count": 4
+      },
+      {
+        "topicA": "earthquake",
+        "topicB": "trem",
+        "count": 4
+      },
+      {
+        "topicA": "earthquake-early-warning",
+        "topicB": "trem",
+        "count": 4
+      },
+      {
+        "topicA": "javascript",
+        "topicB": "nodejs",
+        "count": 4
+      },
+      {
+        "topicA": "llm",
+        "topicB": "mcp",
+        "count": 4
+      },
+      {
+        "topicA": "ai-agent",
+        "topicB": "llm",
+        "count": 3
+      },
+      {
+        "topicA": "ai-agent",
+        "topicB": "mcp",
+        "count": 3
+      },
+      {
+        "topicA": "ai-agents",
+        "topicB": "claude-code",
+        "count": 3
+      },
+      {
+        "topicA": "claude",
+        "topicB": "llm",
+        "count": 3
+      },
+      {
+        "topicA": "claude",
+        "topicB": "openai",
+        "count": 3
+      },
+      {
+        "topicA": "claude-code",
+        "topicB": "cli",
+        "count": 3
+      },
+      {
+        "topicA": "cli",
+        "topicB": "mcp",
+        "count": 3
+      },
+      {
+        "topicA": "cli",
+        "topicB": "typescript",
+        "count": 3
+      },
+      {
+        "topicA": "github",
+        "topicB": "github-profile",
+        "count": 3
+      }
+    ],
+    "topOwners": [
+      {
+        "owner": "openai",
+        "count": 5,
+        "totalStars": 315866,
+        "languages": [
+          "Lean",
+          "Python",
+          "Rust",
+          "TypeScript"
+        ],
+        "repos": [
+          "openai/codex",
+          "openai/whisper",
+          "openai/math",
+          "openai/gpt-oss",
+          "openai/codex-security"
+        ]
+      },
+      {
+        "owner": "ExpTechTW",
+        "count": 5,
+        "totalStars": 790,
+        "languages": [
+          "Dart",
+          "JavaScript",
+          "TypeScript",
+          "Vue"
+        ],
+        "repos": [
+          "ExpTechTW/DPIP",
+          "ExpTechTW/TREM-tauri",
+          "ExpTechTW/TREM-Lite",
+          "ExpTechTW/TREM-electron",
+          "ExpTechTW/TREM-Lite-v2"
+        ]
+      },
+      {
+        "owner": "microsoft",
+        "count": 4,
+        "totalStars": 81164,
+        "languages": [
+          "Jupyter Notebook",
+          "Others",
+          "TypeScript"
+        ],
+        "repos": [
+          "microsoft/AI-For-Beginners",
+          "microsoft/poml",
+          "microsoft/clarity",
+          "microsoft/vscode-copilot-release"
+        ]
+      },
+      {
+        "owner": "goodjack",
+        "count": 4,
+        "totalStars": 7196,
+        "languages": [
+          "Others",
+          "PHP"
+        ],
+        "repos": [
+          "goodjack/developer-roadmap-chinese",
+          "goodjack/awesome-cs-training",
+          "goodjack/uniqlo",
+          "goodjack/stars"
+        ]
+      },
+      {
+        "owner": "github",
+        "count": 3,
+        "totalStars": 101364,
+        "languages": [
+          "Go",
+          "JavaScript",
+          "Others"
+        ],
+        "repos": [
+          "github/awesome-copilot",
+          "github/github-mcp-server",
+          "github/copilot-docs"
+        ]
+      },
+      {
+        "owner": "NTUT-NPC",
+        "count": 3,
+        "totalStars": 45,
+        "languages": [
+          "Dart",
+          "Go",
+          "TypeScript"
+        ],
+        "repos": [
+          "NTUT-NPC/tattoo",
+          "NTUT-NPC/ntut-sso-plus",
+          "NTUT-NPC/shorts"
+        ]
+      },
+      {
+        "owner": "ntut-open-source-club",
+        "count": 3,
+        "totalStars": 44,
+        "languages": [
+          "C++",
+          "CMake"
+        ],
+        "repos": [
+          "ntut-open-source-club/practical-tools-for-simple-design",
+          "ntut-open-source-club/PTSD-Practice-Giraffe-Adventure",
+          "ntut-open-source-club/ptsd-template"
+        ]
+      },
+      {
+        "owner": "bschen410",
+        "count": 3,
+        "totalStars": 9,
+        "languages": [
+          "JavaScript",
+          "Others",
+          "PHP"
+        ],
+        "repos": [
+          "bschen410/sarya-ecommerce",
+          "bschen410/TicketPlatform",
+          "bschen410/ticket-platform"
+        ]
+      },
+      {
+        "owner": "chingyen06",
+        "count": 3,
+        "totalStars": 4,
+        "languages": [
+          "PHP",
+          "Python",
+          "Verilog"
+        ],
+        "repos": [
+          "chingyen06/Digital-Design-Verilog",
+          "chingyen06/InfoSec-ChatRoom-System",
+          "chingyen06/Database-System"
+        ]
+      },
+      {
+        "owner": "FRC8725",
+        "count": 3,
+        "totalStars": 4,
+        "languages": [
+          "Java",
+          "JavaScript"
+        ],
+        "repos": [
+          "FRC8725/2023-Robot",
+          "FRC8725/FRC8725-Website-Design-Docs",
+          "FRC8725/2022-RAPID_REACT-JAVA"
+        ]
+      },
+      {
+        "owner": "deepseek-ai",
+        "count": 2,
+        "totalStars": 145404,
+        "languages": [
+          "Others",
+          "Python"
+        ],
+        "repos": [
+          "deepseek-ai/DeepSeek-V3",
+          "deepseek-ai/awesome-deepseek-integration"
+        ]
+      },
+      {
+        "owner": "LYiHub",
+        "count": 2,
+        "totalStars": 2048,
+        "languages": [
+          "JavaScript",
+          "TypeScript"
+        ],
+        "repos": [
+          "LYiHub/mad-professor-public",
+          "LYiHub/Card-master-browser-extension-public"
+        ]
+      }
+    ],
+    "starTiers": [
+      {
+        "key": "lt_100",
+        "label": "< 100",
+        "count": 54,
+        "percentage": 29.3
+      },
+      {
+        "key": "100_999",
+        "label": "100 – 999",
+        "count": 30,
+        "percentage": 16.3
+      },
+      {
+        "key": "1k_10k",
+        "label": "1k – 9.9k",
+        "count": 35,
+        "percentage": 19.0
+      },
+      {
+        "key": "10k_50k",
+        "label": "10k – 49.9k",
+        "count": 38,
+        "percentage": 20.7
+      },
+      {
+        "key": "50k_plus",
+        "label": "50k+",
+        "count": 27,
+        "percentage": 14.7
+      }
+    ],
+    "maintenanceHealth": [
+      {
+        "key": "active_30d",
+        "label": "近 30 天內更新",
+        "count": 129,
+        "percentage": 70.1
+      },
+      {
+        "key": "active_90d",
+        "label": "31 – 90 天內更新",
+        "count": 15,
+        "percentage": 8.2
+      },
+      {
+        "key": "active_365d",
+        "label": "3 – 12 個月內更新",
+        "count": 19,
+        "percentage": 10.3
+      },
+      {
+        "key": "stale",
+        "label": "超過 1 年未更新",
+        "count": 11,
+        "percentage": 6.0
+      },
+      {
+        "key": "archived",
+        "label": "已封存 (Archived)",
+        "count": 10,
+        "percentage": 5.4
+      }
+    ],
+    "discoveryAge": {
+      "sampledCount": 184,
+      "avgDays": 1049,
+      "medianDays": 328,
+      "buckets": [
+        {
+          "key": "lt_30d",
+          "label": "新星發掘 (< 30 天)",
+          "count": 33,
+          "percentage": 17.9
+        },
+        {
+          "key": "1m_6m",
+          "label": "早期採用 (1–6 個月)",
+          "count": 39,
+          "percentage": 21.2
+        },
+        {
+          "key": "6m_1y",
+          "label": "成長期 (6–12 個月)",
+          "count": 21,
+          "percentage": 11.4
+        },
+        {
+          "key": "1y_3y",
+          "label": "成熟期 (1–3 年)",
+          "count": 29,
+          "percentage": 15.8
+        },
+        {
+          "key": "gt_3y",
+          "label": "經典專案 (3 年以上)",
+          "count": 62,
+          "percentage": 33.7
+        }
+      ]
+    },
+    "starredByYear": {
+      "2022": 33,
+      "2023": 5,
+      "2024": 25,
+      "2025": 51,
+      "2026": 70
+    },
+    "starredByMonth": {
+      "2022-01": 1,
+      "2022-02": 1,
+      "2022-04": 4,
+      "2022-05": 2,
+      "2022-06": 5,
+      "2022-07": 4,
+      "2022-09": 11,
+      "2022-10": 3,
+      "2022-11": 2,
+      "2023-01": 1,
+      "2023-02": 1,
+      "2023-03": 2,
+      "2023-12": 1,
+      "2024-03": 4,
+      "2024-04": 4,
+      "2024-05": 5,
+      "2024-06": 3,
+      "2024-08": 2,
+      "2024-10": 2,
+      "2024-11": 3,
+      "2024-12": 2,
+      "2025-01": 1,
+      "2025-02": 3,
+      "2025-03": 6,
+      "2025-04": 2,
+      "2025-05": 1,
+      "2025-06": 2,
+      "2025-07": 8,
+      "2025-08": 19,
+      "2025-09": 6,
+      "2025-10": 1,
+      "2025-11": 1,
+      "2025-12": 1,
+      "2026-01": 7,
+      "2026-02": 5,
+      "2026-03": 6,
+      "2026-04": 4,
+      "2026-05": 3,
+      "2026-06": 5,
+      "2026-07": 4,
+      "2026-08": 15,
+      "2026-09": 5,
+      "2026-10": 2,
+      "2026-11": 6,
+      "2026-12": 8
+    },
+    "createdByYear": {
+      "2011": 3,
+      "2012": 1,
+      "2013": 1,
+      "2014": 5,
+      "2015": 4,
+      "2016": 10,
+      "2017": 7,
+      "2018": 6,
+      "2019": 5,
+      "2020": 15,
+      "2021": 14,
+      "2022": 18,
+      "2023": 13,
+      "2024": 24,
+      "2025": 29,
+      "2026": 29
+    }
+  },
+  "graphMetrics": {
+    "nodeCount": 184,
+    "edgeCount": 418,
+    "clusterCount": 5,
+    "totalComponentCount": 73,
+    "isolatedNodeCount": 68,
+    "averageDegree": 4.54,
+    "density": 0.0248,
+    "topHubs": [
+      {
+        "id": "f/prompts.chat",
+        "fullName": "f/prompts.chat",
+        "language": "MDX",
+        "stars": 181871,
+        "degree": 26,
+        "weightedDegree": 141,
+        "clusterId": 0
+      },
+      {
+        "id": "morluto/rea",
+        "fullName": "morluto/rea",
+        "language": "TypeScript",
+        "stars": 517648,
+        "degree": 25,
+        "weightedDegree": 144,
+        "clusterId": 0
+      },
+      {
+        "id": "WenyuChiou/awesome-agentic-ai-zh",
+        "fullName": "WenyuChiou/awesome-agentic-ai-zh",
+        "language": "Python",
+        "stars": 9435,
+        "degree": 21,
+        "weightedDegree": 123,
+        "clusterId": 0
+      },
+      {
+        "id": "AsyncFuncAI/deepwiki-open",
+        "fullName": "AsyncFuncAI/deepwiki-open",
+        "language": "Python",
+        "stars": 18689,
+        "degree": 21,
+        "weightedDegree": 81,
+        "clusterId": 0
+      },
+      {
+        "id": "langgenius/dify",
+        "fullName": "langgenius/dify",
+        "language": "Python",
+        "stars": 164023,
+        "degree": 19,
+        "weightedDegree": 105,
+        "clusterId": 0
+      },
+      {
+        "id": "github/awesome-copilot",
+        "fullName": "github/awesome-copilot",
+        "language": "JavaScript",
+        "stars": 42582,
+        "degree": 19,
+        "weightedDegree": 68,
+        "clusterId": 0
+      },
+      {
+        "id": "521xueweihan/HelloGitHub",
+        "fullName": "521xueweihan/HelloGitHub",
+        "language": "Python",
+        "stars": 199776,
+        "degree": 18,
+        "weightedDegree": 57,
+        "clusterId": 0
+      },
+      {
+        "id": "can1357/oh-my-pi",
+        "fullName": "can1357/oh-my-pi",
+        "language": "TypeScript",
+        "stars": 42287,
+        "degree": 15,
+        "weightedDegree": 99,
+        "clusterId": 0
+      },
+      {
+        "id": "DenverCoder1/github-readme-streak-stats",
+        "fullName": "DenverCoder1/github-readme-streak-stats",
+        "language": "PHP",
+        "stars": 7229,
+        "degree": 15,
+        "weightedDegree": 84,
+        "clusterId": 0
+      },
+      {
+        "id": "NEO-TAT/tat_flutter",
+        "fullName": "NEO-TAT/tat_flutter",
+        "language": "Dart",
+        "stars": 52,
+        "degree": 15,
+        "weightedDegree": 54,
+        "clusterId": 0
+      }
+    ]
+  }
+}

@@ -3,22 +3,14 @@
 from __future__ import annotations
 
 import argparse
-from functools import partial
-import http.server
 from pathlib import Path
-import socketserver
 
+from app.api.server import create_api_server
 from app.controllers.sync_controller import SyncController
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 WEB_ROOT = PROJECT_ROOT / "web"
-
-
-class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
-    """Responsive local preview server that can restart without port delays."""
-
-    allow_reuse_address = True
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -53,11 +45,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def serve(host: str, port: int) -> None:
-    handler = partial(
-        http.server.SimpleHTTPRequestHandler, directory=str(WEB_ROOT)
-    )
-    with ReusableThreadingTCPServer((host, port), handler) as server:
-        print(f"[OK] Preview: http://{host}:{port} (Ctrl+C to stop)")
+    with create_api_server(host, port, WEB_ROOT) as server:
+        print(f"[OK] Web UI:     http://{host}:{port}")
+        print(f"[OK] Swagger UI: http://{host}:{port}/swagger/ (alias: /docs)")
+        print(f"[OK] OpenAPI:    http://{host}:{port}/api/openapi.json")
+        print("[*] Press Ctrl+C to stop.")
         try:
             server.serve_forever()
         except KeyboardInterrupt:

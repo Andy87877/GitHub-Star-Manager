@@ -16,6 +16,8 @@ from app.services.categorizers import (
     TopicCategorizer,
 )
 from app.services.github_client import GitHubClientFactory, IGitHubClient
+from app.services.graph_builder import IGraphBuilder, StarGraphBuilder
+from app.services.openapi_spec import OpenAPISpecBuilder
 from app.services.publisher import AtomicFilePublisher, IOutputPublisher
 from app.services.renderers import (
     IRenderer,
@@ -42,6 +44,7 @@ class SyncController:
         topic_categorizer: Optional[ICategorizer] = None,
         topic_policy: Optional[ITopicSelectionPolicy] = None,
         analytics_calculator: Optional[IAnalyticsCalculator] = None,
+        graph_builder: Optional[IGraphBuilder] = None,
         language_renderer: Optional[IRenderer] = None,
         topic_renderer: Optional[IRenderer] = None,
         dataset_renderer: Optional[IRenderer] = None,
@@ -64,6 +67,7 @@ class SyncController:
             selection_policy=self.topic_policy,
         )
         self.analytics_calculator = analytics_calculator or AnalyticsCalculator()
+        self.graph_builder = graph_builder or StarGraphBuilder()
         self.language_renderer = language_renderer or MarkdownLanguageRenderer()
         self.topic_renderer = topic_renderer or MarkdownTopicRenderer()
         self.dataset_renderer = dataset_renderer or JSONDatasetRenderer()
@@ -121,6 +125,7 @@ class SyncController:
             formatted_delta = "0"
 
         analytics_data = self.analytics_calculator.compute(repositories)
+        graph_data = self.graph_builder.build(repositories)
         metadata: Dict[str, Any] = {
             "username": username,
             "profileUrl": f"https://github.com/{username}?tab=stars",
@@ -141,22 +146,51 @@ class SyncController:
             ),
             "focusedTopicCount": 0,
             "otherRepositoryCount": 0,
-            "topicMinimumRepositoryCount":
-                self.topic_policy.minimum_repository_count,
-            "topicMaximumCategories": self.topic_policy.maximum_categories,
-            "topicOtherCategory": self.topic_policy.other_category,
+            "topicMinimumRepositoryCount": getattr(
+                self.topic_policy, "minimum_repository_count", 2
+            ),
+            "topicMaximumCategories": getattr(
+                self.topic_policy, "maximum_categories", 30
+            ),
+            "topicOtherCategory": getattr(
+                self.topic_policy, "other_category", "other"
+            ),
             "analytics": analytics_data,
+            "graphMetrics": graph_data["metrics"],
         }
 
         by_language = self.language_categorizer.categorize(repositories)
         by_topic = self.topic_categorizer.categorize(repositories)
+        other_category = metadata["topicOtherCategory"]
         metadata["focusedTopicCount"] = sum(
-            topic != self.topic_policy.other_category for topic in by_topic
+            topic != other_category for topic in by_topic
         )
         metadata["otherRepositoryCount"] = len(
-            by_topic.get(self.topic_policy.other_category, [])
+            by_topic.get(other_category, [])
         )
+
+        dataset_json = self.dataset_renderer.render(by_language)
+        metadata_json = self.metadata_renderer.render(metadata)
+        analytics_json = json.dumps(analytics_data, indent=2, ensure_ascii=False)
+        graph_json = json.dumps(graph_data, indent=2, ensure_ascii=False)
+        openapi_spec = OpenAPISpecBuilder.build(
+            server_url="..",
+            username=username,
+            extra_servers=[
+                {
+                    "url": "https://andy87877.github.io/GitHub-Star-Manager",
+                    "description": "GitHub Pages 線上靜態站台",
+                },
+                {
+                    "url": "http://127.0.0.1:8000",
+                    "description": "本機開發 API 伺服器 (python main.py --serve)",
+                },
+            ],
+        )
+        openapi_json = json.dumps(openapi_spec, indent=2, ensure_ascii=False)
+
         # README.md displays Topic data; language.md displays Language data
+        # Static API snapshots under web/api/ power Swagger UI on GitHub Pages
         generated_files = {
             readme_file: self.topic_renderer.render(
                 by_topic,
@@ -168,8 +202,13 @@ class SyncController:
                 title=f"{username} 的 GitHub Stars（依主要語言）",
                 metadata=metadata,
             ),
-            data_file: self.dataset_renderer.render(by_language),
-            metadata_file: self.metadata_renderer.render(metadata),
+            data_file: dataset_json,
+            metadata_file: metadata_json,
+            "web/api/openapi.json": openapi_json,
+            "web/api/v1/repositories.json": dataset_json,
+            "web/api/v1/meta.json": metadata_json,
+            "web/api/v1/analytics.json": analytics_json,
+            "web/api/v1/graph.json": graph_json,
         }
         published_paths = self.publisher.publish(output_dir, generated_files)
 

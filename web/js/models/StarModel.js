@@ -4,7 +4,8 @@
  * - StorageService (persistence)
  * - GitHubDataSource (snapshot + live API)
  * - RepositoryQueryEngine (pre-indexed O(1)/fast filter & sort)
- * - AnalyticsEngine (memoized spectrum & timeline statistics)
+ * - AnalyticsEngine (memoized 8-dimension statistics)
+ * - GraphEngine (deterministic star relationship graph)
  * - CsvExportService (formula-safe RFC-4180 export)
  * - PerformanceMonitor (query & render latency telemetry)
  */
@@ -12,6 +13,7 @@
 import { AnalyticsEngine } from '../services/AnalyticsEngine.js';
 import { CsvExportService } from '../services/CsvExportService.js';
 import { GitHubDataSource } from '../services/GitHubDataSource.js';
+import { GraphEngine } from '../services/GraphEngine.js';
 import { PerformanceMonitor } from '../services/PerformanceMonitor.js';
 import { RepositoryQueryEngine } from '../services/RepositoryQueryEngine.js';
 import { LocalStorageService } from '../services/StorageService.js';
@@ -24,6 +26,7 @@ export class StarModel {
     dataSource = null,
     queryEngine = null,
     analyticsEngine = null,
+    graphEngine = null,
     csvExporter = null,
     performanceMonitor = null
   } = {}) {
@@ -38,6 +41,7 @@ export class StarModel {
     };
     this.queryEngine = queryEngine || new RepositoryQueryEngine({ topicPolicy: this.topicPolicy });
     this.analyticsEngine = analyticsEngine || new AnalyticsEngine();
+    this.graphEngine = graphEngine || new GraphEngine();
     this.csvExporter = csvExporter || new CsvExportService();
     this.performanceMonitor = performanceMonitor || new PerformanceMonitor();
 
@@ -54,6 +58,15 @@ export class StarModel {
     this.pageSize = this.readPageSize();
     this.currentPage = 1;
 
+    this.graphOptions = {
+      includeSharedTopics: true,
+      includeSameOwner: true,
+      includeSameLanguage: false,
+      minWeight: 2,
+      maxEdgesPerNode: 8,
+      scope: 'filtered'
+    };
+
     // Granular version counters for zero-waste dirty checking in the View
     this.versions = {
       dataset: 0,
@@ -62,7 +75,8 @@ export class StarModel {
       favorites: 0,
       status: 0,
       view: 0,
-      page: 0
+      page: 0,
+      graph: 0
     };
 
     this.dataStatus = {
@@ -95,7 +109,7 @@ export class StarModel {
       this.setDataStatus({
         state: 'cached',
         source: '版本庫快照',
-        message: '已載入最近一次成功同步快照，正在背景連線 GitHub…',
+        message: '已載入快照，背景向 GitHub 同步中',
         generatedAt: metadata.generatedAt || '',
         formattedUpdatedAt: metadata.formattedUpdatedAt || '',
         formattedDelta: metadata.formattedDelta || '0',
@@ -127,7 +141,7 @@ export class StarModel {
     this.setDataStatus({
       state: 'live',
       source: 'GitHub 即時資料',
-      message: '已直接向 GitHub 公開 API 同步最新 Stars。',
+      message: '已從 GitHub 公開 API 同步最新清單',
       generatedAt: new Date().toISOString(),
       repositoryCount: this.repositories.length
     });
@@ -142,7 +156,7 @@ export class StarModel {
       state: hasCache ? 'cached' : 'error',
       source: hasCache ? '版本庫快照' : '資料載入失敗',
       message: hasCache
-        ? `GitHub 即時連線失敗，已保留本機快照。${error?.message || ''}`
+        ? `GitHub 即時連線失敗，目前顯示快照。${error?.message || ''}`
         : `無法取得 GitHub 資料。${error?.message || ''}`,
       repositoryCount: this.repositories.length
     });
@@ -174,6 +188,7 @@ export class StarModel {
     this.repositories = Array.from(unique.values());
     this.versions.dataset += 1;
     this.analyticsEngine.invalidate();
+    this.graphEngine.invalidate();
     this.extractCategories();
     this.applyFilters();
   }
@@ -255,6 +270,13 @@ export class StarModel {
   clearTopics() {
     this.filters.topics = [];
     this.filters.topic = 'all';
+    this.applyFilters();
+  }
+
+  applyTopicPairFilter(topicA, topicB) {
+    this.filters.topics = [topicA, topicB];
+    this.filters.topic = 'custom';
+    this.filters.topicMatchMode = 'all';
     this.applyFilters();
   }
 
@@ -366,13 +388,13 @@ export class StarModel {
 
   readViewMode() {
     const storedViewMode = this.storage.getItem('gsm_view_mode');
-    return ['table', 'cards'].includes(storedViewMode)
+    return ['table', 'cards', 'graph'].includes(storedViewMode)
       ? storedViewMode
       : 'table';
   }
 
   setViewMode(mode) {
-    if (!['cards', 'table'].includes(mode)) {
+    if (!['cards', 'table', 'graph'].includes(mode)) {
       throw new TypeError(`Unsupported view mode: ${mode}`);
     }
     if (this.viewMode !== mode) {
@@ -380,6 +402,26 @@ export class StarModel {
       this.storage.setItem('gsm_view_mode', mode);
       this.versions.view += 1;
     }
+  }
+
+  setGraphOptions(partial) {
+    this.graphOptions = { ...this.graphOptions, ...partial };
+    this.versions.graph += 1;
+  }
+
+  buildStarGraph(overrideOptions = null) {
+    const opts = { ...this.graphOptions, ...(overrideOptions || {}) };
+    const sourceRepos =
+      opts.scope === 'all' ? this.repositories : this.filteredRepositories;
+    const cacheKey = `${this.versions.dataset}:${opts.scope === 'all' ? 'all' : this.versions.filters}`;
+    return this.graphEngine.build(sourceRepos, {
+      includeSharedTopics: opts.includeSharedTopics,
+      includeSameOwner: opts.includeSameOwner,
+      includeSameLanguage: opts.includeSameLanguage,
+      minWeight: opts.minWeight,
+      maxEdgesPerNode: opts.maxEdgesPerNode,
+      cacheKey
+    });
   }
 
   getRandomRepository() {

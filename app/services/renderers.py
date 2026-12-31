@@ -148,11 +148,9 @@ class MarkdownTopicRenderer(IRenderer):
                 f"來源：[Andy87877 的 GitHub Stars]({profile_url})。"
             ),
             "",
-            "這是一個不需要資料庫的電資工程風 GitHub Star 個人知識庫：Python 同步器負責"
-            "抓取與產生靜態資料，亮色電路藍圖（EE/CS Light Schematic）網站則提供即時預先索引搜尋、"
-            "多選語言／聚焦 Topic（支援 OR/AND 邏輯閘切換）、Table（預設）／Cards 雙模式、"
-            "最愛 ⭐ 標註、動態分頁、互動式頻譜數據分析 Dashboard、零卡頓局部渲染引擎、排序、"
-            "本機研究筆記與 CSV 匯出。",
+            "無資料庫的 GitHub Star 整理工具：Python 同步器抓取公開 Stars 並產出靜態資料與 OpenAPI 3.1 快照，"
+            "網頁端提供 Table（預設）／星群關聯圖譜／Cards 三種檢視、預先索引即時搜尋、"
+            "語言與聚焦 Topic 多選篩選（OR / AND）、多維統計分析、本機研究筆記、CSV 匯出與互動式 Swagger API 文件。",
             "",
         ]
 
@@ -218,7 +216,7 @@ class MarkdownTopicRenderer(IRenderer):
             "python main.py --export csv",
             "```",
             "",
-            "瀏覽 `http://127.0.0.1:8000`。執行三層自動化測試（單元測試、效能基準測試與 Robot Framework 驗收測試）：",
+            "瀏覽 `http://127.0.0.1:8000`（互動式 Swagger API 文件位於 `http://127.0.0.1:8000/swagger/` 或 `/docs`）。執行三層自動化測試（單元測試、效能基準測試與 Robot Framework 驗收測試）：",
             "",
             "```powershell",
             "python -m unittest discover -s tests/unit -v",
@@ -228,11 +226,8 @@ class MarkdownTopicRenderer(IRenderer):
             "",
             "## 架構摘要",
             "",
-            "- Python：`Repository` Model、`IAnalyticsCalculator`／`AnalyticsCalculator` (SRP/DIP 數據計算服務)、"
-            "可替換 GitHub Client／分類／渲染策略、`SyncController`、原子檔案發布器。",
-            "- JavaScript：`StarModel`、`StarView`、`StarController` 前端 MVC，搭配 `web/js/services/`"
-            "（`StorageService`、`GitHubDataSource`、`RepositoryQueryEngine`、`AnalyticsEngine`、"
-            "`CsvExportService`、`PerformanceMonitor`）與 `web/js/views/` 子渲染器，實現嚴格 OOP／SOLID 與零卡頓渲染。",
+            "- Python：`Repository` Model、`IAnalyticsCalculator`（8 維統計）、`IGraphBuilder`（倒排索引星群圖譜與 BFS 分群）、`OpenAPISpecBuilder`（OpenAPI 3.1）、`app/api/`（REST API 與 Swagger 伺服器）、可替換 GitHub Client／分類／渲染策略、`SyncController`、原子檔案發布器。",
+            "- JavaScript：`StarModel`、`StarView`、`StarController` 前端 MVC，搭配 `web/js/services/`（`StorageService`、`GitHubDataSource`、`RepositoryQueryEngine`、`AnalyticsEngine`、`GraphEngine`、`CsvExportService`、`PerformanceMonitor`）與 `web/js/views/`（Table / Canvas 關聯圖譜 / Cards / 8 維分析），以及 `web/swagger/` 雙模式 Swagger UI。",
             "- 詳細設計、演進、待辦與協作規範分別見 `docs/architecture.md`、"
             "`docs/iterate.md`、`docs/task.md`、`docs/AGENT.md`。",
             "",

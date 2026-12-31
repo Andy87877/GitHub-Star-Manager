@@ -1,7 +1,7 @@
 /**
  * StarController (MVC Controller)
- * Coordinates user intents, rAF-coalesced rendering, passive scroll monitoring,
- * keyboard shortcuts, and interactive filtering with zero main-thread jank.
+ * Coordinates Table / Star Graph / Cards views, 8-dimension Analytics,
+ * rAF-coalesced rendering, passive scroll monitoring, and keyboard shortcuts.
  */
 
 export class StarController {
@@ -10,14 +10,56 @@ export class StarController {
     this.view = view;
     this.performanceMonitor = performanceMonitor || model.performanceMonitor;
     this.activeNoteRepoName = null;
+    this.pendingGraphFocusId = null;
   }
 
   async init() {
     this.view.applyTheme(this.model.getTheme());
+    this.bindGraphCallbacks();
     this.bindEvents();
     await this.model.loadCachedDataset();
     this.renderNow();
     await this.refreshLiveData({ announce: false });
+  }
+
+  bindGraphCallbacks() {
+    this.view.graphView.onOptionsChange = nextOptions => {
+      this.model.setGraphOptions({
+        includeSharedTopics: nextOptions.includeSharedTopics,
+        includeSameOwner: nextOptions.includeSameOwner,
+        includeSameLanguage: nextOptions.includeSameLanguage,
+        minWeight: nextOptions.minWeight,
+        scope: nextOptions.scope
+      });
+      this.scheduleRender();
+    };
+
+    this.view.graphView.callbacks = {
+      onFilterLanguage: lang => {
+        this.model.clearLanguages();
+        this.model.toggleLanguage(lang);
+        this.scheduleRender();
+        this.view.showToast(`已篩選語言：${lang}`, 'info');
+      },
+      onFilterTopic: topic => {
+        this.model.clearTopics();
+        this.model.toggleTopic(topic);
+        this.scheduleRender();
+        this.view.showToast(`已篩選 Topic：#${topic}`, 'info');
+      },
+      onToggleFavorite: fullName => {
+        const isFav = this.model.toggleFavorite(fullName);
+        this.scheduleRender();
+        this.view.showToast(
+          isFav ? `已標註 ${fullName} 為最愛` : `已取消 ${fullName} 最愛標註`,
+          'info'
+        );
+      },
+      onEditNote: (fullName, trigger) => {
+        this.activeNoteRepoName = fullName;
+        this.view.openNoteModal(fullName, this.model.getNote(fullName), trigger);
+      }
+    };
   }
 
   scheduleRender() {
@@ -38,18 +80,22 @@ export class StarController {
         totalCount: this.model.filteredRepositories.length
       };
       const v = this.model.versions;
-      const repoSignature = [
-        this.model.viewMode,
-        this.model.filters.sortBy,
-        this.model.currentPage,
-        this.model.pageSize,
-        v.dataset,
-        v.filters,
-        v.notes,
-        v.favorites,
-        v.view,
-        v.page
-      ].join(':');
+      const isGraph = this.model.viewMode === 'graph';
+      const graphData = isGraph ? this.model.buildStarGraph() : null;
+      const repoSignature = isGraph
+        ? ['graph', v.dataset, this.model.graphOptions.scope === 'all' ? 'all' : v.filters, v.graph, v.view].join(':')
+        : [
+            this.model.viewMode,
+            this.model.filters.sortBy,
+            this.model.currentPage,
+            this.model.pageSize,
+            v.dataset,
+            v.filters,
+            v.notes,
+            v.favorites,
+            v.view,
+            v.page
+          ].join(':');
 
       this.view.renderStats(this.model.getStatistics());
       this.view.renderStatus(this.model.dataStatus);
@@ -68,10 +114,17 @@ export class StarController {
         this.model.viewMode,
         paginationInfo,
         this.model.filters.sortBy,
-        repoSignature
+        repoSignature,
+        graphData
       );
       this.view.renderViewToggle(this.model.viewMode);
       this.syncControls();
+
+      if (isGraph && this.pendingGraphFocusId) {
+        const focusId = this.pendingGraphFocusId;
+        this.pendingGraphFocusId = null;
+        this.view.graphView.focusNodeById(focusId);
+      }
     });
     this.view.renderTelemetry(this.performanceMonitor.getTelemetry());
   }
@@ -98,7 +151,7 @@ export class StarController {
     try {
       const count = await this.model.refreshFromGitHub();
       this.scheduleRender();
-      if (announce) this.view.showToast(`已取得 GitHub 即時資料，共 ${count} 筆。`, 'success');
+      if (announce) this.view.showToast(`已同步 GitHub 即時資料（共 ${count} 筆）。`, 'success');
     } catch (error) {
       this.model.markLiveRefreshFailed(error);
       this.scheduleRender();
@@ -108,6 +161,12 @@ export class StarController {
     } finally {
       this.view.setRefreshBusy(false);
     }
+  }
+
+  openAnalyticsDashboard(trigger) {
+    const analytics = this.model.calculateAnalytics();
+    const graphMetrics = this.model.buildStarGraph({ scope: 'all' }).metrics;
+    this.view.openAnalyticsModal(analytics, graphMetrics, trigger);
   }
 
   bindEvents() {
@@ -131,20 +190,6 @@ export class StarController {
       });
     }
 
-    if (document.getElementById('languageSelect')) {
-      document.getElementById('languageSelect').addEventListener('change', event => {
-        if (event.target.value === 'all') this.model.clearLanguages();
-        else this.model.toggleLanguage(event.target.value);
-        this.scheduleRender();
-      });
-    }
-    if (document.getElementById('topicSelect')) {
-      document.getElementById('topicSelect').addEventListener('change', event => {
-        if (event.target.value === 'all') this.model.clearTopics();
-        else this.model.toggleTopic(event.target.value);
-        this.scheduleRender();
-      });
-    }
     [
       ['sortSelect', 'sortBy'],
       ['archiveSelect', 'archive']
@@ -228,6 +273,8 @@ export class StarController {
     }
 
     document.getElementById('repoGrid').addEventListener('click', async event => {
+      if (this.model.viewMode === 'graph') return;
+
       const th = event.target.closest('.sortable-th');
       if (th && th.dataset.sortBy) {
         this.updateFilter('sortBy', th.dataset.sortBy);
@@ -240,7 +287,7 @@ export class StarController {
         if (topic) {
           this.model.toggleTopic(topic);
           this.scheduleRender();
-          this.view.showToast(`已切換篩選標籤 #${topic}`, 'info');
+          this.view.showToast(`已篩選標籤 #${topic}`, 'info');
         }
         return;
       }
@@ -250,16 +297,16 @@ export class StarController {
         const url = copyBtn.dataset.url;
         try {
           await navigator.clipboard.writeText(url);
-          const prev = copyBtn.textContent;
+          const prevHtml = copyBtn.innerHTML;
           copyBtn.textContent = '✓';
           copyBtn.classList.add('copied');
           window.setTimeout(() => {
-            copyBtn.textContent = prev;
+            copyBtn.innerHTML = prevHtml;
             copyBtn.classList.remove('copied');
           }, 1100);
-          this.view.showToast('已複製專案 URL 到剪貼簿！', 'success');
+          this.view.showToast('已複製連結。', 'success');
         } catch {
-          this.view.showToast(`專案 URL: ${url}`, 'info');
+          this.view.showToast(`專案網址：${url}`, 'info');
         }
         return;
       }
@@ -270,7 +317,7 @@ export class StarController {
         const isFav = this.model.toggleFavorite(fullName);
         this.scheduleRender();
         this.view.showToast(
-          isFav ? `已標註 ${fullName} 為最愛` : `已取消 ${fullName} 最愛標註`,
+          isFav ? `已加入最愛：${fullName}` : `已移除最愛：${fullName}`,
           'info'
         );
         return;
@@ -287,7 +334,7 @@ export class StarController {
       }
     });
 
-    // Passive + rAF-throttled scroll listener (zero scroll jank)
+    // Passive + rAF-throttled scroll listener
     if (this.view.backToTopBtn) {
       let lastHidden = true;
       window.addEventListener(
@@ -318,9 +365,9 @@ export class StarController {
       if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') this.saveNote();
     });
 
-    // Analytics Modal + interactive click-to-filter inside Analytics
+    // Analytics Modal + interactive controls (metric switch, lang/topic/pair/owner/hub jump)
     this.view.analyticsBtn.addEventListener('click', event => {
-      this.view.openAnalyticsModal(this.model.calculateAnalytics(), event.currentTarget);
+      this.openAnalyticsDashboard(event.currentTarget);
     });
     this.view.closeAnalyticsModalBtn.addEventListener('click', () => {
       this.view.closeAnalyticsModal();
@@ -330,6 +377,14 @@ export class StarController {
         this.view.closeAnalyticsModal();
         return;
       }
+      const metricBtn = event.target.closest('[data-lang-metric]');
+      if (metricBtn) {
+        this.view.analyticsRenderer.setLanguageMetric(metricBtn.dataset.langMetric);
+        const analytics = this.model.calculateAnalytics();
+        const graphMetrics = this.model.buildStarGraph({ scope: 'all' }).metrics;
+        this.view.renderAnalyticsContent(analytics, graphMetrics);
+        return;
+      }
       const langTrigger = event.target.closest('[data-analytics-lang]');
       if (langTrigger) {
         const lang = langTrigger.dataset.analyticsLang;
@@ -337,7 +392,7 @@ export class StarController {
         this.model.toggleLanguage(lang);
         this.view.closeAnalyticsModal();
         this.scheduleRender();
-        this.view.showToast(`已篩選主要語言：${lang}`, 'info');
+        this.view.showToast(`已篩選語言：${lang}`, 'info');
         return;
       }
       const topicTrigger = event.target.closest('[data-analytics-topic]');
@@ -348,6 +403,36 @@ export class StarController {
         this.view.closeAnalyticsModal();
         this.scheduleRender();
         this.view.showToast(`已篩選 Topic：#${topic}`, 'info');
+        return;
+      }
+      const pairTrigger = event.target.closest('[data-analytics-pair]');
+      if (pairTrigger) {
+        const [a, b] = pairTrigger.dataset.analyticsPair.split(',');
+        if (a && b) {
+          this.model.applyTopicPairFilter(a, b);
+          this.view.closeAnalyticsModal();
+          this.scheduleRender();
+          this.view.showToast(`已篩選共現標籤：#${a} AND #${b}`, 'info');
+        }
+        return;
+      }
+      const ownerTrigger = event.target.closest('[data-analytics-owner]');
+      if (ownerTrigger) {
+        const owner = ownerTrigger.dataset.analyticsOwner;
+        searchInput.value = owner;
+        this.updateFilter('keyword', owner);
+        this.view.closeAnalyticsModal();
+        this.view.showToast(`已搜尋作者：${owner}`, 'info');
+        return;
+      }
+      const hubTrigger = event.target.closest('[data-analytics-graph-focus]');
+      if (hubTrigger) {
+        this.pendingGraphFocusId = hubTrigger.dataset.analyticsGraphFocus;
+        this.model.setGraphOptions({ scope: 'all' });
+        this.model.setViewMode('graph');
+        this.view.closeAnalyticsModal();
+        this.scheduleRender();
+        this.scrollToRepositories();
       }
     });
 
@@ -404,7 +489,7 @@ export class StarController {
       });
     }
 
-    // Global Keyboard Deck
+    // Keyboard shortcuts
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         if (this.view.noteModal.classList.contains('active')) this.view.closeNoteModal();
@@ -429,6 +514,11 @@ export class StarController {
         const nextMode = this.model.viewMode === 'table' ? 'cards' : 'table';
         this.model.setViewMode(nextMode);
         this.scheduleRender();
+      } else if (event.key === 'g' || event.key === 'G') {
+        event.preventDefault();
+        const nextMode = this.model.viewMode === 'graph' ? 'table' : 'graph';
+        this.model.setViewMode(nextMode);
+        this.scheduleRender();
       } else if (event.key === 'd' || event.key === 'D') {
         event.preventDefault();
         this.toggleTheme();
@@ -437,7 +527,7 @@ export class StarController {
         if (this.view.analyticsModal.classList.contains('active')) {
           this.view.closeAnalyticsModal();
         } else {
-          this.view.openAnalyticsModal(this.model.calculateAnalytics());
+          this.openAnalyticsDashboard();
         }
       } else if (event.key === 'r' || event.key === 'R') {
         event.preventDefault();
@@ -484,7 +574,7 @@ export class StarController {
     if (!this.activeNoteRepoName) return;
     this.model.setNote(this.activeNoteRepoName, this.view.noteTextarea.value);
     this.view.closeNoteModal();
-    this.view.showToast('研究筆記已儲存在這個瀏覽器。', 'success');
+    this.view.showToast('筆記已儲存在這個瀏覽器。', 'success');
     this.scheduleRender();
   }
 

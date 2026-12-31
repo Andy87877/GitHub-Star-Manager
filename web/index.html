@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Andy87877 GitHub Star Manager // EE/CS Knowledge Workbench</title>
-  <meta name="description" content="電資工程風格的 Andy87877 GitHub Stars 即時知識庫工作台，支援預先索引秒搜、多選語言與 Topic 邏輯閘篩選、頻譜數據分析、本機研究筆記與 CSV 匯出。">
+  <title>Andy87877 GitHub Star Manager</title>
+  <meta name="description" content="整理與探索 Andy87877 的公開 GitHub Stars，提供清單檢視、星群關聯圖譜、多維統計分析、本機筆記、CSV 匯出與 OpenAPI 3.1 Swagger API。">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -18,94 +18,77 @@
       <a class="brand" href="https://github.com/Andy87877?tab=stars" target="_blank" rel="noopener noreferrer"
         aria-label="前往 Andy87877 的 GitHub Stars">
         <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2V6M18 2V6M24 2V6M12 30V34M18 30V34M24 30V34M2 12H6M2 18H6M2 24H6M30 12H34M30 18H34M30 24H34"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <rect x="7" y="7" width="22" height="22" rx="3" stroke="currentColor" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
-            <path d="M18 11.5L19.85 15.65L24.35 16.15L20.95 19.15L21.95 23.6L18 21.3L14.05 23.6L15.05 19.15L11.65 16.15L16.15 15.65L18 11.5Z"
-              fill="currentColor"/>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.2"/>
+            <circle cx="18" cy="7" r="2.2"/>
+            <circle cx="12" cy="18" r="2.5"/>
+            <path d="M7.9 7.2L10.7 15.8M16.4 8.6L13.3 15.8M8.2 6.2L15.8 6.8"/>
           </svg>
         </span>
         <span class="brand-title">
-          <span class="brand-heading-row">
-            <strong>GitHub Star Manager</strong>
-            <span class="brand-badge">EECS.KB</span>
-          </span>
-          <small>Andy87877 開源知識庫 · 零資料庫靜態索引工作台</small>
+          <strong>GitHub Star Manager</strong>
+          <small>Andy87877 · 公開 Stars 索引、星群關聯與多維統計</small>
         </span>
       </a>
-      <nav class="nav-actions" aria-label="收藏庫工具">
-        <button id="analyticsBtn" type="button" class="btn" title="開啟頻譜與數據分析 (a)">📊 數據分析</button>
-        <button id="randomBtn" type="button" class="btn btn-primary" title="隨機探索專案 (r)">🎲 隨機探索</button>
-        <button id="exportCsvBtn" type="button" class="btn">⇩ 匯出 CSV</button>
-        <button id="shortcutsBtn" type="button" class="btn btn-icon-only" aria-label="鍵盤快捷鍵指南" title="鍵盤快捷鍵指南 (?)">⌨️</button>
-        <button id="themeToggleBtn" type="button" class="btn btn-icon-only" aria-label="切換為深色主題" title="切換為深色主題 (d)">🌙</button>
+
+      <nav class="nav-actions" aria-label="主要工具">
+        <button id="analyticsBtn" type="button" class="btn" title="開啟多維統計分析 (a)">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13.5h12M4.5 11V7M8 11V3.5M11.5 11V5.5"/></svg>
+          <span>深度分析</span>
+        </button>
+        <a id="swaggerApiLink" class="btn" href="swagger/index.html" title="開啟 OpenAPI 3.1 Swagger 互動文件">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4.5L2.5 8l3 3.5M10.5 4.5L13.5 8l-3 3.5M9 3.5L7 12.5"/></svg>
+          <span>Swagger API</span>
+        </a>
+        <button id="randomBtn" type="button" class="btn btn-primary" title="隨機開啟一個符合條件的專案 (r)">隨機探索</button>
+        <button id="exportCsvBtn" type="button" class="btn" title="將目前篩選結果匯出為 CSV">匯出 CSV</button>
+        <button id="shortcutsBtn" type="button" class="btn btn-compact" aria-label="鍵盤快捷鍵指南" title="鍵盤快捷鍵 (?)">快捷鍵</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-compact" aria-label="切換為深色主題" title="切換亮／深色主題 (d)">深色</button>
       </nav>
     </header>
 
     <section id="dataStatus" class="data-status" data-state="loading" aria-live="polite" aria-atomic="true">
-      <div class="status-led-wrap" aria-hidden="true">
-        <span class="status-dot"></span>
-      </div>
+      <span class="status-dot" aria-hidden="true"></span>
       <div class="status-copy">
-        <div class="status-headline">
-          <span class="status-code">SYS.SIGNAL</span>
-          <strong id="dataStatusTitle">資料載入中</strong>
-        </div>
+        <strong id="dataStatusTitle">資料載入中</strong>
         <p id="dataStatusDetail">正在讀取版本庫快照…</p>
       </div>
       <div class="status-actions">
-        <span id="renderLatencyBadge" class="telemetry-pill" aria-label="查詢與渲染耗時">QUERY 0.0ms · DOM 0.0ms</span>
-        <button id="refreshDataBtn" type="button" class="btn btn-compact">SYNCING…</button>
+        <span id="renderLatencyBadge" class="latency-badge" aria-label="查詢與渲染耗時">0.0 ms</span>
+        <button id="refreshDataBtn" type="button" class="btn btn-compact">同步中…</button>
       </div>
     </section>
 
-    <section class="stats-banner" aria-label="收藏庫統計">
-      <div class="stat-card stat-ch-1">
-        <div class="stat-card-head">
-          <span class="stat-channel">CH-01 // NODES</span>
-          <span class="stat-unit">MATCHED</span>
-        </div>
+    <section class="stats-banner" aria-label="收藏庫摘要">
+      <div class="stat-card">
+        <span class="stat-label">符合條件專案</span>
         <strong id="totalReposCount" class="stat-value">0</strong>
-        <span class="stat-label">目前符合條件專案</span>
       </div>
-      <div class="stat-card stat-ch-2">
-        <div class="stat-card-head">
-          <span class="stat-channel">CH-02 // STARS</span>
-          <span class="stat-unit">CUMULATIVE</span>
-        </div>
-        <strong id="totalStarsCount" class="stat-value">0</strong>
+      <div class="stat-card">
         <span class="stat-label">收藏庫累計 Stars</span>
+        <strong id="totalStarsCount" class="stat-value">0</strong>
       </div>
-      <div class="stat-card stat-ch-3">
-        <div class="stat-card-head">
-          <span class="stat-channel">CH-03 // STACKS</span>
-          <span class="stat-unit">LANGUAGES</span>
-        </div>
+      <div class="stat-card">
+        <span class="stat-label">涵蓋程式語言</span>
         <strong id="totalLanguagesCount" class="stat-value">0</strong>
-        <span class="stat-label">涵蓋程式語言種類</span>
       </div>
-      <div class="stat-card stat-ch-4">
-        <div class="stat-card-head">
-          <span class="stat-channel">CH-04 // LOCAL</span>
-          <span class="stat-unit">NOTES / PINS</span>
-        </div>
+      <div class="stat-card">
+        <span class="stat-label">本機筆記 / 最愛</span>
         <strong id="totalNotesCount" class="stat-value">0 / 0</strong>
-        <span class="stat-label">本機筆記 / 最愛標註</span>
       </div>
     </section>
 
     <section class="toolbar" aria-labelledby="filterHeading">
       <div class="toolbar-heading">
         <div>
-          <span class="section-eyebrow">BUS // QUERY &amp; FILTER MATRIX</span>
-          <h1 id="filterHeading">探索收藏專案</h1>
+          <h1 id="filterHeading">專案索引</h1>
           <p id="resultsSummary" aria-live="polite">正在整理專案…</p>
         </div>
         <div class="toolbar-actions">
-          <div id="viewModeToggle" class="view-toggle" role="group" aria-label="專案顯示方式">
-            <button id="tableViewBtn" type="button" class="view-toggle-btn active" data-view-mode="table" aria-pressed="true">☷ Table</button>
-            <button id="cardsViewBtn" type="button" class="view-toggle-btn" data-view-mode="cards" aria-pressed="false">▦ Cards</button>
+          <div id="viewModeToggle" class="view-toggle" role="group" aria-label="檢視模式">
+            <button id="tableViewBtn" type="button" class="view-toggle-btn active" data-view-mode="table" aria-pressed="true">Table</button>
+            <button id="graphViewBtn" type="button" class="view-toggle-btn" data-view-mode="graph" aria-pressed="false">關聯圖譜</button>
+            <button id="cardsViewBtn" type="button" class="view-toggle-btn" data-view-mode="cards" aria-pressed="false">Cards</button>
           </div>
           <button id="clearFiltersBtn" type="button" class="btn btn-compact">清除篩選</button>
         </div>
@@ -113,9 +96,11 @@
 
       <div class="search-row">
         <label class="search-box" for="searchInput">
-          <span class="search-prompt" aria-hidden="true">&gt;_</span>
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7L14 14"/></svg>
+          </span>
           <span class="sr-only">搜尋收藏專案</span>
-          <input id="searchInput" class="search-input" type="search" placeholder="搜尋專案名稱、描述、語言、Topic 或個人研究筆記…"
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋專案名稱、作者、描述、語言、Topic 或筆記…"
             autocomplete="off" spellcheck="false">
           <button id="clearSearchBtn" type="button" class="search-clear-btn" aria-label="清除搜尋關鍵字" title="清除搜尋" hidden>✕</button>
           <kbd class="search-kbd-hint" aria-hidden="true">/</kbd>
@@ -123,8 +108,8 @@
 
         <div class="filter-controls">
           <label class="filter-group">
-            <span class="filter-label">STATE</span>
-            <select id="archiveSelect" class="select-custom" aria-label="狀態與標註篩選">
+            <span class="filter-label">狀態</span>
+            <select id="archiveSelect" class="select-custom" aria-label="狀態篩選">
               <option value="active">使用中 (非 Archived)</option>
               <option value="all">全部專案</option>
               <option value="favorites">⭐ 僅限最愛</option>
@@ -133,7 +118,7 @@
             </select>
           </label>
           <label class="filter-group">
-            <span class="filter-label">SORT</span>
+            <span class="filter-label">排序</span>
             <select id="sortSelect" class="select-custom" aria-label="排序方式">
               <option value="starred-desc">最近收藏</option>
               <option value="created-desc">創建時間 (新 → 舊)</option>
@@ -148,26 +133,26 @@
       </div>
 
       <div id="activeFiltersBar" class="active-filters-bar" hidden>
-        <span class="active-filters-label">ACTIVE PIPELINE</span>
+        <span class="active-filters-label">目前條件</span>
         <div id="activeFiltersContainer" class="active-filters-container"></div>
       </div>
 
       <div class="chip-group">
         <div class="chip-group-header">
-          <span class="chip-label">LANG BUS</span>
-          <small class="chip-sublabel">主要語言 · 可複選</small>
+          <span class="chip-label">主要語言</span>
+          <small class="chip-sublabel">可複選</small>
         </div>
         <div id="languageChips" class="chips-container" aria-label="主要語言複選篩選"></div>
       </div>
 
       <div class="chip-group">
         <div class="chip-group-header">
-          <span class="chip-label">TOPIC PINS</span>
-          <small class="chip-sublabel">熱門標籤 · 可複選</small>
+          <span class="chip-label">熱門 Topic</span>
+          <small class="chip-sublabel">可複選</small>
         </div>
         <div>
           <div id="topicChips" class="chips-container" aria-label="熱門 Topic 複選篩選"></div>
-          <p class="topic-policy-note">支援多選標籤與 OR / AND 邏輯閘切換；未命中聚焦分類之節點收納於最末端的 other，其餘低頻標籤可由上方指令搜尋欄即時比對。</p>
+          <p class="topic-policy-note">支援多選並於上方切換 OR／AND 匹配；未命中聚焦分類者收納於末端 other，低頻標籤可直接搜尋。</p>
         </div>
       </div>
     </section>
@@ -175,14 +160,13 @@
     <main id="repositories" class="repo-stage">
       <div id="repoGrid" class="table-shell" aria-live="polite"></div>
       <section id="emptyState" class="empty-state" hidden>
-        <span class="empty-code" aria-hidden="true">0x00 // NO SIGNAL</span>
         <h2>找不到符合條件的專案</h2>
-        <p>請縮短關鍵字、切換 OR/AND 邏輯閘，或點擊「清除篩選」重置查詢條件。</p>
+        <p>請縮短關鍵字、調整 OR／AND 條件，或按「清除篩選」重新檢視。</p>
       </section>
 
       <div id="paginationBar" class="pagination-bar" hidden>
         <div class="pagination-size">
-          <label for="pageSizeSelect">PAGE SIZE</label>
+          <label for="pageSizeSelect">每頁顯示</label>
           <select id="pageSizeSelect" class="select-custom select-sm">
             <option value="20">20 筆</option>
             <option value="50">50 筆</option>
@@ -203,18 +187,18 @@
     <footer class="site-footer">
       <div class="footer-content">
         <div class="footer-brand">
-          <span class="footer-logo">EECS.KB // GitHub Star Manager</span>
+          <span class="footer-logo">GitHub Star Manager</span>
           <span class="license-badge" title="CC0 1.0 Universal Public Domain Dedication">
             <span class="license-icon">CC0</span> 1.0 Universal
           </span>
+          <a class="footer-api-link" href="swagger/index.html">OpenAPI 3.1 / Swagger</a>
         </div>
         <p class="copyright-notice">
-          © 2026 <strong><a href="https://github.com/Andy87877" target="_blank" rel="noopener noreferrer">Andy87877(Andy
+          © 2026 <strong><a href="https://github.com/Andy87877" target="_blank" rel="noopener noreferrer">Andy87877 (Andy
               Hsieh)</a></strong>.
           Released under the <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-Hant" target="_blank"
             rel="noopener noreferrer">CC0-1.0 Universal License</a> (Public Domain Dedication).
         </p>
-        <p class="footer-subtext">電資亮色電路藍圖工作台 · MVC / OOP / SOLID · 無資料庫即時索引架構</p>
       </div>
     </footer>
   </div>
@@ -224,17 +208,16 @@
       aria-describedby="noteModalDescription">
       <header class="modal-header">
         <div>
-          <span class="modal-eyebrow">MODULE // LAB NOTE</span>
           <h2 id="noteModalTitle">編輯研究筆記</h2>
-          <p id="noteModalDescription">筆記僅儲存於本機瀏覽器 `localStorage`，不會上傳 GitHub。</p>
+          <p id="noteModalDescription">筆記僅儲存於本機瀏覽器，不會上傳 GitHub。</p>
         </div>
         <button id="closeNoteModalBtn" type="button" class="close-btn" aria-label="關閉筆記視窗">×</button>
       </header>
-      <p class="note-repository">NODE：<strong id="noteRepoName" class="mono-label"></strong></p>
+      <p class="note-repository">專案：<strong id="noteRepoName" class="mono-label"></strong></p>
       <label class="modal-field-label" for="noteTextarea">筆記內容</label>
-      <textarea id="noteTextarea" class="textarea-custom" placeholder="記下架構重點、實測心得或後續研究事項…"></textarea>
+      <textarea id="noteTextarea" class="textarea-custom" placeholder="記下用途、閱讀心得或後續待查事項…"></textarea>
       <footer class="modal-actions">
-        <span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> 快速儲存</span>
+        <span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> 儲存</span>
         <button id="saveNoteBtn" type="button" class="btn btn-primary">儲存筆記</button>
       </footer>
     </section>
@@ -244,11 +227,10 @@
     <section class="modal-content modal-large" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
       <header class="modal-header">
         <div>
-          <span class="modal-eyebrow">MODULE // TELEMETRY &amp; SPECTRUM</span>
-          <h2 id="analyticsModalTitle">📊 Star 知識庫頻譜與數據分析</h2>
-          <p>即時記憶化計算語言頻譜、Topic 覆蓋與雙軸年度分佈</p>
+          <h2 id="analyticsModalTitle">收藏庫多維統計分析</h2>
+          <p>依實際資料計算中位數、分佈區間、維護活躍度、作者排行、Topic 共現與星群拓撲</p>
         </div>
-        <button id="closeAnalyticsModalBtn" type="button" class="close-btn" aria-label="關閉數據分析視窗">×</button>
+        <button id="closeAnalyticsModalBtn" type="button" class="close-btn" aria-label="關閉統計分析視窗">×</button>
       </header>
       <div id="analyticsModalBody" class="analytics-body"></div>
     </section>
@@ -258,27 +240,27 @@
     <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
       <header class="modal-header">
         <div>
-          <span class="modal-eyebrow">MODULE // KEYMAP</span>
-          <h2 id="shortcutsModalTitle">⌨️ 鍵盤快捷鍵說明 (Shortcuts)</h2>
-          <p>按下 <strong>?</strong> 鍵可隨時開啟或關閉本說明</p>
+          <h2 id="shortcutsModalTitle">鍵盤快捷鍵</h2>
+          <p>按 <strong>?</strong> 可隨時切換本說明</p>
         </div>
-        <button id="closeShortcutsModalBtn" type="button" class="close-btn" aria-label="關閉快捷鍵說明視窗">×</button>
+        <button id="closeShortcutsModalBtn" type="button" class="close-btn" aria-label="關閉快捷鍵說明">×</button>
       </header>
       <div class="shortcuts-list">
-        <div class="shortcut-item"><kbd>/</kbd> <span>快速聚焦指令搜尋列</span></div>
-        <div class="shortcut-item"><kbd>Esc</kbd> <span>關閉彈窗 / 退出搜尋聚焦</span></div>
-        <div class="shortcut-item"><kbd>t</kbd> <span>切換 Table / Cards 顯示模式</span></div>
-        <div class="shortcut-item"><kbd>a</kbd> <span>開啟或關閉頻譜數據分析</span></div>
-        <div class="shortcut-item"><kbd>r</kbd> <span>隨機抽樣開啟一個符合條件專案</span></div>
-        <div class="shortcut-item"><kbd>d</kbd> <span>切換亮色藍圖 / 深色示波器主題</span></div>
-        <div class="shortcut-item"><kbd>?</kbd> <span>開啟鍵盤快捷鍵指南</span></div>
+        <div class="shortcut-item"><kbd>/</kbd> <span>聚焦搜尋輸入框</span></div>
+        <div class="shortcut-item"><kbd>Esc</kbd> <span>關閉視窗或取消聚焦</span></div>
+        <div class="shortcut-item"><kbd>t</kbd> <span>切換 Table / Cards 檢視</span></div>
+        <div class="shortcut-item"><kbd>g</kbd> <span>開啟或離開星群關聯圖譜</span></div>
+        <div class="shortcut-item"><kbd>a</kbd> <span>開啟或關閉多維統計分析</span></div>
+        <div class="shortcut-item"><kbd>r</kbd> <span>隨機開啟一個符合條件專案</span></div>
+        <div class="shortcut-item"><kbd>d</kbd> <span>切換亮色 / 深色主題</span></div>
+        <div class="shortcut-item"><kbd>?</kbd> <span>開啟鍵盤快捷鍵說明</span></div>
       </div>
     </section>
   </div>
 
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
 
-  <button id="backToTopBtn" type="button" class="back-to-top-btn" aria-label="回到頁面頂部" title="回到頂部" hidden>⬆</button>
+  <button id="backToTopBtn" type="button" class="back-to-top-btn" aria-label="回到頁面頂部" title="回到頂部" hidden>↑</button>
 
   <script type="module" src="js/app.js"></script>
 </body>

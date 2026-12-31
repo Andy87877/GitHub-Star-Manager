@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-TW" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Star Manager — Swagger OpenAPI 3.1</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --recessed: #eef2f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --green: #1a7f37;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --sans: "Inter", "Segoe UI", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .api-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .api-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .api-brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .api-version {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #ddf4ff;
+      color: var(--accent);
+      border: 1px solid rgba(9, 105, 218, 0.25);
+      font-weight: 700;
+    }
+
+    .api-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .api-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .api-btn:hover {
+      background: var(--recessed);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .api-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .api-btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .api-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .swagger-ui .topbar { display: none; }
+
+    /* Offline / zero-dependency built-in OpenAPI explorer fallback */
+    .fallback-banner {
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .endpoint-group {
+      margin-bottom: 24px;
+    }
+
+    .endpoint-group h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .endpoint-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .endpoint-summary {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+    }
+
+    .endpoint-summary:hover {
+      background: var(--recessed);
+    }
+
+    .http-method {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .endpoint-path {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .endpoint-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .endpoint-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #fafbfc;
+    }
+
+    .endpoint-body[hidden] { display: none; }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .param-field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .param-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--surface);
+    }
+
+    .response-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      margin-top: 10px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .response-pre {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="api-header">
+    <div class="api-brand">
+      <h1>GitHub Star Manager API</h1>
+      <span class="api-version">OpenAPI 3.1.0</span>
+    </div>
+    <nav class="api-nav" aria-label="API 文件導覽">
+      <a class="api-btn" href="../index.html">← 返回專案工作台</a>
+      <a class="api-btn" href="../api/openapi.json" target="_blank" rel="noopener noreferrer">檢視 openapi.json</a>
+      <a class="api-btn api-btn-primary" href="../api/v1/graph.json" target="_blank" rel="noopener noreferrer">graph.json</a>
+    </nav>
+  </header>
+
+  <main class="api-wrap">
+    <div id="swagger-ui" aria-live="polite"></div>
+    <div id="swagger-fallback" hidden></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js" async id="swaggerBundleScript"></script>
+  <script type="module" src="./explorer.js"></script>
+</body>
+
+</html>

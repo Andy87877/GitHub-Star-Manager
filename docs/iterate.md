@@ -514,6 +514,37 @@
     - 依瀏覽器 QA 回饋進一步微調：`LANG BUS` 改依專案數量降冪排序（Python / TypeScript / JavaScript 置前）、右下回頂按鈕移至右側安全槽避免重疊 `末頁 »`、移除 `body` 變色延遲讓主題單幀瞬切、最佳化橫向捲動條視覺。
 - **狀態**：推送至 `main` 並驗證遠端 GitHub Actions CI/CD。
 
+---
+
+## Iteration 32：星群關聯圖譜、8 維精確多維分析、去 AI 味工程介面與 Swagger OpenAPI 3.1 API
+
+- **日期**：2026-12-31
+- **使用者回饋與目標**：
+  - 增加互動趣味性，實作**彼此之間星星的關聯圖譜**。
+  - 擴充**更多維度的統計分析元素**，並確保**所有資料與指標 100% 精確無誤**。
+  - 徹底**去除 AI 味**（移除刻意科幻術語與過度 emoji），呈現俐落亮色工程工具質感。
+  - 新增完整 **Swagger OpenAPI 3.1 API**，維持 MVC / OOP / SOLID、全模組零卡頓、三層自動化測試（Unit + Robot + Performance）、活文件同步與 `main` CI/CD 驗證。
+- **架構與關鍵設計決策**：
+  - **星群關聯圖譜（前後端一致性演算法）**：
+    - 建立 `app/services/graph_builder.py`（`IGraphBuilder` / `StarGraphBuilder`）與 `web/js/services/GraphEngine.js`，以倒排索引依真實共同 Topic（`+3`）、同作者／組織（`+4`）與可選同語言（`+1`）建構無向加權圖，採每節點 Top-8 聯集修剪與 BFS 連通分量分群；對 >80 筆超大單桶採星數排序滑動視窗，將 1,000 節點圖譜壓測由 632ms 優化至 144.7ms，2,000 筆全同步由 3,451ms 降至 521.9ms（6.6 倍提速），真實 184 筆資料維持 100% 精確全配對（418 條關聯、6 個星群）。
+    - 建立 `web/js/views/GraphCanvasView.js`：採用 HiDPI HTML5 Canvas 力導向佈局、50 步同步暖機、空間網格斥力加速、收斂自動休眠（`alpha <= 0.004` 時靜止 CPU 0%）、螢幕空間標籤防碰撞演算法、拖曳節點／平移縮放／右側節點檢視器與鄰居跳轉；勾選「同程式語言」時自動將門檻切至 `1` 立即串連孤立星群。
+  - **8 維精確統計分析（`AnalyticsCalculator` & `AnalyticsEngine.js` & `AnalyticsRenderer.js`）**：
+    - 新增中位數／P90 Stars、平均 Fork 率、程式語言多指標切換（專案數／累計 Stars／平均 Stars）、星等對數規模區間、維護活躍度健康分層、收藏距創建年齡差（中位天數與 5 階段）、常收錄作者／組織排行（點擊搜尋）、Topic 共現配對矩陣（點擊套用雙標籤 `AND` 篩選）、近 16 個活躍月份趨勢與星群樞紐跳轉；單元測試對真實資料驗證所有分桶總和嚴格等於 `totalCount`。
+  - **Swagger OpenAPI 3.1 與 REST API（`app/services/openapi_spec.py`, `app/api/`, `web/swagger/`）**：
+    - `OpenAPISpecBuilder` 產生合規 OpenAPI `3.1.0` 規格（`web/api/openapi.json`）。
+    - `SyncController` 同步原子產出 `web/api/v1/{repositories,analytics,graph,meta}.json`，使 GitHub Pages 靜態網站上的 Swagger UI 可直接實測 Try it out。
+    - `app/api/`（`StarApiService`, `ApiRouter`, `server.py`）整合至 `main.py --serve`，提供 `/swagger/`（別名 `/docs`）與即時參數化查詢端點（`/api/v1/health`, `/api/v1/repositories`, `/api/v1/repositories/{owner}/{name}`, `/api/v1/analytics`, `/api/v1/graph`）。
+    - `web/swagger/index.html` + `explorer.js` 支援線上載入官方 Swagger UI 5，離線自動降級為內建零依賴 OpenAPI 互動測試器。
+  - **全面去 AI 味與亮色介面打磨**：
+    - 移除 `CH-01 //`、`SYS.SIGNAL`、`BUS //`、`MODULE //`、`0x00 // NO SIGNAL`、`NODE-001` 等樣板標語與多餘 emoji，改採克制實務中文標示與統一線框 SVG 圖示，主導覽列整合 `Table`｜`關聯圖譜`｜`Cards` 三模式切換並保留 `Table` 預設。
+- **驗證與 QA 結果**：
+  - 單元測試：**31 / 31 PASS**（涵蓋握手定理、真實邊正確性、8 維數學分桶不變量、OpenAPI 3.1、ApiRouter 與真實 HTTP 伺服器）。
+  - 效能測試：**9 / 9 PASS**（184 筆真實全管線 `8.62ms`、1,000 節點圖譜 `144.74ms`、5,000 筆分析 `36.69ms`、API 路由平均 `1.43ms/req`、前端 gzip `44.8 KB`）。
+  - Robot Framework：**45 / 45 PASS**（含新增 `test_swagger_api.robot` 驗證靜態快照與 OpenAPI 數學一致性）。
+  - 真實瀏覽器 QA：驗證亮色主頁、星群關聯圖譜（174 活躍節點／384 關聯／`morluto/rea` 27 個直接關聯鄰居）、8 維分析（`累計 Stars` 動態切換與 `#ai + #openai` AND 共現篩選）、Swagger UI 實測 `GET /api/v1/health` 36ms 回傳 HTTP 200，以及 `390×844` 手機版零水平溢位與 0 console error；隨後補上標籤防疊字碰撞檢測、rAF ResizeObserver 防護與 `scroll-margin-top`。
+- **狀態**：推送至 `main` 並驗證遠端 GitHub Actions CI/CD。
+
+
 
 
 

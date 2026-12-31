@@ -91,15 +91,40 @@ class TestAnalyticsCalculator(unittest.TestCase):
         self.assertEqual(stats["archivedCount"], 1)
         self.assertEqual(stats["activeCount"], 3)
 
-        self.assertEqual(stats["languageBreakdown"]["Python"], {"count": 2, "percentage": 50.0})
-        self.assertEqual(stats["languageBreakdown"]["C++"], {"count": 1, "percentage": 25.0})
-        self.assertEqual(stats["languageBreakdown"]["Others"], {"count": 1, "percentage": 25.0})
+        self.assertEqual(
+            stats["languageBreakdown"]["Python"],
+            {
+                "count": 2,
+                "percentage": 50.0,
+                "totalStars": 800,
+                "avgStars": 400,
+                "totalForks": 80,
+                "starShare": 72.7,
+            },
+        )
+        self.assertEqual(stats["languageBreakdown"]["C++"]["count"], 1)
+        self.assertEqual(stats["languageBreakdown"]["C++"]["percentage"], 25.0)
+        self.assertEqual(stats["languageBreakdown"]["Others"]["count"], 1)
+        self.assertEqual(stats["languageBreakdown"]["Others"]["percentage"], 25.0)
 
         self.assertEqual(stats["topTopics"][0], {"topic": "ai", "count": 3})
         self.assertEqual(stats["topTopics"][1], {"topic": "cli", "count": 2})
 
         self.assertEqual(stats["starredByYear"], {"2025": 1, "2026": 2, "Unknown": 1})
         self.assertEqual(stats["createdByYear"], {"2020": 2, "2024": 1, "Unknown": 1})
+
+        # Multi-dimensional exact invariants
+        # Sorted stars: [100, 200, 300, 500] -> exact median = (200 + 300) / 2 = 250
+        self.assertEqual(stats["medianStars"], 250)
+        self.assertEqual(stats["avgStars"], 275)
+        self.assertEqual(stats["maxStarsRepo"]["fullName"], "a/1")
+        self.assertEqual(sum(t["count"] for t in stats["starTiers"]), 4)
+        self.assertEqual(sum(h["count"] for h in stats["maintenanceHealth"]), 4)
+        self.assertEqual(sum(b["count"] for b in stats["discoveryAge"]["buckets"]), 4)
+        self.assertEqual(stats["uniqueOwnersCount"], 1)
+        self.assertEqual(stats["topOwners"][0]["owner"], "owner")
+        self.assertEqual(stats["languageBreakdown"]["Python"]["totalStars"], 800)
+        self.assertEqual(stats["languageBreakdown"]["Python"]["avgStars"], 400)
 
     def test_top_topics_capped_at_15(self) -> None:
         topics = [f"topic-{i:02d}" for i in range(25)]

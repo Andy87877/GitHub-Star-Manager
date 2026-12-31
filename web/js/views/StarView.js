@@ -1,10 +1,11 @@
 /**
  * StarView (MVC View Coordinator)
  * Uses section-level dirty checking, horizontal scroll preservation,
- * and injected strategy renderers so every UI interaction stays 60fps smooth.
+ * and injected strategy renderers (Table, Cards, Canvas Graph, Analytics).
  */
 
 import { AnalyticsRenderer } from './AnalyticsRenderer.js';
+import { GraphCanvasView } from './GraphCanvasView.js';
 import { CardViewRenderer, TableViewRenderer } from './RepositoryRenderer.js';
 import { escapeHtml, formatCompactNumber, formatDate } from './ViewHelpers.js';
 
@@ -13,6 +14,7 @@ export class StarView {
     tableRenderer = null,
     cardRenderer = null,
     analyticsRenderer = null,
+    graphView = null,
     performanceMonitor = null
   } = {}) {
     this.tableRenderer = tableRenderer || new TableViewRenderer();
@@ -21,6 +23,7 @@ export class StarView {
     this.performanceMonitor = performanceMonitor || null;
 
     this.repoGrid = document.getElementById('repoGrid');
+    this.graphView = graphView || new GraphCanvasView(this.repoGrid);
     this.emptyState = document.getElementById('emptyState');
     this.totalReposEl = document.getElementById('totalReposCount');
     this.totalStarsEl = document.getElementById('totalStarsCount');
@@ -47,6 +50,7 @@ export class StarView {
     this.themeToggleBtn = document.getElementById('themeToggleBtn');
     this.cardsViewBtn = document.getElementById('cardsViewBtn');
     this.tableViewBtn = document.getElementById('tableViewBtn');
+    this.graphViewBtn = document.getElementById('graphViewBtn');
     this.analyticsBtn = document.getElementById('analyticsBtn');
     this.analyticsModal = document.getElementById('analyticsModal');
     this.closeAnalyticsModalBtn = document.getElementById('closeAnalyticsModalBtn');
@@ -66,7 +70,6 @@ export class StarView {
     this.backToTopBtn = document.getElementById('backToTopBtn');
     this.previousFocus = null;
 
-    // Dirty-checking signatures to eliminate redundant DOM rebuilds
     this._signatures = {
       status: '',
       filters: '',
@@ -87,15 +90,15 @@ export class StarView {
     this.totalNotesEl.textContent = `${stats.totalNotes} / ${stats.totalFavorites}`;
     this.resultsSummary.textContent =
       stats.filteredCount === stats.totalRepos
-        ? `顯示全部 ${stats.totalRepos} 個節點`
-        : `命中 ${stats.filteredCount}／${stats.totalRepos} 個節點`;
+        ? `共 ${stats.totalRepos} 個專案`
+        : `顯示 ${stats.filteredCount} / ${stats.totalRepos} 個專案`;
   }
 
   renderTelemetry(metrics) {
     if (!this.renderLatencyBadge || !metrics) return;
     const totalMs = (metrics.lastQueryMs + metrics.lastRenderMs).toFixed(1);
-    this.renderLatencyBadge.textContent = `QUERY ${metrics.lastQueryMs.toFixed(1)}ms · DOM ${metrics.lastRenderMs.toFixed(1)}ms`;
-    this.renderLatencyBadge.title = `總耗時 ${totalMs}ms（累計跳過 ${metrics.skippedSections} 次無效重繪）`;
+    this.renderLatencyBadge.textContent = `${totalMs} ms`;
+    this.renderLatencyBadge.title = `查詢 ${metrics.lastQueryMs.toFixed(1)} ms · 渲染 ${metrics.lastRenderMs.toFixed(1)} ms（略過 ${metrics.skippedSections} 次無變更重繪）`;
   }
 
   renderSearchClear(keyword) {
@@ -115,7 +118,7 @@ export class StarView {
     this.dataStatusTitle.textContent = status.source;
     const time = status.formattedUpdatedAt || formatDate(status.generatedAt);
     this.dataStatusDetail.textContent =
-      `${status.message}${time ? ` ｜ SYNC: ${time}` : ''}`;
+      `${status.message}${time ? ` · 更新於 ${time}` : ''}`;
   }
 
   renderFilters(languages, topics, filters, languageCounts = {}) {
@@ -148,13 +151,13 @@ export class StarView {
     const langScrollLeft = this.languageChips.scrollLeft;
 
     this.languageChips.innerHTML = [
-      this.chip('lang', 'all', 'ALL', isAllLanguages),
+      this.chip('lang', 'all', '全部', isAllLanguages),
       ...languages.map(language => {
         const isSelected =
           selectedLanguages.includes(language) ||
           (selectedLanguages.length === 0 && filters.language === language);
         const count = languageCounts[language];
-        const label = count ? `${language} · ${count}` : language;
+        const label = count ? `${language} (${count})` : language;
         return this.chip('lang', language, label, isSelected);
       })
     ].join('');
@@ -165,49 +168,16 @@ export class StarView {
     const topicScrollLeft = this.topicChips.scrollLeft;
 
     this.topicChips.innerHTML = [
-      this.chip('topic', 'all', 'ALL', isAllTopics),
+      this.chip('topic', 'all', '全部', isAllTopics),
       ...quickTopics.map(({ topic, count, isOther }) => {
         const isSelected =
           selectedTopics.includes(topic) ||
           (selectedTopics.length === 0 && filters.topic === topic);
-        const label = isOther ? `其他 / other · ${count}` : `#${topic} · ${count}`;
+        const label = isOther ? `其他 / other (${count})` : `#${topic} (${count})`;
         return this.chip('topic', topic, label, isSelected);
       })
     ].join('');
     this.topicChips.scrollLeft = topicScrollLeft;
-
-    if (this.languageSelect) {
-      this.languageSelect.innerHTML = [
-        '<option value="all">全部語言</option>',
-        ...languages.map(
-          language =>
-            `<option value="${escapeHtml(language)}">${escapeHtml(language)}</option>`
-        )
-      ].join('');
-      this.languageSelect.value =
-        selectedLanguages.length === 1
-          ? selectedLanguages[0]
-          : selectedLanguages.length > 1
-            ? 'all'
-            : filters.language;
-    }
-
-    if (this.topicSelect) {
-      this.topicSelect.innerHTML = [
-        '<option value="all">全部 Topic</option>',
-        ...topics.map(
-          ({ topic, count, isOther }) =>
-            `<option value="${escapeHtml(topic)}">` +
-            `${isOther ? '其他 / other' : `#${escapeHtml(topic)}`}（${count}）</option>`
-        )
-      ].join('');
-      this.topicSelect.value =
-        selectedTopics.length === 1
-          ? selectedTopics[0]
-          : selectedTopics.length > 1
-            ? 'all'
-            : filters.topic;
-    }
   }
 
   renderViewToggle(viewMode) {
@@ -217,11 +187,15 @@ export class StarView {
     }
     this._signatures.viewToggle = viewMode;
 
+    const tableActive = viewMode === 'table';
+    const graphActive = viewMode === 'graph';
     const cardsActive = viewMode === 'cards';
-    this.cardsViewBtn.classList.toggle('active', cardsActive);
-    this.cardsViewBtn.setAttribute('aria-pressed', String(cardsActive));
-    this.tableViewBtn.classList.toggle('active', !cardsActive);
-    this.tableViewBtn.setAttribute('aria-pressed', String(!cardsActive));
+    this.tableViewBtn?.classList.toggle('active', tableActive);
+    this.tableViewBtn?.setAttribute('aria-pressed', String(tableActive));
+    this.graphViewBtn?.classList.toggle('active', graphActive);
+    this.graphViewBtn?.setAttribute('aria-pressed', String(graphActive));
+    this.cardsViewBtn?.classList.toggle('active', cardsActive);
+    this.cardsViewBtn?.setAttribute('aria-pressed', String(cardsActive));
   }
 
   chip(type, value, label, active) {
@@ -242,8 +216,35 @@ export class StarView {
     viewMode,
     paginationInfo,
     sortBy = 'starred-desc',
-    renderSignature = ''
+    renderSignature = '',
+    graphData = null
   ) {
+    if (viewMode === 'graph') {
+      if (renderSignature && this._signatures.repositories === renderSignature) {
+        this.graphView.updateAnnotations(favorites, notes);
+        this.performanceMonitor?.recordSkip();
+        return;
+      }
+      this._signatures.repositories = renderSignature;
+      this.paginationBar.hidden = true;
+      this._signatures.pagination = 'hidden';
+
+      if (!graphData || !graphData.nodes.length) {
+        this.graphView.unmount();
+        this.repoGrid.replaceChildren();
+        this.emptyState.hidden = false;
+        return;
+      }
+      this.emptyState.hidden = true;
+      this.graphView.mount(graphData, { favorites, notes });
+      return;
+    }
+
+    // Leaving graph mode: stop physics loop cleanly (0% idle CPU)
+    if (this.graphView.isMounted) {
+      this.graphView.unmount();
+    }
+
     if (renderSignature && this._signatures.repositories === renderSignature) {
       this.performanceMonitor?.recordSkip();
       this.renderPagination(paginationInfo);
@@ -260,15 +261,10 @@ export class StarView {
     }
     this.emptyState.hidden = true;
 
-    const pageOffset =
-      paginationInfo && paginationInfo.pageSize !== 'all'
-        ? (paginationInfo.currentPage - 1) * (Number(paginationInfo.pageSize) || 20)
-        : 0;
-
     if (viewMode === 'table') {
       this.renderRepoTable(repositories, notes, favorites, sortBy);
     } else {
-      this.renderRepoCards(repositories, notes, favorites, pageOffset);
+      this.renderRepoCards(repositories, notes, favorites);
     }
     this.renderPagination(paginationInfo);
   }
@@ -289,7 +285,7 @@ export class StarView {
     if (this.paginationBar) this.paginationBar.hidden = false;
     if (this.pageSizeSelect) this.pageSizeSelect.value = String(info.pageSize);
     if (this.pageIndicator) {
-      this.pageIndicator.textContent = `第 ${info.currentPage} / ${info.totalPages} 頁 (共 ${info.totalCount} 筆)`;
+      this.pageIndicator.textContent = `第 ${info.currentPage} / ${info.totalPages} 頁（共 ${info.totalCount} 筆）`;
     }
     const isFirstPage = info.currentPage <= 1;
     const isLastPage = info.currentPage >= info.totalPages;
@@ -300,12 +296,11 @@ export class StarView {
     if (this.lastPageBtn) this.lastPageBtn.disabled = isLastPage;
   }
 
-  renderRepoCards(repositories, notes, favorites = {}, pageOffset = 0) {
+  renderRepoCards(repositories, notes, favorites = {}) {
     this.repoGrid.className = this.cardRenderer.getContainerClassName();
     this.repoGrid.innerHTML = this.cardRenderer.render(repositories, {
       notes,
-      favorites,
-      pageOffset
+      favorites
     });
   }
 
@@ -337,19 +332,19 @@ export class StarView {
     const activeChips = [];
     if (filters.keyword) {
       activeChips.push(
-        `<span class="active-filter-tag">QUERY: "${escapeHtml(filters.keyword)}" <button type="button" class="remove-filter-btn" data-filter="keyword" aria-label="清除搜尋">✕</button></span>`
+        `<span class="active-filter-tag">關鍵字：${escapeHtml(filters.keyword)} <button type="button" class="remove-filter-btn" data-filter="keyword" aria-label="清除搜尋">✕</button></span>`
       );
     }
 
     if (filters.languages && filters.languages.length > 0) {
       filters.languages.forEach(lang => {
         activeChips.push(
-          `<span class="active-filter-tag">LANG: ${escapeHtml(lang)} <button type="button" class="remove-filter-btn" data-filter="language" data-value="${escapeHtml(lang)}" aria-label="移除語言 ${escapeHtml(lang)}">✕</button></span>`
+          `<span class="active-filter-tag">語言：${escapeHtml(lang)} <button type="button" class="remove-filter-btn" data-filter="language" data-value="${escapeHtml(lang)}" aria-label="移除語言 ${escapeHtml(lang)}">✕</button></span>`
         );
       });
     } else if (filters.language && filters.language !== 'all') {
       activeChips.push(
-        `<span class="active-filter-tag">LANG: ${escapeHtml(filters.language)} <button type="button" class="remove-filter-btn" data-filter="language" data-value="${escapeHtml(filters.language)}" aria-label="清除語言篩選">✕</button></span>`
+        `<span class="active-filter-tag">語言：${escapeHtml(filters.language)} <button type="button" class="remove-filter-btn" data-filter="language" data-value="${escapeHtml(filters.language)}" aria-label="清除語言篩選">✕</button></span>`
       );
     }
 
@@ -357,37 +352,37 @@ export class StarView {
       filters.topics.forEach(topic => {
         const displayTopic = topic === 'other' ? '其他 / other' : `#${topic}`;
         activeChips.push(
-          `<span class="active-filter-tag">TOPIC: ${escapeHtml(displayTopic)} <button type="button" class="remove-filter-btn" data-filter="topic" data-value="${escapeHtml(topic)}" aria-label="移除 Topic ${escapeHtml(displayTopic)}">✕</button></span>`
+          `<span class="active-filter-tag">Topic：${escapeHtml(displayTopic)} <button type="button" class="remove-filter-btn" data-filter="topic" data-value="${escapeHtml(topic)}" aria-label="移除 Topic ${escapeHtml(displayTopic)}">✕</button></span>`
         );
       });
       if (filters.topics.length > 1) {
-        const modeLabel = filters.topicMatchMode === 'all' ? 'AND (同時符合)' : 'OR (符合任一)';
+        const modeLabel = filters.topicMatchMode === 'all' ? '同時符合 (AND)' : '符合任一 (OR)';
         activeChips.push(
-          `<button type="button" id="toggleTopicMatchModeBtn" class="btn-match-mode" title="點擊切換邏輯閘模式：${modeLabel}">GATE: ${modeLabel} ⇄</button>`
+          `<button type="button" id="toggleTopicMatchModeBtn" class="btn-match-mode" title="切換多標籤匹配邏輯">${modeLabel} ⇄</button>`
         );
       }
     } else if (filters.topic && filters.topic !== 'all') {
       const displayTopic = filters.topic === 'other' ? '其他 / other' : `#${filters.topic}`;
       activeChips.push(
-        `<span class="active-filter-tag">TOPIC: ${escapeHtml(displayTopic)} <button type="button" class="remove-filter-btn" data-filter="topic" data-value="${escapeHtml(filters.topic)}" aria-label="清除 Topic 篩選">✕</button></span>`
+        `<span class="active-filter-tag">Topic：${escapeHtml(displayTopic)} <button type="button" class="remove-filter-btn" data-filter="topic" data-value="${escapeHtml(filters.topic)}" aria-label="清除 Topic 篩選">✕</button></span>`
       );
     }
 
     if (filters.archive && filters.archive !== 'active') {
       const labels = {
         all: '全部專案',
-        favorites: '★ 僅限最愛',
-        notes: '✎ 僅有筆記',
+        favorites: '僅限最愛',
+        notes: '僅有筆記',
         archived: '僅限 Archived'
       };
       activeChips.push(
-        `<span class="active-filter-tag">STATE: ${labels[filters.archive] || escapeHtml(filters.archive)} <button type="button" class="remove-filter-btn" data-filter="archive" aria-label="重置狀態篩選">✕</button></span>`
+        `<span class="active-filter-tag">狀態：${labels[filters.archive] || escapeHtml(filters.archive)} <button type="button" class="remove-filter-btn" data-filter="archive" aria-label="重置狀態篩選">✕</button></span>`
       );
     }
 
     if (activeChips.length > 0) {
       activeChips.push(
-        '<button type="button" id="clearAllActiveFiltersBtn" class="btn btn-compact btn-reset-filters">RESET ALL</button>'
+        '<button type="button" id="clearAllActiveFiltersBtn" class="btn btn-compact btn-reset-filters">全部清除</button>'
       );
       this.activeFiltersContainer.innerHTML = activeChips.join('');
       this.activeFiltersBar.hidden = false;
@@ -414,9 +409,9 @@ export class StarView {
     this.previousFocus?.focus();
   }
 
-  openAnalyticsModal(analytics, trigger) {
+  openAnalyticsModal(analytics, graphMetrics, trigger) {
     this.previousFocus = trigger || document.activeElement;
-    this.renderAnalyticsContent(analytics);
+    this.renderAnalyticsContent(analytics, graphMetrics);
     this.analyticsModal.classList.add('active');
     this.analyticsModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -453,27 +448,29 @@ export class StarView {
     }
   }
 
-  renderAnalyticsContent(analytics) {
-    this.analyticsModalBody.innerHTML = this.analyticsRenderer.render(analytics);
+  renderAnalyticsContent(analytics, graphMetrics = null) {
+    this.analyticsModalBody.innerHTML = this.analyticsRenderer.render(analytics, graphMetrics);
   }
 
   applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     const switchingTo = theme === 'light' ? '深色' : '亮色';
-    this.themeToggleBtn.textContent = theme === 'light' ? '🌙' : '☀️';
+    this.themeToggleBtn.textContent = theme === 'light' ? '深色' : '亮色';
     this.themeToggleBtn.setAttribute('aria-label', `切換為${switchingTo}主題`);
     this.themeToggleBtn.title = `切換為${switchingTo}主題 (d)`;
+    if (this.graphView.isMounted) {
+      this.graphView.requestDraw();
+    }
   }
 
   setRefreshBusy(isBusy) {
     const button = this.refreshDataBtn || document.getElementById('refreshDataBtn');
     if (!button) return;
     button.disabled = isBusy;
-    button.textContent = isBusy ? 'SYNCING…' : '↻ 重新同步';
+    button.textContent = isBusy ? '同步中…' : '重新同步';
   }
 
   showToast(message, type = 'info') {
-    // Cap concurrent toasts to avoid DOM accumulation
     while (this.toastContainer.children.length >= 3) {
       this.toastContainer.firstElementChild?.remove();
     }

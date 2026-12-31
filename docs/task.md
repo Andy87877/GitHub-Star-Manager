@@ -306,6 +306,31 @@
 - [x] 同步更新所有活文件 (`docs/AGENT.md`, `docs/architecture.md`, `docs/iterate.md`, `docs/task.md`, `README.md`)
 - [x] Commit 並 Push 至 `main` 分支，追蹤確認 GitHub Actions CI/CD 全數成功部署
 
+## Phase 32：星群關聯圖譜、多維精確數據分析、去 AI 味工程介面與 Swagger OpenAPI 3.1
+
+- [x] 後端圖論與多維分析引擎 (`app/services/`)：
+  - [x] 建立 `IGraphBuilder` / `StarGraphBuilder` (`app/services/graph_builder.py`)：依真實共同 Topic、同作者／組織與可選同語言建立對稱加權邊，執行連通分量分群（BFS）、樞紐節點度數（Hub Degree）與圖密度計算
+  - [x] 擴充 `AnalyticsCalculator` (`app/services/analytics.py`)：新增中位數／P90 Stars、Fork/Star 比率、星等對數規模區間、維護活躍度健康分層、收藏距創建年齡分佈、近月度活躍度、熱門作者排行榜、Topic 共現配對矩陣，所有加總與分桶數學精確一致
+  - [x] 建立 `OpenAPISpecBuilder` (`app/services/openapi_spec.py`)：產生合規 OpenAPI 3.1.0 規格書 (`web/api/openapi.json`)，涵蓋本機即時查詢端點與 GitHub Pages 靜態 JSON API 端點
+- [x] Swagger UI 與 Python REST API 伺服器 (`app/api/` & `web/swagger/`)：
+  - [x] 建立模組化 MVC/SOLID API 層 (`app/api/service.py`, `app/api/router.py`, `app/api/server.py`) 並整合進 `main.py --serve`（支援 `/api/v1/health`, `/api/v1/meta`, `/api/v1/repositories`, `/api/v1/repositories/{owner}/{name}`, `/api/v1/analytics`, `/api/v1/graph`, `/api/openapi.json`, `/docs`, `/swagger/`）
+  - [x] `SyncController` 原子同步產出靜態 API 端點（`web/api/v1/repositories.json`, `analytics.json`, `graph.json`, `meta.json`, `web/api/openapi.json`）使 GitHub Pages 亦可實測 Try it out
+  - [x] 建立 `web/swagger/index.html` 與 `explorer.js`：線上載入官方 Swagger UI 5，離線自動降級為內建零依賴 OpenAPI 互動測試器
+- [x] 前端星群關聯圖譜與多維分析（Zero-Lag Canvas + SOLID）：
+  - [x] 建立 `GraphEngine.js`（前端圖譜計算與連通分量分群，演算法與後端完全一致）
+  - [x] 建立 `GraphCanvasView.js`（HiDPI HTML5 Canvas 力導向佈局、自動冷卻休眠 CPU 0%、螢幕空間標籤防碰撞、拖曳節點、平移縮放、懸停一跳鄰居高亮、點擊右側節點檢視器與鄰居跳轉）
+  - [x] 升級 `AnalyticsEngine.js` 與 `AnalyticsRenderer.js`：呈現 8 大分析維度（含中位數／P90、語言多指標切換、星等區間分佈、維護健康度、收藏年齡差、熱門作者、Topic 共現點擊 AND 篩選、星群圖樞紐節點）
+- [x] 全面去除 AI 味與工程級亮色 UI/UX 打磨：
+  - [x] 移除樣板科幻文案與多餘 emoji，改採簡潔克制的實務工程術語與統一線框 SVG 圖示
+  - [x] 整合 `Table`｜`關聯圖譜`｜`Cards` 三模式檢視與 Swagger 入口，保留 Table 預設與 390px 行動版零溢位
+- [x] 三層自動化測試與資料正確性驗證：
+  - [x] 單元測試 (`tests/unit/`：31 項全數 PASS，含圖譜握手定理與真實邊驗證、8 維數學不變量、OpenAPI 3.1 與即時 HTTP API 測試)
+  - [x] 效能測試 (`tests/performance/`：9 項全數 PASS，含 1,000 節點圖譜、5,000 筆統計與 API 100 次查詢 SLA)
+  - [x] Robot Framework (`tests/*.robot`：45 項全數 PASS，含 `test_swagger_api.robot` 靜態快照一致性契約)
+- [x] 更新活文件（`docs/AGENT.md`, `docs/architecture.md`, `docs/iterate.md`, `docs/task.md`, `README.md`）與 CI/CD 契約檢查
+- [x] 本機三層測試 + 真實瀏覽器（清單／圖譜／分析／Swagger／390px）零錯誤 QA
+- [x] Push 至 `main` 並驗證 GitHub Actions CI/CD 全部通過部署
+
 
 
 

@@ -49,10 +49,17 @@ jobs:
           python -c "import json, pathlib;
           stars=json.loads(pathlib.Path('web/data/stars.json').read_text(encoding='utf-8'));
           meta=json.loads(pathlib.Path('web/data/sync-meta.json').read_text(encoding='utf-8'));
+          openapi=json.loads(pathlib.Path('web/api/openapi.json').read_text(encoding='utf-8'));
+          graph=json.loads(pathlib.Path('web/api/v1/graph.json').read_text(encoding='utf-8'));
+          analytics=json.loads(pathlib.Path('web/api/v1/analytics.json').read_text(encoding='utf-8'));
           assert stars and len(stars)==meta['repositoryCount'];
           assert meta['username']=='Andy87877';
           assert meta['isLiveSnapshot'] is True;
-          assert pathlib.Path('web/index.html').is_file()"
+          assert openapi['openapi']=='3.1.0';
+          assert graph['metrics']['nodeCount']==len(stars);
+          assert analytics['totalCount']==len(stars);
+          assert pathlib.Path('web/index.html').is_file();
+          assert pathlib.Path('web/swagger/index.html').is_file()"
 
       - name: Upload test and performance reports
         if: always()
