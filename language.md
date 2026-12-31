@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **184** 個公開 Star；資料快照：`2026-12-30 07:59:07 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **183** 個公開 Star；資料快照：`2026-12-31 08:12:33 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -15,7 +15,7 @@
 - [Cuda（1）](#language-cuda)
 - [Dart（4）](#language-dart)
 - [Go（3）](#language-go)
-- [HTML（4）](#language-html)
+- [HTML（3）](#language-html)
 - [Java（6）](#language-java)
 - [JavaScript（19）](#language-javascript)
 - [Jupyter Notebook（5）](#language-jupyter-notebook)
@@ -114,7 +114,6 @@
 
 - [tianyilt/ecust-CourseShare](https://github.com/tianyilt/ecust-CourseShare) — 致力于构建共建共治共享的ecust课程攻略共享库
 - [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) — A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev
-- [bschen410/Coding](https://github.com/bschen410/Coding) — 一堆不想整理的程式碼
 - [globaldothealth/monkeypox](https://github.com/globaldothealth/monkeypox) — Mpox 2022 repository
 
 <a id="language-java"></a>
