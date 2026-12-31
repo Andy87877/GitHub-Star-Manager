@@ -1,14 +1,14 @@
 {
   "totalCount": 184,
-  "totalStars": 6895055,
-  "totalForks": 1034472,
-  "avgStars": 37473,
+  "totalStars": 6898142,
+  "totalForks": 1034894,
+  "avgStars": 37490,
   "medianStars": 1565,
-  "p90Stars": 117072,
+  "p90Stars": 117147,
   "avgForkRatio": 22.44,
   "maxStarsRepo": {
     "fullName": "codecrafters-io/build-your-own-x",
-    "stars": 572468,
+    "stars": 572627,
     "language": "Markdown",
     "url": "https://github.com/codecrafters-io/build-your-own-x"
   },
@@ -21,63 +21,63 @@
     "Python": {
       "count": 43,
       "percentage": 23.4,
-      "totalStars": 1414945,
-      "avgStars": 32906,
-      "totalForks": 168630,
+      "totalStars": 1415623,
+      "avgStars": 32921,
+      "totalForks": 168690,
       "starShare": 20.5
     },
     "TypeScript": {
       "count": 33,
       "percentage": 17.9,
-      "totalStars": 2434808,
-      "avgStars": 73782,
-      "totalForks": 394043,
+      "totalStars": 2435782,
+      "avgStars": 73812,
+      "totalForks": 394203,
       "starShare": 35.3
     },
     "Others": {
       "count": 23,
       "percentage": 12.5,
-      "totalStars": 414276,
-      "avgStars": 18012,
-      "totalForks": 54148,
+      "totalStars": 414381,
+      "avgStars": 18017,
+      "totalForks": 54164,
       "starShare": 6.0
     },
     "JavaScript": {
       "count": 19,
       "percentage": 10.3,
-      "totalStars": 341065,
-      "avgStars": 17951,
-      "totalForks": 96982,
+      "totalStars": 341105,
+      "avgStars": 17953,
+      "totalForks": 96990,
       "starShare": 4.9
     },
     "C++": {
       "count": 9,
       "percentage": 4.9,
-      "totalStars": 42402,
-      "avgStars": 4711,
-      "totalForks": 11710,
+      "totalStars": 42410,
+      "avgStars": 4712,
+      "totalForks": 11711,
       "starShare": 0.6
     },
     "Java": {
       "count": 6,
       "percentage": 3.3,
-      "totalStars": 59810,
-      "avgStars": 9968,
-      "totalForks": 11674,
+      "totalStars": 59820,
+      "avgStars": 9970,
+      "totalForks": 11673,
       "starShare": 0.9
     },
     "Jupyter Notebook": {
       "count": 5,
       "percentage": 2.7,
-      "totalStars": 97447,
-      "avgStars": 19489,
-      "totalForks": 17882,
+      "totalStars": 97467,
+      "avgStars": 19493,
+      "totalForks": 17887,
       "starShare": 1.4
     },
     "Dart": {
       "count": 4,
       "percentage": 2.2,
-      "totalStars": 1867,
+      "totalStars": 1868,
       "avgStars": 467,
       "totalForks": 149,
       "starShare": 0.0
@@ -85,7 +85,7 @@
     "PHP": {
       "count": 4,
       "percentage": 2.2,
-      "totalStars": 7252,
+      "totalStars": 7253,
       "avgStars": 1813,
       "totalForks": 1824,
       "starShare": 0.1
@@ -101,49 +101,49 @@
     "Go": {
       "count": 3,
       "percentage": 1.6,
-      "totalStars": 35797,
-      "avgStars": 11932,
-      "totalForks": 5707,
+      "totalStars": 35808,
+      "avgStars": 11936,
+      "totalForks": 5712,
       "starShare": 0.5
     },
     "HTML": {
       "count": 3,
       "percentage": 1.6,
-      "totalStars": 147391,
-      "avgStars": 49130,
-      "totalForks": 16207,
+      "totalStars": 147417,
+      "avgStars": 49139,
+      "totalForks": 16216,
       "starShare": 2.1
     },
     "Kotlin": {
       "count": 3,
       "percentage": 1.6,
-      "totalStars": 3390,
-      "avgStars": 1130,
+      "totalStars": 3393,
+      "avgStars": 1131,
       "totalForks": 523,
       "starShare": 0.0
     },
     "MDX": {
       "count": 3,
       "percentage": 1.6,
-      "totalStars": 262637,
-      "avgStars": 87546,
-      "totalForks": 47691,
+      "totalStars": 262664,
+      "avgStars": 87555,
+      "totalForks": 47705,
       "starShare": 3.8
     },
     "Markdown": {
       "count": 3,
       "percentage": 1.6,
-      "totalStars": 582711,
-      "avgStars": 194237,
-      "totalForks": 55066,
-      "starShare": 8.5
+      "totalStars": 582870,
+      "avgStars": 194290,
+      "totalForks": 55081,
+      "starShare": 8.4
     },
     "Rust": {
       "count": 3,
       "percentage": 1.6,
-      "totalStars": 141176,
-      "avgStars": 47059,
-      "totalForks": 22416,
+      "totalStars": 141263,
+      "avgStars": 47088,
+      "totalForks": 22444,
       "starShare": 2.0
     },
     "Vue": {
@@ -157,17 +157,17 @@
     "C": {
       "count": 2,
       "percentage": 1.1,
-      "totalStars": 280617,
-      "avgStars": 140308,
-      "totalForks": 74798,
+      "totalStars": 280694,
+      "avgStars": 140347,
+      "totalForks": 74827,
       "starShare": 4.1
     },
     "Lean": {
       "count": 2,
       "percentage": 1.1,
-      "totalStars": 22489,
-      "avgStars": 11244,
-      "totalForks": 2378,
+      "totalStars": 22515,
+      "avgStars": 11258,
+      "totalForks": 2383,
       "starShare": 0.3
     },
     "Astro": {
@@ -181,9 +181,9 @@
     "Batchfile": {
       "count": 1,
       "percentage": 0.5,
-      "totalStars": 205214,
-      "avgStars": 205214,
-      "totalForks": 19161,
+      "totalStars": 205311,
+      "avgStars": 205311,
+      "totalForks": 19169,
       "starShare": 3.0
     },
     "CMake": {
@@ -197,8 +197,8 @@
     "Cuda": {
       "count": 1,
       "percentage": 0.5,
-      "totalStars": 4237,
-      "avgStars": 4237,
+      "totalStars": 4236,
+      "avgStars": 4236,
       "totalForks": 726,
       "starShare": 0.1
     },
@@ -213,8 +213,8 @@
     "PowerShell": {
       "count": 1,
       "percentage": 0.5,
-      "totalStars": 24163,
-      "avgStars": 24163,
+      "totalStars": 24173,
+      "avgStars": 24173,
       "totalForks": 1203,
       "starShare": 0.4
     },
@@ -229,9 +229,9 @@
     "Shell": {
       "count": 1,
       "percentage": 0.5,
-      "totalStars": 362853,
-      "avgStars": 362853,
-      "totalForks": 30679,
+      "totalStars": 363581,
+      "avgStars": 363581,
+      "totalForks": 30739,
       "starShare": 5.3
     },
     "Svelte": {
@@ -394,7 +394,7 @@
     {
       "owner": "openai",
       "count": 5,
-      "totalStars": 315871,
+      "totalStars": 316068,
       "languages": [
         "Lean",
         "Python",
@@ -430,7 +430,7 @@
     {
       "owner": "microsoft",
       "count": 4,
-      "totalStars": 81165,
+      "totalStars": 81184,
       "languages": [
         "Jupyter Notebook",
         "Others",
@@ -461,7 +461,7 @@
     {
       "owner": "github",
       "count": 3,
-      "totalStars": 101365,
+      "totalStars": 101388,
       "languages": [
         "Go",
         "JavaScript",
@@ -549,7 +549,7 @@
     {
       "owner": "deepseek-ai",
       "count": 2,
-      "totalStars": 145404,
+      "totalStars": 145406,
       "languages": [
         "Others",
         "Python"

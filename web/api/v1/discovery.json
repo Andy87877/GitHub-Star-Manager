@@ -11,10 +11,10 @@
       "description": "台灣資訊培訓相關資源彙整",
       "language": "Others",
       "topics": [
-        "acm",
-        "ais3",
-        "apcs",
         "toi",
+        "ais3",
+        "acm",
+        "apcs",
         "zerojudge"
       ],
       "stars": 595,
@@ -110,7 +110,7 @@
       "id": "hidden_gems",
       "title": "低調實用寶藏",
       "description": "10–999 Stars 且近半年持續維護的活躍工具",
-      "count": 46,
+      "count": 45,
       "repositories": [
         "cyprieng/github-breakout",
         "MitchellSternke/SuperMarioBros-C",
@@ -154,7 +154,6 @@
         "goodjack/uniqlo",
         "AuricTW/Ceylantify-YouTube",
         "Larryeng/Fall_detection",
-        "gnehs/userscripts",
         "Jack-Development/SuperMarioBros-CSharp-Remake",
         "YuCheng21/zuvio-rollcall",
         "NTUT-NPC/ntut-sso-plus"
@@ -185,7 +184,7 @@
           "fullName": "jasoncheng7115/jt-live-whisper",
           "url": "https://github.com/jasoncheng7115/jt-live-whisper",
           "language": "Python",
-          "stars": 633,
+          "stars": 634,
           "description": "100% 全地端 AI 語音工具箱：即時轉錄、即時翻譯、錄音檔批次處理、講者辨識、會議摘要，所有 AI 模型皆在自有設備上運行，資料不經過任何雲端服務。"
         }
       ]
@@ -229,28 +228,28 @@
           "fullName": "codecrafters-io/build-your-own-x",
           "url": "https://github.com/codecrafters-io/build-your-own-x",
           "language": "Markdown",
-          "stars": 572468,
+          "stars": 572627,
           "description": "Master programming by recreating your favorite technologies from scratch."
         },
         {
           "fullName": "morluto/rea",
           "url": "https://github.com/morluto/rea",
           "language": "TypeScript",
-          "stars": 517669,
+          "stars": 518344,
           "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
         },
         {
           "fullName": "freeCodeCamp/freeCodeCamp",
           "url": "https://github.com/freeCodeCamp/freeCodeCamp",
           "language": "TypeScript",
-          "stars": 460744,
+          "stars": 460761,
           "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free."
         },
         {
           "fullName": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
           "language": "TypeScript",
-          "stars": 397170,
+          "stars": 397210,
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
         }
       ]
@@ -291,28 +290,28 @@
           "fullName": "morluto/rea",
           "url": "https://github.com/morluto/rea",
           "language": "TypeScript",
-          "stars": 517669,
+          "stars": 518344,
           "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
         },
         {
           "fullName": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
           "language": "TypeScript",
-          "stars": 397170,
+          "stars": 397210,
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
         },
         {
           "fullName": "f/prompts.chat",
           "url": "https://github.com/f/prompts.chat",
           "language": "MDX",
-          "stars": 181871,
+          "stars": 181894,
           "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
         },
         {
           "fullName": "langgenius/dify",
           "url": "https://github.com/langgenius/dify",
           "language": "Python",
-          "stars": 164024,
+          "stars": 164046,
           "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
         }
       ]
@@ -349,28 +348,28 @@
           "fullName": "mattpocock/skills",
           "url": "https://github.com/mattpocock/skills",
           "language": "Shell",
-          "stars": 362853,
+          "stars": 363581,
           "description": "Skills for Real Engineers. Straight from my .agents directory."
         },
         {
           "fullName": "torvalds/linux",
           "url": "https://github.com/torvalds/linux",
           "language": "C",
-          "stars": 258485,
+          "stars": 258562,
           "description": "Linux kernel source tree"
         },
         {
           "fullName": "massgravel/Microsoft-Activation-Scripts",
           "url": "https://github.com/massgravel/Microsoft-Activation-Scripts",
           "language": "Batchfile",
-          "stars": 205214,
+          "stars": 205311,
           "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting."
         },
         {
           "fullName": "openai/codex",
           "url": "https://github.com/openai/codex",
           "language": "Rust",
-          "stars": 140780,
+          "stars": 140867,
           "description": "Coding agent that runs in your terminal"
         }
       ]
@@ -443,7 +442,7 @@
       "id": "fresh_finds",
       "title": "近期新收錄",
       "description": "最近 45 天內加入收藏的新發現",
-      "count": 13,
+      "count": 12,
       "repositories": [
         "chingyen06/InfoSec-ChatRoom-System",
         "chingyen06/Database-System",
@@ -456,8 +455,7 @@
         "danyuchn/pii-guard",
         "tianyilt/ecust-CourseShare",
         "zarazhangrui/frontend-slides",
-        "walkccc/CLRS",
-        "zeroa234/cs-math-skill-game"
+        "walkccc/CLRS"
       ],
       "preview": [
         {
@@ -478,7 +476,7 @@
           "fullName": "vinichenzo279-wq/mkw100",
           "url": "https://github.com/vinichenzo279-wq/mkw100",
           "language": "C++",
-          "stars": 43,
+          "stars": 46,
           "description": "mkw100"
         },
         {
