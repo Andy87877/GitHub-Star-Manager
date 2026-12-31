@@ -220,6 +220,7 @@ class MarkdownTopicRenderer(IRenderer):
             "",
             "```powershell",
             "python -m unittest discover -s tests/unit -v",
+            "python -m unittest discover -s tests/api -v",
             "python -m unittest discover -s tests/performance -v",
             "python -m robot --outputdir artifacts/robot-reports tests",
             "```",
@@ -233,7 +234,7 @@ class MarkdownTopicRenderer(IRenderer):
             "",
             "## 📄 授權條款 (License)",
             "",
-            "本專案採用 [CC0-1.0 Universal License (CC0 1.0 公眾領域貢獻宣告)](LICENSE) 授權。您可以自由複製、修改、發布與發行本專案內容，包含商業用途，無需事先獲得許可。",
+            "本專案採用 [MIT License](LICENSE) 授權（Copyright (c) 2026 Andy87877 (Andy Hsieh)）。您可以自由使用、複製、修改與商業應用，但散布或再發布時須保留原作者版權聲明與授權條款。",
             "",
             "## 依 Focus Topic 瀏覽",
             "",
@@ -312,7 +313,7 @@ class MarkdownLanguageRenderer(IRenderer):
             "",
             "## 📄 授權條款 (License)",
             "",
-            "本專案採用 [CC0-1.0 Universal License (CC0 1.0 公眾領域貢獻宣告)](LICENSE) 授權。",
+            "本專案採用 [MIT License](LICENSE) 授權（Copyright (c) 2026 Andy87877 (Andy Hsieh)）；散布與修改時請保留原作者版權聲明與授權條款。",
             "",
         ])
 

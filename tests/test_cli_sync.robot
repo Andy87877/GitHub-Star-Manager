@@ -58,6 +58,7 @@ Static Pages Workflow Verifies Before Deploying
     ${workflow}=    Get File    ${CURDIR}${/}..${/}.github${/}workflows${/}ci-pages.yml
     Should Contain    ${workflow}    name: CI and deploy static site
     Should Contain    ${workflow}    python -m unittest discover -s tests/unit
+    Should Contain    ${workflow}    python -m unittest discover -s tests/api
     Should Contain    ${workflow}    python -m unittest discover -s tests/performance
     Should Contain    ${workflow}    python -m robot
     Should Contain    ${workflow}    needs: verify
@@ -107,11 +108,13 @@ Root Layout Keeps Only Clean Visible Files
     File Should Not Exist    ${root}${/}iterate.md
     File Should Not Exist    ${root}${/}task.md
 
-Verify LICENSE File Exists And Contains CC0 1.0
+Verify LICENSE File Exists And Contains MIT License Attribution
     ${root}=    Normalize Path    ${CURDIR}${/}..
     ${license_text}=    Get File    ${root}${/}LICENSE
-    Should Contain    ${license_text}    CC0 1.0 Universal
-    Should Contain    ${license_text}    Statement of Purpose
+    Should Contain    ${license_text}    MIT License
+    Should Contain    ${license_text}    Copyright (c) 2026 Andy87877 (Andy Hsieh)
+    Should Contain    ${license_text}    The above copyright notice and this permission notice shall be included
+    Should Not Contain    ${license_text}    CC0 1.0 Universal
 
 Verify GitHub Actions Workflow Least Privilege Decoupling
     ${sched}=    Get File    ${CURDIR}${/}..${/}.github${/}workflows${/}schedules.yml

@@ -259,6 +259,10 @@ button:disabled {
   transition: background-color var(--ease-fast), border-color var(--ease-fast), color var(--ease-fast);
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn:hover:not(:disabled) {
   background: var(--bg-hover);
   border-color: var(--border-accent);
@@ -467,7 +471,7 @@ button:disabled {
 
 .view-toggle {
   display: inline-grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   padding: 3px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -778,6 +782,484 @@ button:disabled {
   margin-top: 3px;
   color: var(--text-muted);
   font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   First-Time Visitor Quick-Start Onboarding & Explore Playground
+   ========================================================================== */
+
+.onboarding-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.onboarding-banner[hidden] {
+  display: none;
+}
+
+.onboarding-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.onboarding-head strong {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.onboarding-head p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.onboarding-head button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.onboard-card {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-recessed);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: inherit;
+  transition: background-color var(--ease-fast), border-color var(--ease-fast);
+}
+
+.onboard-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-accent);
+}
+
+.onboard-card strong {
+  font-size: 0.84rem;
+  color: var(--accent-primary);
+}
+
+.onboard-card span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.explore-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.explore-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.explore-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.explore-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.explore-section-head h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.explore-section-head p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Star Duel Arena */
+.duel-scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.duel-score-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.duel-score-pill strong {
+  color: var(--accent-primary);
+  margin-left: 3px;
+}
+
+.duel-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+
+.duel-vs-badge {
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duel-contender {
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.duel-contender.is-winner {
+  border-color: var(--accent-emerald);
+  background: rgba(26, 127, 55, 0.06);
+}
+
+.duel-contender.is-wrong {
+  border-color: var(--accent-danger);
+  background: rgba(207, 34, 46, 0.05);
+}
+
+.duel-contender-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.duel-repo-name {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.duel-repo-name a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.duel-repo-name a:hover {
+  text-decoration: underline;
+}
+
+.duel-repo-desc {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.duel-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.duel-topic {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.duel-footer {
+  margin-top: 6px;
+}
+
+.duel-pick-btn {
+  width: 100%;
+}
+
+.duel-reveal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.duel-star-count {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.duel-result-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+.duel-result-bar.is-pass {
+  background: rgba(26, 127, 55, 0.1);
+  border: 1px solid rgba(26, 127, 55, 0.3);
+  color: var(--accent-emerald);
+}
+
+.duel-result-bar.is-miss {
+  background: rgba(154, 103, 0, 0.1);
+  border: 1px solid rgba(154, 103, 0, 0.3);
+  color: var(--accent-gold);
+}
+
+/* 6-Axis SVG Tech Radar */
+.radar-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  justify-self: center;
+}
+
+.radar-ring {
+  fill: none;
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.radar-spoke {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.radar-shape {
+  fill: rgba(9, 105, 218, 0.16);
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+}
+
+.radar-dot {
+  fill: var(--accent-primary);
+  stroke: var(--bg-surface);
+  stroke-width: 1.5;
+}
+
+.radar-axis-text {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+.radar-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.radar-legend-btn {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-recessed);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.79rem;
+  color: var(--text-primary);
+}
+
+.radar-legend-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-accent);
+  color: var(--accent-primary);
+}
+
+/* Daily Featured Pick */
+.featured-pick-box {
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.featured-pick-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.featured-pick-title {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.featured-pick-title a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.featured-pick-title a:hover {
+  text-decoration: underline;
+}
+
+.featured-pick-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.featured-pick-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* Curated Discovery Trails */
+.trails-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.trail-card {
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  contain: layout style;
+}
+
+.trail-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.trail-card-head h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trail-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--accent-tint);
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+}
+
+.trail-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.trail-preview-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.trail-preview-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+.trail-preview-list a {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trail-preview-list a:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.trail-card-footer {
+  margin-top: 4px;
 }
 
 /* ==========================================================================
@@ -2072,8 +2554,20 @@ kbd {
    ========================================================================== */
 
 @media (max-width: 1080px) {
-  .stats-banner {
+  .stats-banner,
+  .onboarding-head button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.onboarding-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trails-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .explore-two-col {
+    grid-template-columns: minmax(0, 1fr);
   }
   .search-row {
     grid-template-columns: minmax(0, 1fr);
@@ -2143,8 +2637,21 @@ kbd {
   .repo-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .owner-rank-grid {
+  .owner-rank-grid,
+  .trails-grid,
+  .onboarding-grid,
+  .radar-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .duel-arena {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duel-vs-badge {
+    justify-self: center;
+  }
+  .view-toggle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
   .pagination-bar {
     flex-direction: column;

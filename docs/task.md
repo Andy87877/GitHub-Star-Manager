@@ -331,6 +331,27 @@
 - [x] 本機三層測試 + 真實瀏覽器（清單／圖譜／分析／Swagger／390px）零錯誤 QA
 - [x] Push 至 `main` 並驗證 GitHub Actions CI/CD 全部通過部署
 
+## Phase 33：授權改為 MIT License（保留署名）、互動探索遊樂場、初次訪客快速上手與獨立 Swagger API 測試套件
+
+- [x] 根目錄 `LICENSE` 變更為 MIT License（Copyright (c) 2026 Andy87877 (Andy Hsieh)，允許商用與修改，散布時須保留作者版權聲明與授權條款）
+- [x] 全站與文件授權同步：更新 `app/services/renderers.py`、`app/services/openapi_spec.py`、`web/index.html`、`README.md`、`language.md` 與 `docs/` 全面改為 MIT License
+- [x] 後端探索與比較引擎 (`app/services/discovery.py`)：
+  - [x] 建立 `IDiscoveryService` / `StarDiscoveryService`：依真實資料計算 6 大主題尋寶路線（冷門寶藏、殿堂經典、近期收藏、台灣／在地足跡、AI Agent 工具鏈、系統與硬體底層）、6 軸技術雷達分數、每日精選盲盒、無平手之真實專案對決抽樣 (`generate_duel`) 與雙專案並排比較 (`compare_repositories`)
+  - [x] 擴充 `SyncController` 原子發布 `web/api/v1/discovery.json`，並擴充 `OpenAPISpecBuilder` 與 `app/api/` 新增 `/api/v1/discovery.json`、`/api/v1/discovery`、`/api/v1/duel`、`/api/v1/compare`
+- [x] 前端初次訪客引導與探索遊樂場 (MVC / OOP / SOLID + Zero-Lag)：
+  - [x] 建立可收合之「初次訪客快速上手引導條」(`#onboardingBanner`)：一眼看懂網站玩法，一鍵直達關聯圖譜、探索遊樂場、深度分析或低調寶藏
+  - [x] 建立 `DiscoveryEngine.js`（與後端演算法完全一致）與 `ExplorePlaygroundView.js`（主題尋寶路線一鍵套用篩選、誰的星星多互動對決小遊戲含連勝與最高紀錄、純 SVG 6 軸技術雷達圖、每日精選盲盒）
+  - [x] 檢視模式擴充為 `Table`（預設）｜`關聯圖譜`｜`探索遊樂場`｜`Cards`（新增快捷鍵 `e`）
+- [x] 四層自動化測試完整建設：
+  - [x] 單元測試 (`tests/unit/`：35 項全數 PASS，含 `test_discovery.py`)
+  - [x] 獨立 Swagger API 測試套件 (`tests/api/test_swagger_api.py`：6 項全數 PASS，自動遍歷全數 14 條 OpenAPI 3.1 端點與 400/404/405 契約)
+  - [x] 效能測試 (`tests/performance/`：10 項全數 PASS，含 1,000 筆探索引擎 `10.20ms` 與 API 混合查詢 `1.35ms/req`)
+  - [x] Robot Framework (`tests/*.robot`：46 項全數 PASS，含 MIT License 契約與獨立 Swagger API 測試整合)
+- [x] 更新 `.github/workflows/ci-pages.yml` 與 `schedules.yml` 執行四層測試（Unit + Swagger API + Performance + Robot）
+- [x] 同步更新 `docs/`（`AGENT.md`, `architecture.md`, `iterate.md`, `task.md`）與 `README.md`
+- [x] 本機四層測試 + 真實瀏覽器 QA（初次引導、探索遊樂場對決與雷達圖、MIT 頁尾、Swagger 新端點、390px 手機零溢位）
+- [x] Commit 並 Push 至 `main`，驗證 GitHub Actions CI/CD 全數成功部署
+
 
 
 

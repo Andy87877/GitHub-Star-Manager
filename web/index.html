@@ -42,10 +42,39 @@
         </a>
         <button id="randomBtn" type="button" class="btn btn-primary" title="隨機開啟一個符合條件的專案 (r)">隨機探索</button>
         <button id="exportCsvBtn" type="button" class="btn" title="將目前篩選結果匯出為 CSV">匯出 CSV</button>
+        <button id="showOnboardingBtn" type="button" class="btn btn-compact" title="顯示新手快速上手導覽" hidden>快速導覽</button>
         <button id="shortcutsBtn" type="button" class="btn btn-compact" aria-label="鍵盤快捷鍵指南" title="鍵盤快捷鍵 (?)">快捷鍵</button>
         <button id="themeToggleBtn" type="button" class="btn btn-compact" aria-label="切換為深色主題" title="切換亮／深色主題 (d)">深色</button>
       </nav>
     </header>
+
+    <section id="onboardingBanner" class="onboarding-banner" aria-label="初次訪問快速上手導覽">
+      <div class="onboarding-head">
+        <div>
+          <strong>初次來訪？10 秒上手玩法</strong>
+          <p>這裡彙整了 Andy87877 收藏的真實開源專案，挑一個入口立刻開始探索：</p>
+        </div>
+        <button id="dismissOnboardingBtn" type="button" class="btn btn-compact" aria-label="收合快速導覽">收合導覽</button>
+      </div>
+      <div class="onboarding-grid">
+        <button type="button" class="onboard-card" data-onboard-action="explore">
+          <strong>探索遊樂場</strong>
+          <span>玩「誰的星星多」對決、看 6 軸技術雷達與每日精選盲盒</span>
+        </button>
+        <button type="button" class="onboard-card" data-onboard-action="graph">
+          <strong>星群關聯圖譜</strong>
+          <span>視覺化檢視專案如何透過共同標籤與作者彼此串連</span>
+        </button>
+        <button type="button" class="onboard-card" data-onboard-action="hidden-gems">
+          <strong>挖掘低調寶藏</strong>
+          <span>一鍵篩選 10–999 Stars 且近期持續維護的實用工具</span>
+        </button>
+        <button type="button" class="onboard-card" data-onboard-action="analytics">
+          <strong>8 維深度分析</strong>
+          <span>檢視星等中位數、維護健康度、熱門作者與共現標籤</span>
+        </button>
+      </div>
+    </section>
 
     <section id="dataStatus" class="data-status" data-state="loading" aria-live="polite" aria-atomic="true">
       <span class="status-dot" aria-hidden="true"></span>
@@ -88,6 +117,7 @@
           <div id="viewModeToggle" class="view-toggle" role="group" aria-label="檢視模式">
             <button id="tableViewBtn" type="button" class="view-toggle-btn active" data-view-mode="table" aria-pressed="true">Table</button>
             <button id="graphViewBtn" type="button" class="view-toggle-btn" data-view-mode="graph" aria-pressed="false">關聯圖譜</button>
+            <button id="exploreViewBtn" type="button" class="view-toggle-btn" data-view-mode="explore" aria-pressed="false">探索遊樂場</button>
             <button id="cardsViewBtn" type="button" class="view-toggle-btn" data-view-mode="cards" aria-pressed="false">Cards</button>
           </div>
           <button id="clearFiltersBtn" type="button" class="btn btn-compact">清除篩選</button>
@@ -188,16 +218,16 @@
       <div class="footer-content">
         <div class="footer-brand">
           <span class="footer-logo">GitHub Star Manager</span>
-          <span class="license-badge" title="CC0 1.0 Universal Public Domain Dedication">
-            <span class="license-icon">CC0</span> 1.0 Universal
+          <span class="license-badge" title="MIT License — 散布與修改須保留作者版權聲明與授權條款">
+            <span class="license-icon">MIT</span> License
           </span>
           <a class="footer-api-link" href="swagger/index.html">OpenAPI 3.1 / Swagger</a>
         </div>
         <p class="copyright-notice">
-          © 2026 <strong><a href="https://github.com/Andy87877" target="_blank" rel="noopener noreferrer">Andy87877 (Andy
+          Copyright © 2026 <strong><a href="https://github.com/Andy87877" target="_blank" rel="noopener noreferrer">Andy87877 (Andy
               Hsieh)</a></strong>.
-          Released under the <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-Hant" target="_blank"
-            rel="noopener noreferrer">CC0-1.0 Universal License</a> (Public Domain Dedication).
+          Licensed under the <a href="https://opensource.org/licenses/MIT" target="_blank"
+            rel="noopener noreferrer">MIT License</a>（允許商用與修改，使用或散布時請保留作者版權聲明與授權條款）。
         </p>
       </div>
     </footer>
@@ -250,6 +280,7 @@
         <div class="shortcut-item"><kbd>Esc</kbd> <span>關閉視窗或取消聚焦</span></div>
         <div class="shortcut-item"><kbd>t</kbd> <span>切換 Table / Cards 檢視</span></div>
         <div class="shortcut-item"><kbd>g</kbd> <span>開啟或離開星群關聯圖譜</span></div>
+        <div class="shortcut-item"><kbd>e</kbd> <span>開啟或離開探索遊樂場</span></div>
         <div class="shortcut-item"><kbd>a</kbd> <span>開啟或關閉多維統計分析</span></div>
         <div class="shortcut-item"><kbd>r</kbd> <span>隨機開啟一個符合條件專案</span></div>
         <div class="shortcut-item"><kbd>d</kbd> <span>切換亮色 / 深色主題</span></div>

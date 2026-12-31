@@ -41,6 +41,9 @@ jobs:
       - name: Run Python unit tests
         run: python -m unittest discover -s tests/unit -v
 
+      - name: Run Swagger OpenAPI test suite
+        run: python -m unittest discover -s tests/api -v
+
       - name: Run performance benchmark tests
         run: python -m unittest discover -s tests/performance -v
 

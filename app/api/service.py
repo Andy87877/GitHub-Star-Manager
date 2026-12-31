@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional
 
 from app.models.repository import Repository
 from app.services.analytics import AnalyticsCalculator, IAnalyticsCalculator
+from app.services.discovery import IDiscoveryService, StarDiscoveryService
 from app.services.graph_builder import IGraphBuilder, StarGraphBuilder
 from app.services.openapi_spec import OpenAPISpecBuilder
 
@@ -27,10 +28,12 @@ class StarApiService:
         *,
         analytics_calculator: Optional[IAnalyticsCalculator] = None,
         graph_builder: Optional[IGraphBuilder] = None,
+        discovery_service: Optional[IDiscoveryService] = None,
     ) -> None:
         self.web_root = Path(web_root).resolve()
         self.analytics_calculator = analytics_calculator or AnalyticsCalculator()
         self.graph_builder = graph_builder or StarGraphBuilder()
+        self.discovery_service = discovery_service or StarDiscoveryService()
         self._cached_mtime: Optional[float] = None
         self._cached_repos: List[Repository] = []
         self._cached_meta: Dict[str, Any] = {}
@@ -230,6 +233,20 @@ class StarApiService:
             include_same_language=include_same_language,
             min_weight=max(1, int(min_weight)),
             max_edges_per_node=max(1, min(30, int(max_edges_per_node))),
+        )
+
+    def get_discovery(self) -> Dict[str, Any]:
+        self._ensure_loaded()
+        return self.discovery_service.compute_discovery(self._cached_repos)
+
+    def get_duel(self, *, seed: Optional[int] = None) -> Optional[Dict[str, Any]]:
+        self._ensure_loaded()
+        return self.discovery_service.generate_duel(self._cached_repos, seed=seed)
+
+    def compare_repositories(self, full_name_a: str, full_name_b: str) -> Optional[Dict[str, Any]]:
+        self._ensure_loaded()
+        return self.discovery_service.compare_repositories(
+            self._cached_repos, full_name_a, full_name_b
         )
 
     def get_openapi_spec(self, *, server_url: str = "..") -> Dict[str, Any]:

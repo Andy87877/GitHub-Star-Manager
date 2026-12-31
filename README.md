@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars
 
-> 收錄 **184** 個公開 Star；資料快照：`2026-12-31 16:06:31 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **184** 個公開 Star；資料快照：`2026-12-31 16:22:05 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 無資料庫的 GitHub Star 整理工具：Python 同步器抓取公開 Stars 並產出靜態資料與 OpenAPI 3.1 快照，網頁端提供 Table（預設）／星群關聯圖譜／Cards 三種檢視、預先索引即時搜尋、語言與聚焦 Topic 多選篩選（OR / AND）、多維統計分析、本機研究筆記、CSV 匯出與互動式 Swagger API 文件。
 
@@ -57,16 +57,16 @@ pie title 程式語言分佈 Top 10
 
 | 專案名稱 | 主要語言 | Stars ⭐ | 描述摘要 |
 | :--- | :---: | :---: | :--- |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `572,465` | Master programming by recreating your favorite technologies from scratch. |
-| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `517,648` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,742` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,168` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,839` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `362,847` | Skills for Real Engineers. Straight from my .agents directory. |
-| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,750` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `572,468` | Master programming by recreating your favorite technologies from scratch. |
+| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `517,669` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,744` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,170` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
+| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,842` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `362,853` | Skills for Real Engineers. Straight from my .agents directory. |
+| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,751` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
 | [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,485` | Linux kernel source tree |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `244,207` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
-| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `205,212` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `244,208` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
+| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `205,214` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
 
 ## 資料即時性與數據分析
 
@@ -95,6 +95,7 @@ python main.py --export csv
 
 ```powershell
 python -m unittest discover -s tests/unit -v
+python -m unittest discover -s tests/api -v
 python -m unittest discover -s tests/performance -v
 python -m robot --outputdir artifacts/robot-reports tests
 ```
@@ -107,7 +108,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 ## 📄 授權條款 (License)
 
-本專案採用 [CC0-1.0 Universal License (CC0 1.0 公眾領域貢獻宣告)](LICENSE) 授權。您可以自由複製、修改、發布與發行本專案內容，包含商業用途，無需事先獲得許可。
+本專案採用 [MIT License](LICENSE) 授權（Copyright (c) 2026 Andy87877 (Andy Hsieh)）。您可以自由使用、複製、修改與商業應用，但散布或再發布時須保留原作者版權聲明與授權條款。
 
 ## 依 Focus Topic 瀏覽
 

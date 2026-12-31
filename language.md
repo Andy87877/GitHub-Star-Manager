@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **184** 個公開 Star；資料快照：`2026-12-31 16:06:31 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **184** 個公開 Star；資料快照：`2026-12-31 16:22:05 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -371,4 +371,4 @@
 
 ## 📄 授權條款 (License)
 
-本專案採用 [CC0-1.0 Universal License (CC0 1.0 公眾領域貢獻宣告)](LICENSE) 授權。
+本專案採用 [MIT License](LICENSE) 授權（Copyright (c) 2026 Andy87877 (Andy Hsieh)）；散布與修改時請保留原作者版權聲明與授權條款。

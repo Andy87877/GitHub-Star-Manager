@@ -117,4 +117,32 @@ class ApiRouter:
                 ),
             )
 
+        if normalized_path in {"/api/v1/discovery", "/api/v1/discovery.json"}:
+            return (200, self.service.get_discovery())
+
+        if normalized_path == "/api/v1/duel":
+            seed_raw = _first(params, "seed")
+            seed_val: Optional[int] = None
+            if seed_raw != "":
+                try:
+                    seed_val = int(seed_raw)
+                except ValueError:
+                    return (400, {"error": "Query parameter 'seed' must be an integer.", "status": 400})
+            duel = self.service.get_duel(seed=seed_val)
+            if duel is None:
+                return (404, {"error": "Not enough distinct repositories for a duel.", "status": 404})
+            return (200, duel)
+
+        if normalized_path == "/api/v1/compare":
+            a = _first(params, "a").strip()
+            b = _first(params, "b").strip()
+            if not a or not b:
+                return (400, {"error": "Query parameters 'a' and 'b' are required.", "status": 400})
+            if a.lower() == b.lower():
+                return (400, {"error": "Cannot compare a repository with itself.", "status": 400})
+            result = self.service.compare_repositories(a, b)
+            if result is None:
+                return (404, {"error": "One or both repositories were not found.", "status": 404})
+            return (200, result)
+
         return (404, {"error": f"Unknown API endpoint: {normalized_path}", "status": 404})

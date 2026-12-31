@@ -1,12 +1,12 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-31T08:06:31+00:00",
-  "formattedUpdatedAt": "2026-12-31 16:06:31 (UTC+8)",
+  "generatedAt": "2026-12-31T08:22:05+00:00",
+  "formattedUpdatedAt": "2026-12-31 16:22:05 (UTC+8)",
   "repositoryCount": 184,
-  "previousRepositoryCount": 183,
-  "deltaCount": 1,
-  "formattedDelta": "+1",
+  "previousRepositoryCount": 184,
+  "deltaCount": 0,
+  "formattedDelta": "0",
   "source": "GitHub REST API",
   "isLiveSnapshot": true,
   "totalTopicCount": 630,
@@ -17,15 +17,15 @@
   "topicOtherCategory": "other",
   "analytics": {
     "totalCount": 184,
-    "totalStars": 6894981,
-    "totalForks": 1034464,
+    "totalStars": 6895055,
+    "totalForks": 1034472,
     "avgStars": 37473,
     "medianStars": 1565,
-    "p90Stars": 117068,
+    "p90Stars": 117072,
     "avgForkRatio": 22.44,
     "maxStarsRepo": {
       "fullName": "codecrafters-io/build-your-own-x",
-      "stars": 572465,
+      "stars": 572468,
       "language": "Markdown",
       "url": "https://github.com/codecrafters-io/build-your-own-x"
     },
@@ -38,23 +38,23 @@
       "Python": {
         "count": 43,
         "percentage": 23.4,
-        "totalStars": 1414926,
-        "avgStars": 32905,
-        "totalForks": 168626,
+        "totalStars": 1414945,
+        "avgStars": 32906,
+        "totalForks": 168630,
         "starShare": 20.5
       },
       "TypeScript": {
         "count": 33,
         "percentage": 17.9,
-        "totalStars": 2434771,
-        "avgStars": 73781,
-        "totalForks": 394041,
+        "totalStars": 2434808,
+        "avgStars": 73782,
+        "totalForks": 394043,
         "starShare": 35.3
       },
       "Others": {
         "count": 23,
         "percentage": 12.5,
-        "totalStars": 414275,
+        "totalStars": 414276,
         "avgStars": 18012,
         "totalForks": 54148,
         "starShare": 6.0
@@ -62,7 +62,7 @@
       "JavaScript": {
         "count": 19,
         "percentage": 10.3,
-        "totalStars": 341063,
+        "totalStars": 341065,
         "avgStars": 17951,
         "totalForks": 96982,
         "starShare": 4.9
@@ -86,7 +86,7 @@
       "Jupyter Notebook": {
         "count": 5,
         "percentage": 2.7,
-        "totalStars": 97446,
+        "totalStars": 97447,
         "avgStars": 19489,
         "totalForks": 17882,
         "starShare": 1.4
@@ -102,7 +102,7 @@
       "PHP": {
         "count": 4,
         "percentage": 2.2,
-        "totalStars": 7251,
+        "totalStars": 7252,
         "avgStars": 1813,
         "totalForks": 1824,
         "starShare": 0.1
@@ -120,13 +120,13 @@
         "percentage": 1.6,
         "totalStars": 35797,
         "avgStars": 11932,
-        "totalForks": 5706,
+        "totalForks": 5707,
         "starShare": 0.5
       },
       "HTML": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 147390,
+        "totalStars": 147391,
         "avgStars": 49130,
         "totalForks": 16207,
         "starShare": 2.1
@@ -150,16 +150,16 @@
       "Markdown": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 582708,
-        "avgStars": 194236,
+        "totalStars": 582711,
+        "avgStars": 194237,
         "totalForks": 55066,
         "starShare": 8.5
       },
       "Rust": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 141175,
-        "avgStars": 47058,
+        "totalStars": 141176,
+        "avgStars": 47059,
         "totalForks": 22416,
         "starShare": 2.0
       },
@@ -176,7 +176,7 @@
         "percentage": 1.1,
         "totalStars": 280617,
         "avgStars": 140308,
-        "totalForks": 74797,
+        "totalForks": 74798,
         "starShare": 4.1
       },
       "Lean": {
@@ -198,8 +198,8 @@
       "Batchfile": {
         "count": 1,
         "percentage": 0.5,
-        "totalStars": 205212,
-        "avgStars": 205212,
+        "totalStars": 205214,
+        "avgStars": 205214,
         "totalForks": 19161,
         "starShare": 3.0
       },
@@ -246,8 +246,8 @@
       "Shell": {
         "count": 1,
         "percentage": 0.5,
-        "totalStars": 362847,
-        "avgStars": 362847,
+        "totalStars": 362853,
+        "avgStars": 362853,
         "totalForks": 30679,
         "starShare": 5.3
       },
@@ -411,7 +411,7 @@
       {
         "owner": "openai",
         "count": 5,
-        "totalStars": 315866,
+        "totalStars": 315871,
         "languages": [
           "Lean",
           "Python",
@@ -447,7 +447,7 @@
       {
         "owner": "microsoft",
         "count": 4,
-        "totalStars": 81164,
+        "totalStars": 81165,
         "languages": [
           "Jupyter Notebook",
           "Others",
@@ -478,7 +478,7 @@
       {
         "owner": "github",
         "count": 3,
-        "totalStars": 101364,
+        "totalStars": 101365,
         "languages": [
           "Go",
           "JavaScript",
@@ -626,14 +626,14 @@
       {
         "key": "active_30d",
         "label": "近 30 天內更新",
-        "count": 129,
-        "percentage": 70.1
+        "count": 130,
+        "percentage": 70.7
       },
       {
         "key": "active_90d",
         "label": "31 – 90 天內更新",
-        "count": 15,
-        "percentage": 8.2
+        "count": 14,
+        "percentage": 7.6
       },
       {
         "key": "active_365d",
@@ -786,7 +786,7 @@
         "id": "morluto/rea",
         "fullName": "morluto/rea",
         "language": "TypeScript",
-        "stars": 517648,
+        "stars": 517669,
         "degree": 25,
         "weightedDegree": 144,
         "clusterId": 0
@@ -813,7 +813,7 @@
         "id": "langgenius/dify",
         "fullName": "langgenius/dify",
         "language": "Python",
-        "stars": 164023,
+        "stars": 164024,
         "degree": 19,
         "weightedDegree": 105,
         "clusterId": 0
@@ -822,7 +822,7 @@
         "id": "github/awesome-copilot",
         "fullName": "github/awesome-copilot",
         "language": "JavaScript",
-        "stars": 42582,
+        "stars": 42583,
         "degree": 19,
         "weightedDegree": 68,
         "clusterId": 0
@@ -831,7 +831,7 @@
         "id": "521xueweihan/HelloGitHub",
         "fullName": "521xueweihan/HelloGitHub",
         "language": "Python",
-        "stars": 199776,
+        "stars": 199781,
         "degree": 18,
         "weightedDegree": 57,
         "clusterId": 0
@@ -840,7 +840,7 @@
         "id": "can1357/oh-my-pi",
         "fullName": "can1357/oh-my-pi",
         "language": "TypeScript",
-        "stars": 42287,
+        "stars": 42289,
         "degree": 15,
         "weightedDegree": 99,
         "clusterId": 0
@@ -849,7 +849,7 @@
         "id": "DenverCoder1/github-readme-streak-stats",
         "fullName": "DenverCoder1/github-readme-streak-stats",
         "language": "PHP",
-        "stars": 7229,
+        "stars": 7230,
         "degree": 15,
         "weightedDegree": 84,
         "clusterId": 0

@@ -4,11 +4,11 @@
 
 ## 1. 系統定位與資料路徑
 
-GitHub-Star-Manager 是 **靜態 GitHub Pages 應用 + Python ETL 與本地 OpenAPI 3.1 REST API 伺服器**，無資料庫依賴。
+GitHub-Star-Manager 是 **靜態 GitHub Pages 互動知識庫 + Python ETL 與本機 OpenAPI 3.1 REST API 伺服器**，無資料庫依賴，採 **MIT License** 授權（`Copyright (c) 2026 Andy87877 (Andy Hsieh)`，使用與散布時須保留作者署名與授權條款）。
 
-1. **瀏覽器即時路徑**：載入頁面對映版本庫快照後，由 `GitHubDataSource`（含 `AbortController`）向 GitHub 公開 REST API 取得 `Andy87877` 最新公開 Stars；失敗時降級保留快照。
-2. **版本庫快照與靜態 API 路徑**：Python `SyncController` 原子發布 `README.md`、`language.md`、`web/data/{stars,sync-meta}.json` 與 `web/api/{openapi.json, v1/*.json}`，使 **GitHub Pages 靜態託管環境下也能直接操作 Swagger UI 的 Try it out**。
-3. **本機即時查詢 API 路徑**：執行 `python main.py --serve` 啟動 `app/api/server.py`，除提供靜態網站與 `/swagger/`（別名 `/docs`）外，亦動態支援 `/api/v1/repositories`（搜尋／篩選／分頁）、`/api/v1/repositories/{owner}/{name}`（單一專案與星群鄰居）、`/api/v1/analytics` 與 `/api/v1/graph` 參數化即時計算。
+1. **瀏覽器即時路徑**：載入頁面先顯示版本庫快照，再透過 `GitHubDataSource`（含 `AbortController`）向 GitHub 公開 REST API 取得最新公開 Stars；失敗時保留快照並降級標示。
+2. **版本庫快照與靜態 API 路徑**：Python `SyncController` 原子發布 `README.md`、`language.md`、`web/data/{stars,sync-meta}.json` 與 `web/api/{openapi.json, v1/{repositories,analytics,graph,discovery,meta}.json}`，讓 GitHub Pages 上開啟 Swagger UI 即可直接執行 **Try it out**。
+3. **本機即時查詢 API 路徑**：`python main.py --serve` 啟動 `app/api/server.py`，除提供靜態網站與 `/swagger/`（別名 `/docs`）外，亦支援動態查詢 `/api/v1/health`、`/api/v1/meta`、`/api/v1/repositories`、`/api/v1/repositories/{owner}/{name}`、`/api/v1/analytics`、`/api/v1/graph`、`/api/v1/discovery`、`/api/v1/duel` 與 `/api/v1/compare`。
 
 ## 2. 系統資料流
 
@@ -17,12 +17,13 @@ flowchart LR
     GH["GitHub Stars API"] --> PY["Python SyncController"]
     PY --> ANALYTICS["AnalyticsCalculator (8 維統計)"]
     PY --> GRAPH["StarGraphBuilder (倒排索引圖譜)"]
-    PY --> OPENAPI["OpenAPISpecBuilder (OAS 3.1)"]
+    PY --> DISC["StarDiscoveryService (尋寶/雷達/對決/比較)"]
+    PY --> OPENAPI["OpenAPISpecBuilder (OAS 3.1 / MIT)"]
     PY --> PUBLISH["AtomicFilePublisher"]
     PUBLISH --> MD["README.md / language.md"]
     PUBLISH --> SNAP["web/data/stars.json + sync-meta.json"]
     PUBLISH --> APIJSON["web/api/openapi.json + web/api/v1/*.json"]
-    SNAP --> WEB["Web MVC (Table / Canvas 圖譜 / Cards / 8 維分析)"]
+    SNAP --> WEB["Web MVC (Table / 關聯圖譜 / 探索遊樂場 / Cards / 8 維分析)"]
     APIJSON --> SWAGGER["web/swagger/ (Swagger UI 5 + 離線測試器)"]
     SNAP --> APISRV["app/api/ (ApiRouter + StarApiService)"]
     APISRV --> SWAGGER
@@ -33,100 +34,84 @@ flowchart LR
 
 ```text
 GitHub-Star-Manager/
-├── LICENSE                                  # CC0-1.0 Universal 授權全文
-├── README.md                                # Focus Topic 總覽（含 Mermaid 圖表與 Top 10 Showcase）
+├── LICENSE                                  # MIT License (Copyright (c) 2026 Andy87877 (Andy Hsieh))
+├── README.md                                # Focus Topic 總覽（Mermaid 圖表 + Top 10 Showcase）
 ├── language.md                              # 主要程式語言分類清單
-├── main.py                                  # CLI 與整合 Web + Swagger API 預覽入口
+├── main.py                                  # CLI 與整合 Web + Swagger API 伺服器入口
 ├── app/
 │   ├── models/repository.py                 # Repository 領域 Model
 │   ├── services/
 │   │   ├── github_client.py                 # IGitHubClient + REST / GraphQL / Mock / Factory
 │   │   ├── categorizers.py                  # ICategorizer + ITopicSelectionPolicy + FocusedTopicPolicy
 │   │   ├── analytics.py                     # IAnalyticsCalculator + 8 維精確統計引擎
-│   │   ├── graph_builder.py                 # IGraphBuilder + StarGraphBuilder（倒排索引 + BFS 分群）
-│   │   ├── openapi_spec.py                  # OpenAPI 3.1.0 單一真相規格產生器
+│   │   ├── graph_builder.py                 # IGraphBuilder + StarGraphBuilder（倒排索引 + BFS）
+│   │   ├── discovery.py                     # IDiscoveryService + StarDiscoveryService（尋寶/雷達/對決/比較）
+│   │   ├── openapi_spec.py                  # OpenAPI 3.1.0 單一真相規格產生器（MIT）
 │   │   ├── renderers.py                     # Markdown / JSON / Metadata 渲染器
 │   │   └── publisher.py                     # IOutputPublisher + AtomicFilePublisher
 │   ├── api/
-│   │   ├── service.py                       # StarApiService（mtime 快取、查詢、圖譜與統計服務）
+│   │   ├── service.py                       # StarApiService（mtime 快取 + 查詢/圖譜/統計/探索）
 │   │   ├── router.py                        # ApiRouter（與 HTTP 解耦之路由控制器）
-│   │   └── server.py                        # 整合靜態檔、CORS、/docs 與 /api/* 之 HTTP 伺服器
+│   │   └── server.py                        # 整合靜態網站、CORS、/docs 與 /api/* 之 HTTP 伺服器
 │   └── controllers/sync_controller.py       # SyncController（全建構子 DIP 注入）
 ├── web/
-│   ├── index.html                           # 亮色工程工作台入口（Table / 關聯圖譜 / Cards）
-│   ├── css/style.css                        # 亮色精準草圖與深色副主題（零 backdrop-filter）
-│   ├── swagger/
-│   │   ├── index.html                       # Swagger UI 5 入口頁
-│   │   └── explorer.js                      # 線上載入 + 離線零依賴 OpenAPI 3.1 互動測試器
+│   ├── index.html                           # 亮色工作台（含初次訪客快速引導條與 MIT 頁尾）
+│   ├── css/style.css                        # 亮色草圖紙與深色副主題（零 backdrop-filter）
+│   ├── swagger/{index.html,explorer.js}     # Swagger UI 5 + 離線互動測試器
 │   ├── api/
-│   │   ├── openapi.json                     # OpenAPI 3.1.0 規格書
-│   │   └── v1/{repositories,analytics,graph,meta}.json
+│   │   ├── openapi.json                     # OpenAPI 3.1.0 規格書（14 條路徑）
+│   │   └── v1/{repositories,analytics,graph,discovery,meta}.json
 │   ├── data/{stars,sync-meta}.json
 │   └── js/
 │       ├── app.js                           # Composition Root（前端 DIP 組裝）
-│       ├── models/StarModel.js              # 領域狀態 Store 與版本計數器
+│       ├── models/StarModel.js              # 領域狀態 Store、Trail 篩選與版本計數器
 │       ├── services/
 │       │   ├── StorageService.js            # IStorageService / LocalStorageService / MemoryStorageService
 │       │   ├── GitHubDataSource.js          # Snapshot + Live REST API（AbortController）
 │       │   ├── RepositoryQueryEngine.js     # 預先索引查詢與 OCP 排序策略
 │       │   ├── AnalyticsEngine.js           # 記憶化 8 維多維統計引擎
-│       │   ├── GraphEngine.js               # 與後端演算法完全一致之前端星群圖譜引擎
+│       │   ├── GraphEngine.js               # 與後端一致之前端星群圖譜引擎
+│       │   ├── DiscoveryEngine.js           # 6 大主題尋寶路線、6 軸雷達、每日精選與星數對決
 │       │   ├── CsvExportService.js          # 公式防禦 RFC-4180 CSV 匯出
 │       │   └── PerformanceMonitor.js        # 高精度計時與 rAF 合併排程
 │       ├── views/
 │       │   ├── ViewHelpers.js               # 模組級快取 Intl.DateTimeFormat 與 XSS 轉義
 │       │   ├── RepositoryRenderer.js        # TableViewRenderer / CardViewRenderer 策略
 │       │   ├── AnalyticsRenderer.js         # 8 維統計與多指標互動視覺化
-│       │   ├── GraphCanvasView.js           # HiDPI HTML5 Canvas 力導向星群圖譜 + 右側檢視器
+│       │   ├── GraphCanvasView.js           # HiDPI Canvas 力導向星群圖譜 + 右側檢視器
+│       │   ├── ExplorePlaygroundView.js     # 互動對決、純 SVG 6 軸雷達圖、每日盲盒與主題尋寶
 │       │   └── StarView.js                  # 分區髒檢查 View 協調器
 │       └── controllers/StarController.js    # 事件委派、rAF 渲染、被動捲動與快捷鍵
 ├── docs/{AGENT,architecture,iterate,task}.md
 ├── config/requirements.txt
 ├── tests/
-│   ├── unit/                                # 31 項 Python 單元測試
-│   ├── performance/                         # 9 項高規模壓測與防卡頓 SLA 測試
-│   └── *.robot                              # 45 項 Robot Framework 驗收測試
+│   ├── unit/                                # 35 項 Python 單元測試
+│   ├── api/                                 # 6 項獨立 Swagger OpenAPI 3.1 真實 HTTP 測試
+│   ├── performance/                         # 10 項高規模壓測與防卡頓 SLA 測試
+│   └── *.robot                              # 46 項 Robot Framework 驗收測試
 └── .github/workflows/{ci-pages,schedules}.yml
 ```
 
-## 4. 星群關聯圖譜演算法與資料正確性
+## 4. 互動模組與初次訪客體驗
 
-前後端（`StarGraphBuilder` 與 `GraphEngine.js`）採用完全一致之確定性倒排索引演算法，所有邊均源自真實專案中繼資料：
+- **初次訪客 10 秒導覽條（`#onboardingBanner`）**：新訪客進站立即理解 4 種玩法（探索遊樂場、星群關聯圖譜、挖掘低調寶藏、8 維深度分析），一鍵直達核心功能；可隨時收合並以 `localStorage` 記憶偏好，也可從導覽列「快速導覽」再次展開。
+- **探索遊樂場（`ExplorePlaygroundView.js` + `DiscoveryEngine.js`）**：
+  - **誰的星星比較多（Star Duel）**：自真實收藏抽出星數絕不相同的兩筆專案猜高低，即時揭曉真實星數差、記錄連勝與歷史最高分，並可直接跳至星群圖檢視關聯。
+  - **6 軸技術領域 SVG 雷達圖**：純內聯 SVG 繪製 `AI / LLM`、`Web / 前端`、`後端 / 工具 / CLI`、`系統 / 硬體 / 嵌入式`、`行動 / 跨平台`、`知識庫 / 教學 / 文件`，點擊任一維度立即篩選出對應專案。
+  - **今日精選盲盒（Daily Pick）**：依當日日期（`YYYY-MM-DD`）決定性抽出每日焦點專案，支援再抽與星圖跳轉。
+  - **6 大主題尋寶路線**：低調實用寶藏、高星經典專案、AI Agent 工具鏈、系統與硬體底層、台灣與校園開源足跡、近期新收錄，一鍵套用到 Table 清單。
+- **星群關聯圖譜（`GraphCanvasView.js`）**：60fps HiDPI Canvas、物理收斂自動休眠（CPU 0%）、螢幕空間標籤防碰撞、拖曳／縮放／右側節點鄰居檢視器。
 
-- **權重計分**：共同 GitHub Topic 每個 `+3`、同作者／組織 `+4`、同主要程式語言（可選，排除 `Others`）`+1`。
-- **防過度稠密與 O(N log N) 擴展**：對單桶超過 80 筆之極端高密度資料採星數排序滑動視窗配對；所有候選邊採每節點 Top-K 聯集修剪（預設 8 條），保留每個節點最強關聯且維持嚴格無向對稱。
-- **數學不變量（單元與 Robot 雙重驗證）**：
-  - 握手定理：`sum(node.degree) == 2 * len(edges)`。
-  - 無自環、無重複無向邊、無幽靈節點，且每條邊之 `sharedTopics`、`sameOwner`、`weight` 皆與原始 `stars.json` 精確相符。
-  - BFS 連通分量計算 `clusterId`，任一邊之兩端點必定屬於同一群集。
-- **Canvas 零卡頓設計（`GraphCanvasView.js`）**：
-  - 依群集決定性初始分佈 + 50 步同步暖機（首次顯示即具結構）；物理計算採空間網格加速並在 `alpha <= 0.004` 自動停止 rAF（靜止 CPU 0%）；標籤採螢幕空間碰撞盒去重防疊字；離開圖譜模式自動 `unmount()` 釋放迴圈。
+## 5. 四層自動化測試與 CI/CD 管線
 
-## 5. 多維精確統計分析（8 大維度）
-
-前後端（`AnalyticsCalculator` 與 `AnalyticsEngine.js`）同步計算 8 大維度，所有分桶總和嚴格等於 `totalCount`：
-
-1. **核心分佈指標**：專案數、活躍／封存率、累計 Stars、平均／**中位數（Median）**／**P90 Stars**、**平均 Fork/Star 比率**、獨立作者數。
-2. **程式語言多指標分析**：支援即時切換「專案數」、「累計 Stars」與「平均 Stars」，點擊直接篩選。
-3. **星等對數規模區間**：`< 100`、`100–999`、`1k–9.9k`、`10k–49.9k`、`50k+`。
-4. **維護活躍度健康分層**：近 30 天、31–90 天、3–12 個月、逾 1 年未更新、已封存。
-5. **收藏距創建年齡分佈**：計算 `starredAt - createdAt` 中位天數與 5 階段（新星發掘至經典專案）。
-6. **常收錄作者／組織排行**：點擊直接搜尋該作者所有收藏專案。
-7. **Topic 覆蓋與共現配對矩陣**：列出最常同時出現的 Topic 雙標籤，點擊直接套用 `AND` 篩選。
-8. **雙軸年度與近期月度直方圖 + 星群樞紐排行**：點擊樞紐節點直接切換至關聯圖譜定位檢視。
-
-## 6. Swagger OpenAPI 3.1 與 REST API
-
-- 規格書：`web/api/openapi.json`（OpenAPI `3.1.0`），由 `OpenAPISpecBuilder` 統一產生。
-- 互動介面：`web/swagger/index.html`（本機別名 `/docs`、`/swagger/`），線上載入 Swagger UI 5，離線自動降級為內建零依賴 OpenAPI 3.1 互動測試器。
-- 端點涵蓋 **Static Snapshot API**（`/api/v1/{meta,repositories,analytics,graph}.json`，GitHub Pages 可直接實測）與 **Live Query API**（`/api/v1/health`, `/api/v1/meta`, `/api/v1/repositories`, `/api/v1/repositories/{owner}/{name}`, `/api/v1/analytics`, `/api/v1/graph`）。
-
-## 7. 三層自動化測試與 CI/CD 管線
-
-| 層級 | 數量 | 涵蓋範圍與最新實測 |
+| 測試層級 | 數量 | 驗證重點與最新實測 |
 |---|---|---|
-| **單元測試 (`tests/unit/`)** | 31 項 | Model、Categorizers、8 維 Analytics 數學不變量、StarGraphBuilder 握手定理與真實邊驗證、Renderers、AtomicFilePublisher、REST/GraphQL Clients、OpenAPI 3.1、ApiRouter 與真實 HTTP 伺服器 |
-| **效能測試 (`tests/performance/`)** | 9 項 | 184 筆真實全管線（`8.62ms`）、1,000 節點圖譜（`144.74ms`）、5,000 筆分類（`4.32ms`）與 8 維分析（`36.69ms`）、2,000 筆完整同步（`521.86ms`）、API 路由 100 次混合查詢平均（`1.43ms/req`）、前端防卡頓紅線與 gzip 體積預算（`44.8 KB < 50 KB`） |
-| **Robot Framework (`tests/*.robot`)** | 45 項 | 分類、渲染、CLI、根目錄不變量、CI 權限隔離、Web 契約、星群圖譜、8 維分析、Swagger/OpenAPI 靜態快照一致性、去 AI 味契約與單元／效能測試整合 |
+| **單元測試 (`tests/unit/`)** | 35 項 | Model、Categorizers、8 維 Analytics 數學不變量、StarGraphBuilder 握手定理與真實邊驗證、StarDiscoveryService（尋寶/雷達/對決/比較）、Renderers、Publisher、Clients、Router |
+| **Swagger API 測試 (`tests/api/`)** | 6 項 | 啟動真實 HTTP 伺服器動態遍歷 `openapi.json` 全數 14 條端點，驗證 HTTP 200、JSON MIME、CORS、MIT 授權中繼資料、`/docs` 重導、篩選分頁、對決／比較、400/404/405 錯誤碼與靜態快照一致性 |
+| **效能測試 (`tests/performance/`)** | 10 項 | 184 筆真實全管線（`8.21ms`）、1,000 筆圖譜（`133.65ms`）與探索（`10.20ms`）、5,000 筆分類（`4.37ms`）與分析（`36.69ms`）、2,000 筆全同步（`535.06ms`）、API 路由 100 次混合查詢平均（`1.35ms/req`）、前端防卡頓與 gzip 體積預算（`54.2 KB < 58 KB`） |
+| **Robot Framework (`tests/*.robot`)** | 46 項 | 分類、渲染、CLI、根目錄不變量、MIT 授權契約、Web 無障礙／去 AI 味／SOLID／探索遊樂場契約，並自動整合執行單元、Swagger API 與效能套件 |
 
-`ci-pages.yml` 與 `schedules.yml` 均於部署或自動同步前完整執行 Unit → Performance → Robot → 快照與 OpenAPI 一致性驗證。
+## 6. 授權與版權宣告
+
+- 本專案採用 **[MIT License](LICENSE)** 授權，`Copyright (c) 2026 Andy87877 (Andy Hsieh)`。
+- 允許自由使用、修改與商業應用，但散布或再發布本軟體及其衍生版本時，必須保留上述版權聲明與授權條款。

@@ -6,34 +6,34 @@
 
 根目錄的可見檔案只能有：
 
-- `LICENSE`
+- `LICENSE`（MIT License，Copyright (c) 2026 Andy87877 (Andy Hsieh)）
 - `README.md`
 - `language.md`
 - `main.py`
 
-隱藏的 `.gitignore`、`.github/` 與必要的程式目錄不受此限制。新增文件放入 `docs/`；網站與靜態 OpenAPI/Swagger 檔案放入 `web/`；依賴放入 `config/`；測試放入 `tests/`（單元測試 `tests/unit/`、效能基準 `tests/performance/`、Robot Framework 驗收 `tests/*.robot`）。
+隱藏的 `.gitignore`、`.github/` 與必要的程式目錄不受此限制。新增文件放入 `docs/`；網站與靜態 OpenAPI/Swagger 檔案放入 `web/`；依賴放入 `config/`；測試依四層分類放入 `tests/`（單元 `tests/unit/`、Swagger API `tests/api/`、效能 `tests/performance/`、Robot 驗收 `tests/*.robot`）。
 
 ## 2. 架構責任（MVC / OOP / SOLID）
 
-- **Python Model**：`app/models/`，只封裝領域資料（`Repository`）。
-- **Python Controller**：`app/controllers/sync_controller.py`，透過建構子依賴注入（DIP）協調抓取、分類、8 維統計、星群圖譜建置、OpenAPI 產生、視覺化渲染與原子發布。
-- **Python Services**：`app/services/`，以介面與策略實作 `IGitHubClient`、`ICategorizer`、`ITopicSelectionPolicy`、`IAnalyticsCalculator`、`IGraphBuilder`（`StarGraphBuilder`）、`OpenAPISpecBuilder`、`IRenderer`、`IOutputPublisher`。
-- **Python REST API 層**：`app/api/`（`StarApiService`、`ApiRouter`、`server.py`），將路由邏輯與 HTTP 傳輸解耦以利快速單元測試與 Swagger 整合。
+- **Python Model**：`app/models/`（`Repository`）。
+- **Python Controller**：`app/controllers/sync_controller.py`，透過建構子 DIP 注入協調抓取、分類、8 維統計、星群圖譜、探索遊樂場、OpenAPI 產生、渲染與原子發布。
+- **Python Services**：`app/services/`（`IGitHubClient`、`ICategorizer`、`ITopicSelectionPolicy`、`IAnalyticsCalculator`、`IGraphBuilder`、`IDiscoveryService`、`OpenAPISpecBuilder`、`IRenderer`、`IOutputPublisher`）。
+- **Python REST API 層**：`app/api/`（`StarApiService`、`ApiRouter`、`server.py`），路由邏輯與 HTTP 傳輸解耦。
 - **Web MVC + SOLID Services**：
   - `web/js/app.js`：Composition Root，負責依賴組裝。
   - `web/js/models/StarModel.js`：狀態擁有者與 Facade。
-  - `web/js/services/`：`StorageService`、`GitHubDataSource`、`RepositoryQueryEngine`、`AnalyticsEngine`、`GraphEngine`、`CsvExportService`、`PerformanceMonitor`。
-  - `web/js/views/`：`ViewHelpers`、`RepositoryRenderer`、`AnalyticsRenderer`、`GraphCanvasView`、`StarView`。
-  - `web/js/controllers/StarController.js`：事件委派、`requestAnimationFrame` 排程、被動捲動監聽與快捷鍵控制。
+  - `web/js/services/`：`StorageService`、`GitHubDataSource`、`RepositoryQueryEngine`、`AnalyticsEngine`、`GraphEngine`、`DiscoveryEngine`、`CsvExportService`、`PerformanceMonitor`。
+  - `web/js/views/`：`ViewHelpers`、`RepositoryRenderer`、`AnalyticsRenderer`、`GraphCanvasView`、`ExplorePlaygroundView`、`StarView`。
+  - `web/js/controllers/StarController.js`：事件委派、rAF 排程、被動捲動監聽與快捷鍵控制。
   - `web/swagger/`：線上 Swagger UI 5 + 離線零依賴 OpenAPI 3.1 互動測試器。
 - `main.py` 只負責 CLI 組裝（`--analytics`, `--export`, `--serve`），不得承擔領域規則或 DOM 邏輯。
 
-## 3. 設計與零卡頓紅線
+## 3. 設計、零卡頓與授權紅線
 
-- 預設主題為**克制俐落的亮色工程介面（`data-theme="light"`）**，避免樣板科幻術語與過度 emoji 堆砌；深色為單幀瞬切副主題。
-- 嚴禁在滾動容器或重複元件使用 `backdrop-filter:` 或 `transition: all`。
-- 清單與卡片維持 `content-visibility: auto` 與 `contain: layout style`；Canvas 星群圖譜於物理收斂後（`alpha <= 0.004`）自動停止 rAF 迴圈（靜止 CPU 0%）；`Intl.DateTimeFormat` 採模組級快取；捲動監聽必須使用 `{ passive: true }`。
-- 資料精確性紅線：所有圖譜邊與 8 維分析分桶皆須源自真實 `stars.json` 並符合數學不變量（握手定理 `sum(degree) == 2 * |E|`、所有分桶總和嚴格等於 `totalCount`）。
+- **授權條款**：全專案採 **MIT License**（`Copyright (c) 2026 Andy87877 (Andy Hsieh)`），允許商用與修改，散布或再發布時須保留作者版權聲明與授權條款；`LICENSE`、`README.md`、`language.md`、`web/index.html`、`web/api/openapi.json` 必須保持一致。
+- **視覺風格**：預設亮色工程介面（`data-theme="light"`），初次訪問者可透過 `#onboardingBanner` 快速上手；嚴禁樣板科幻用語與過度 emoji。
+- **效能紅線**：嚴禁在滾動容器與重複元件使用 `backdrop-filter:` 或 `transition: all`；清單與卡片維持 `content-visibility: auto` 與 `contain: layout style`；Canvas 圖譜於收斂後自動休眠（CPU 0%）；`Intl.DateTimeFormat` 採模組級快取；捲動監聽須設 `{ passive: true }`。
+- **資料正確性**：所有圖譜邊、8 維分桶、6 軸雷達、尋寶路線、對決與比較皆須源自真實 `stars.json` 並通過數學不變量檢驗。
 
 ## 4. 產物與來源
 
@@ -41,19 +41,16 @@
 
 - `README.md`、`language.md`
 - `web/data/stars.json`、`web/data/sync-meta.json`
-- `web/api/openapi.json`、`web/api/v1/{repositories,analytics,graph,meta}.json`
+- `web/api/openapi.json`、`web/api/v1/{repositories,analytics,graph,discovery,meta}.json`
 
-同步失敗、分頁不完整或零筆資料時不得覆寫上一份有效產物。Mock 輸出僅寫入 `artifacts/test-generated/`，報告寫入 `artifacts/robot-reports/` 與 `artifacts/perf-reports/`。
+同步失敗、分頁不完整或零筆資料時不得覆寫有效產物。Mock 輸出僅寫入 `artifacts/test-generated/`，報告統一寫入 `artifacts/robot-reports/` 與 `artifacts/perf-reports/`。
 
-## 5. 文件同步
-
-每次功能、架構、API 或視覺調整都要邊改邊同步更新：`README.md`、`docs/architecture.md`、`docs/iterate.md`、`docs/task.md`、`docs/AGENT.md`。README 必須保留對 [goodjack/stars](https://github.com/goodjack/stars) 的致謝與 CC0-1.0 授權宣告。
-
-## 6. 三層驗證指令
+## 5. 四層驗證指令
 
 ```powershell
 python -m pip install -r config/requirements.txt
 python -m unittest discover -s tests/unit -v
+python -m unittest discover -s tests/api -v
 python -m unittest discover -s tests/performance -v
 python -m robot --outputdir artifacts/robot-reports tests
 python main.py --analytics
@@ -62,7 +59,6 @@ python main.py --serve
 
 交付前確認：
 
-- 單元測試（31 項）、效能基準測試（9 項）、Robot Framework 測試（45 項）全數 100% PASS。
-- `http://127.0.0.1:8000` Table（預設）／關聯圖譜／Cards、8 維深度分析、`/swagger/` 互動測試皆正常且 console 0 error。
-- 390px 下整頁零水平溢位；根目錄僅有 `LICENSE`、`README.md`、`language.md`、`main.py`。
-- 未經使用者要求不執行 `git push`；若使用者明確要求 push 至 `main`，須確認 GitHub Actions CI/CD 全部通過。
+- 四層測試（單元 35 項、Swagger API 6 項、效能 10 項、Robot Framework 46 項）全數 100% PASS。
+- 根目錄僅有 `LICENSE`、`README.md`、`language.md`、`main.py`；README 保留對 [goodjack/stars](https://github.com/goodjack/stars) 的致謝與 MIT License 聲明。
+- 390px 手機版零水平溢位，console 0 error；未經使用者要求不執行 `git push`（若要求 push 至 `main` 則須確認 GitHub Actions CI/CD 全部通過）。

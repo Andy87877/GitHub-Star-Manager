@@ -512,7 +512,7 @@
     - 驗證搜尋清除、多選 Topic OR/AND 邏輯閘切換、Cards 點擊 `#topic` 篩選、Analytics 點擊語言頻譜條篩選、筆記儲存、快捷鍵 Modal、深／淺主題切換與分頁導航全部正常。
     - `390×844` 手機版整頁寬度 `375px <= 390px` 零水平溢位，Table 僅於 `.table-shell` 內平滑橫向捲動。
     - 依瀏覽器 QA 回饋進一步微調：`LANG BUS` 改依專案數量降冪排序（Python / TypeScript / JavaScript 置前）、右下回頂按鈕移至右側安全槽避免重疊 `末頁 »`、移除 `body` 變色延遲讓主題單幀瞬切、最佳化橫向捲動條視覺。
-- **狀態**：推送至 `main` 並驗證遠端 GitHub Actions CI/CD。
+- **狀態**：完成（GitHub Actions Run `#52459162458` 通過部署）。
 
 ---
 
@@ -542,7 +542,35 @@
   - 效能測試：**9 / 9 PASS**（184 筆真實全管線 `8.62ms`、1,000 節點圖譜 `144.74ms`、5,000 筆分析 `36.69ms`、API 路由平均 `1.43ms/req`、前端 gzip `44.8 KB`）。
   - Robot Framework：**45 / 45 PASS**（含新增 `test_swagger_api.robot` 驗證靜態快照與 OpenAPI 數學一致性）。
   - 真實瀏覽器 QA：驗證亮色主頁、星群關聯圖譜（174 活躍節點／384 關聯／`morluto/rea` 27 個直接關聯鄰居）、8 維分析（`累計 Stars` 動態切換與 `#ai + #openai` AND 共現篩選）、Swagger UI 實測 `GET /api/v1/health` 36ms 回傳 HTTP 200，以及 `390×844` 手機版零水平溢位與 0 console error；隨後補上標籤防疊字碰撞檢測、rAF ResizeObserver 防護與 `scroll-margin-top`。
+- **狀態**：完成（GitHub Actions Run `#52929343655` 通過部署）。
+
+---
+
+## Iteration 33：授權改為 MIT License（保留署名）、互動探索遊樂場、初次訪客快速上手與獨立 Swagger API 測試套件
+
+- **日期**：2026-12-31
+- **使用者回饋與目標**：
+  - 將授權由 CC0-1.0 改為**需要保留作者署名的軟體授權**（採用 **MIT License**，保留 `Copyright (c) 2026 Andy87877 (Andy Hsieh)`）。
+  - 強化趣味性與初次訪客上手體驗（不要看起來只是倉庫清單加數據分析）。
+  - 維持零卡頓、MVC / OOP / SOLID、資料 100% 精確無誤、四層測試（單元 + Robot Framework + 獨立 Swagger API + 效能）、活文件同步與 `main` CI/CD 驗證。
+- **架構與設計決策**：
+  - **MIT License 全專案一致化**：
+    - 根目錄 `LICENSE` 替換為標準 MIT License 全文（`Copyright (c) 2026 Andy87877 (Andy Hsieh)`）。
+    - 同步更新 `app/services/renderers.py`（`README.md`、`language.md`）、`app/services/openapi_spec.py`（`info.license = MIT`）、`web/index.html` 頁尾徽章與版權宣告，並於 Robot 與 Swagger API 測試建立防回歸斷言（驗證含 `MIT License` 且不含殘留 `CC0`）。
+  - **後端探索引擎與 Swagger 新端點（`app/services/discovery.py`, `app/api/`）**：
+    - 新增 `IDiscoveryService` / `StarDiscoveryService`，依真實 `stars.json` 計算 6 大主題尋寶路線（低調實用寶藏、高星經典專案、AI Agent 與工具鏈、系統與硬體底層、台灣與校園開源足跡、近期新收錄）、6 軸技術雷達分數、依日期決定性產出之每日精選盲盒、星數不重複之真實對決抽樣（`generate_duel`）與雙專案並排比較（`compare_repositories`）。
+    - `SyncController` 原子發布 `web/api/v1/discovery.json`；`OpenAPISpecBuilder` 與 `ApiRouter` 擴充 `/api/v1/discovery.json`、`/api/v1/discovery`、`/api/v1/duel`、`/api/v1/compare`（共 14 條公開端點）。
+  - **初次訪客快速上手與探索遊樂場（`web/js/services/DiscoveryEngine.js`, `web/js/views/ExplorePlaygroundView.js`）**：
+    - 新增可收合的 `#onboardingBanner`（4 張一鍵體驗卡片：探索遊樂場、星群關聯圖譜、挖掘低調寶藏、8 維深度分析），偏好透過 `StorageService` 保存，並可從頂部「快速導覽」再次開啟。
+    - 主工具列擴充為 `Table`（預設）｜`關聯圖譜`｜`探索遊樂場`｜`Cards`（新增快捷鍵 `e`）；探索遊樂場提供「誰的星星比較多？」即時對決（含連勝與最高分保存）、純 SVG 6 軸技術雷達圖（點擊軸項一鍵套用清單篩選）、每日精選盲盒（支援再抽與跳星圖）與 6 大主題尋寶路線卡片。
+  - **獨立 Swagger API 測試套件與四層 CI/CD 管線**：
+    - 建立 `tests/api/test_swagger_api.py`（6 項真實 HTTP 整合測試，自動遍歷 `web/api/openapi.json` 全數 14 條端點並驗證 HTTP 200、CORS、MIT 中繼資料、查詢篩選、400/404/405 錯誤碼與靜態快照一致）。
+    - 新增 `tests/unit/test_discovery.py` 與 `test_discovery_and_duel_1000_repos_sla`，並於 `.github/workflows/ci-pages.yml` 與 `schedules.yml` 完整執行四層測試（Unit + Swagger API + Performance + Robot Framework）。
+- **驗證結果**：
+  - 單元測試：**35 / 35 PASS**；Swagger API 測試：**6 / 6 PASS**；效能測試：**10 / 10 PASS**（1,000 筆探索引擎 `10.20ms`、API 路由平均 `1.35ms/req`）；Robot Framework：**46 / 46 PASS**。
+  - 真實瀏覽器 QA（`1440×900` + `390×844`）：驗證初次訪客引導條收合／展開、探索遊樂場對決（連勝與最高分更新）、6 軸 SVG 雷達、每日精選盲盒再抽、主題尋寶路線套用清單、星群圖勾選「同程式語言」自動調整門檻至 1 將孤立節點由 66 降至 13、Swagger UI 實測 `GET /api/v1/duel`（32ms HTTP 200）、MIT License 頁尾、390px 零水平溢位與 0 console error；並同步修復 `.btn[hidden]`、手機按鈕不換行與星圖標籤間距。
 - **狀態**：推送至 `main` 並驗證遠端 GitHub Actions CI/CD。
+
 
 
 

@@ -908,8 +908,8 @@ export class GraphCanvasView {
       const bx = pt.x - textW / 2;
       const by = pt.y + sr + 3;
       const isHero = activeNode && node.id === activeNode.id;
-      if (!isHero && !tryPlaceBox(bx - 2, by - 1, textW + 4, boxH + 2)) continue;
-      if (isHero) placedBoxes.push({ x: bx - 2, y: by - 1, w: textW + 4, h: boxH + 2 });
+      if (!isHero && !tryPlaceBox(bx - 5, by - 3, textW + 10, boxH + 6)) continue;
+      if (isHero) placedBoxes.push({ x: bx - 5, y: by - 3, w: textW + 10, h: boxH + 6 });
 
       ctx.fillStyle = isDark ? 'rgba(13,17,23,0.82)' : 'rgba(255,255,255,0.86)';
       ctx.fillRect(bx, by, textW, boxH);

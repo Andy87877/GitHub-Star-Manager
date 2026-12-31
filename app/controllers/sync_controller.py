@@ -15,6 +15,7 @@ from app.services.categorizers import (
     LanguageCategorizer,
     TopicCategorizer,
 )
+from app.services.discovery import IDiscoveryService, StarDiscoveryService
 from app.services.github_client import GitHubClientFactory, IGitHubClient
 from app.services.graph_builder import IGraphBuilder, StarGraphBuilder
 from app.services.openapi_spec import OpenAPISpecBuilder
@@ -45,6 +46,7 @@ class SyncController:
         topic_policy: Optional[ITopicSelectionPolicy] = None,
         analytics_calculator: Optional[IAnalyticsCalculator] = None,
         graph_builder: Optional[IGraphBuilder] = None,
+        discovery_service: Optional[IDiscoveryService] = None,
         language_renderer: Optional[IRenderer] = None,
         topic_renderer: Optional[IRenderer] = None,
         dataset_renderer: Optional[IRenderer] = None,
@@ -68,6 +70,7 @@ class SyncController:
         )
         self.analytics_calculator = analytics_calculator or AnalyticsCalculator()
         self.graph_builder = graph_builder or StarGraphBuilder()
+        self.discovery_service = discovery_service or StarDiscoveryService()
         self.language_renderer = language_renderer or MarkdownLanguageRenderer()
         self.topic_renderer = topic_renderer or MarkdownTopicRenderer()
         self.dataset_renderer = dataset_renderer or JSONDatasetRenderer()
@@ -126,6 +129,9 @@ class SyncController:
 
         analytics_data = self.analytics_calculator.compute(repositories)
         graph_data = self.graph_builder.build(repositories)
+        discovery_data = self.discovery_service.compute_discovery(
+            repositories, reference_time=now_utc
+        )
         metadata: Dict[str, Any] = {
             "username": username,
             "profileUrl": f"https://github.com/{username}?tab=stars",
@@ -173,6 +179,7 @@ class SyncController:
         metadata_json = self.metadata_renderer.render(metadata)
         analytics_json = json.dumps(analytics_data, indent=2, ensure_ascii=False)
         graph_json = json.dumps(graph_data, indent=2, ensure_ascii=False)
+        discovery_json = json.dumps(discovery_data, indent=2, ensure_ascii=False)
         openapi_spec = OpenAPISpecBuilder.build(
             server_url="..",
             username=username,
@@ -209,6 +216,7 @@ class SyncController:
             "web/api/v1/meta.json": metadata_json,
             "web/api/v1/analytics.json": analytics_json,
             "web/api/v1/graph.json": graph_json,
+            "web/api/v1/discovery.json": discovery_json,
         }
         published_paths = self.publisher.publish(output_dir, generated_files)
 

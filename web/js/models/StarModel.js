@@ -12,6 +12,7 @@
 
 import { AnalyticsEngine } from '../services/AnalyticsEngine.js';
 import { CsvExportService } from '../services/CsvExportService.js';
+import { DiscoveryEngine } from '../services/DiscoveryEngine.js';
 import { GitHubDataSource } from '../services/GitHubDataSource.js';
 import { GraphEngine } from '../services/GraphEngine.js';
 import { PerformanceMonitor } from '../services/PerformanceMonitor.js';
@@ -27,6 +28,7 @@ export class StarModel {
     queryEngine = null,
     analyticsEngine = null,
     graphEngine = null,
+    discoveryEngine = null,
     csvExporter = null,
     performanceMonitor = null
   } = {}) {
@@ -42,6 +44,7 @@ export class StarModel {
     this.queryEngine = queryEngine || new RepositoryQueryEngine({ topicPolicy: this.topicPolicy });
     this.analyticsEngine = analyticsEngine || new AnalyticsEngine();
     this.graphEngine = graphEngine || new GraphEngine();
+    this.discoveryEngine = discoveryEngine || new DiscoveryEngine();
     this.csvExporter = csvExporter || new CsvExportService();
     this.performanceMonitor = performanceMonitor || new PerformanceMonitor();
 
@@ -95,7 +98,8 @@ export class StarModel {
       topics: [],
       topicMatchMode: 'any',
       archive: 'active',
-      sortBy: 'starred-desc'
+      sortBy: 'starred-desc',
+      trail: null
     };
   }
 
@@ -189,6 +193,7 @@ export class StarModel {
     this.versions.dataset += 1;
     this.analyticsEngine.invalidate();
     this.graphEngine.invalidate();
+    this.discoveryEngine.invalidate();
     this.extractCategories();
     this.applyFilters();
   }
@@ -280,13 +285,37 @@ export class StarModel {
     this.applyFilters();
   }
 
+  setTrailFilter(trail) {
+    this.filters.trail = trail
+      ? {
+          id: trail.id,
+          title: trail.title,
+          nameSet: new Set(trail.fullNames || [])
+        }
+      : null;
+    if (this.filters.trail && this.filters.archive === 'active') {
+      this.filters.archive = 'all';
+    }
+    this.applyFilters();
+  }
+
+  clearTrailFilter() {
+    this.filters.trail = null;
+    this.applyFilters();
+  }
+
   applyFilters() {
     this.performanceMonitor.measureQuery(() => {
-      this.filteredRepositories = this.queryEngine.filterAndSort(
+      let baseResults = this.queryEngine.filterAndSort(
         this.repositories,
         this.filters,
         { notes: this.notes, favorites: this.favorites }
       );
+      if (this.filters.trail && this.filters.trail.nameSet) {
+        const allowed = this.filters.trail.nameSet;
+        baseResults = baseResults.filter(repo => allowed.has(repo.fullName));
+      }
+      this.filteredRepositories = baseResults;
     });
     this.currentPage = 1;
     this.versions.filters += 1;
@@ -358,7 +387,8 @@ export class StarModel {
       topics: [],
       topicMatchMode: 'any',
       archive: 'active',
-      sortBy: 'starred-desc'
+      sortBy: 'starred-desc',
+      trail: null
     };
     this.applyFilters();
   }
@@ -388,13 +418,13 @@ export class StarModel {
 
   readViewMode() {
     const storedViewMode = this.storage.getItem('gsm_view_mode');
-    return ['table', 'cards', 'graph'].includes(storedViewMode)
+    return ['table', 'cards', 'graph', 'explore'].includes(storedViewMode)
       ? storedViewMode
       : 'table';
   }
 
   setViewMode(mode) {
-    if (!['cards', 'table', 'graph'].includes(mode)) {
+    if (!['cards', 'table', 'graph', 'explore'].includes(mode)) {
       throw new TypeError(`Unsupported view mode: ${mode}`);
     }
     if (this.viewMode !== mode) {
@@ -402,6 +432,32 @@ export class StarModel {
       this.storage.setItem('gsm_view_mode', mode);
       this.versions.view += 1;
     }
+  }
+
+  isOnboardingDismissed() {
+    return this.storage.getItem('gsm_onboarding_dismissed') === '1';
+  }
+
+  setOnboardingDismissed(dismissed) {
+    this.storage.setItem('gsm_onboarding_dismissed', dismissed ? '1' : '0');
+  }
+
+  getDuelBestStreak() {
+    return Number(this.storage.getItem('gsm_duel_best_streak') || '0') || 0;
+  }
+
+  setDuelBestStreak(value) {
+    this.storage.setItem('gsm_duel_best_streak', String(Math.max(0, Number(value) || 0)));
+  }
+
+  computeDiscovery() {
+    return this.discoveryEngine.compute(this.repositories, {
+      versionKey: `disc:${this.versions.dataset}`
+    });
+  }
+
+  pickDuelPair() {
+    return this.discoveryEngine.pickDuelPair(this.repositories);
   }
 
   setGraphOptions(partial) {

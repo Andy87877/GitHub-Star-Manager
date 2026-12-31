@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 class OpenAPISpecBuilder:
     """Builds a compliant OpenAPI 3.1.0 specification document."""
 
-    API_VERSION = "2.1.0"
+    API_VERSION = "2.2.0"
 
     @classmethod
     def build(
@@ -43,8 +43,9 @@ class OpenAPISpecBuilder:
                     "- **Live Query API**：啟動 `python main.py --serve` 後支援即時關鍵字、語言、Topic、分頁、單一節點鄰居與圖譜權重參數動態查詢。"
                 ),
                 "license": {
-                    "name": "CC0-1.0 Universal",
-                    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "name": "MIT License",
+                    "identifier": "MIT",
+                    "url": "https://opensource.org/licenses/MIT",
                 },
                 "contact": {
                     "name": username,
@@ -132,6 +133,24 @@ class OpenAPISpecBuilder:
                                 "content": {
                                     "application/json": {
                                         "schema": {"$ref": "#/components/schemas/StarGraph"}
+                                    }
+                                },
+                            }
+                        },
+                    }
+                },
+                "/api/v1/discovery.json": {
+                    "get": {
+                        "tags": ["Static Snapshot API"],
+                        "operationId": "getStaticDiscovery",
+                        "summary": "取得主題尋寶路線、6 軸技術雷達與每日精選快照 (Static JSON)",
+                        "description": "回傳依真實收藏計算之 6 大主題尋寶路線、6 軸技術雷達分數與當日精選專案。",
+                        "responses": {
+                            "200": {
+                                "description": "成功取得探索資料",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {"$ref": "#/components/schemas/DiscoveryReport"}
                                     }
                                 },
                             }
@@ -375,6 +394,97 @@ class OpenAPISpecBuilder:
                         },
                     }
                 },
+                "/api/v1/discovery": {
+                    "get": {
+                        "tags": ["Live Query API"],
+                        "operationId": "getLiveDiscovery",
+                        "summary": "即時計算主題尋寶路線、6 軸技術雷達與每日精選",
+                        "responses": {
+                            "200": {
+                                "description": "探索路線與技術雷達資料",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {"$ref": "#/components/schemas/DiscoveryReport"}
+                                    }
+                                },
+                            }
+                        },
+                    }
+                },
+                "/api/v1/duel": {
+                    "get": {
+                        "tags": ["Live Query API"],
+                        "operationId": "getStarDuel",
+                        "summary": "抽取兩筆星數不重複之真實專案進行對決",
+                        "parameters": [
+                            {
+                                "name": "seed",
+                                "in": "query",
+                                "description": "可選：整數隨機種子以重現特定對決組合",
+                                "schema": {"type": "integer"},
+                            }
+                        ],
+                        "responses": {
+                            "200": {
+                                "description": "對決雙方與真實星數差異",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {"$ref": "#/components/schemas/StarDuel"}
+                                    }
+                                },
+                            }
+                        },
+                    }
+                },
+                "/api/v1/compare": {
+                    "get": {
+                        "tags": ["Live Query API"],
+                        "operationId": "compareRepositories",
+                        "summary": "並排比較兩個收藏專案的星數、年齡、共同標籤與關聯權重",
+                        "parameters": [
+                            {
+                                "name": "a",
+                                "in": "query",
+                                "required": True,
+                                "description": "第一個專案 fullName（例如 langgenius/dify）",
+                                "schema": {"type": "string"},
+                            },
+                            {
+                                "name": "b",
+                                "in": "query",
+                                "required": True,
+                                "description": "第二個專案 fullName（例如 f/prompts.chat）",
+                                "schema": {"type": "string"},
+                            },
+                        ],
+                        "responses": {
+                            "200": {
+                                "description": "雙專案並排比較結果",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {"$ref": "#/components/schemas/RepositoryComparison"}
+                                    }
+                                },
+                            },
+                            "400": {
+                                "description": "缺少必要參數或指定相同專案",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {"$ref": "#/components/schemas/ErrorResponse"}
+                                    }
+                                },
+                            },
+                            "404": {
+                                "description": "其中至少一個專案不存在於收藏庫",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {"$ref": "#/components/schemas/ErrorResponse"}
+                                    }
+                                },
+                            },
+                        },
+                    }
+                },
             },
             "components": {
                 "schemas": {
@@ -517,6 +627,33 @@ class OpenAPISpecBuilder:
                             "status": {"type": "string", "example": "ok"},
                             "version": {"type": "string"},
                             "repositoryCount": {"type": "integer"},
+                        },
+                    },
+                    "DiscoveryReport": {
+                        "type": "object",
+                        "properties": {
+                            "date": {"type": "string"},
+                            "totalCount": {"type": "integer"},
+                            "dailyPick": {"type": "object"},
+                            "radar": {"type": "array", "items": {"type": "object"}},
+                            "trails": {"type": "array", "items": {"type": "object"}},
+                        },
+                    },
+                    "StarDuel": {
+                        "type": "object",
+                        "properties": {
+                            "left": {"$ref": "#/components/schemas/Repository"},
+                            "right": {"$ref": "#/components/schemas/Repository"},
+                            "winnerFullName": {"type": "string"},
+                            "starDiff": {"type": "integer"},
+                        },
+                    },
+                    "RepositoryComparison": {
+                        "type": "object",
+                        "properties": {
+                            "left": {"$ref": "#/components/schemas/Repository"},
+                            "right": {"$ref": "#/components/schemas/Repository"},
+                            "comparison": {"type": "object"},
                         },
                     },
                     "ErrorResponse": {

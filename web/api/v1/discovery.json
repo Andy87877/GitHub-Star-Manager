@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-31",
+  "totalCount": 184,
+  "dailyPick": {
+    "date": "2026-12-31",
+    "repository": {
+      "name": "awesome-cs-training",
+      "owner": "goodjack",
+      "fullName": "goodjack/awesome-cs-training",
+      "url": "https://github.com/goodjack/awesome-cs-training",
+      "description": "台灣資訊培訓相關資源彙整",
+      "language": "Others",
+      "topics": [
+        "acm",
+        "ais3",
+        "apcs",
+        "toi",
+        "zerojudge"
+      ],
+      "stars": 595,
+      "forks": 67,
+      "isArchived": false,
+      "createdAt": "2019-01-31T02:34:54Z",
+      "starredAt": "2022-02-21T16:21:06Z",
+      "updatedAt": "2026-12-25T17:38:35Z"
+    }
+  },
+  "radar": [
+    {
+      "key": "ai_llm",
+      "label": "AI / LLM",
+      "count": 44,
+      "percentage": 23.9,
+      "score": 68,
+      "topRepos": [
+        "morluto/rea",
+        "openclaw/openclaw",
+        "mattpocock/skills",
+        "multica-ai/andrej-karpathy-skills"
+      ]
+    },
+    {
+      "key": "web_frontend",
+      "label": "Web / 前端",
+      "count": 64,
+      "percentage": 34.8,
+      "score": 98,
+      "topRepos": [
+        "morluto/rea",
+        "freeCodeCamp/freeCodeCamp",
+        "openclaw/openclaw",
+        "nilbuild/developer-roadmap"
+      ]
+    },
+    {
+      "key": "backend_cli",
+      "label": "後端 / 工具 / CLI",
+      "count": 65,
+      "percentage": 35.3,
+      "score": 100,
+      "topRepos": [
+        "morluto/rea",
+        "vinta/awesome-python",
+        "521xueweihan/HelloGitHub",
+        "langgenius/dify"
+      ]
+    },
+    {
+      "key": "systems_hw",
+      "label": "系統 / 硬體 / 嵌入式",
+      "count": 24,
+      "percentage": 13.0,
+      "score": 37,
+      "topRepos": [
+        "morluto/rea",
+        "mattpocock/skills",
+        "torvalds/linux",
+        "massgravel/Microsoft-Activation-Scripts"
+      ]
+    },
+    {
+      "key": "mobile_cross",
+      "label": "行動 / 跨平台",
+      "count": 9,
+      "percentage": 4.9,
+      "score": 14,
+      "topRepos": [
+        "morluto/rea",
+        "mahlernim/google-timeline-visualizer",
+        "Demizo/Daily_You",
+        "ExpTechTW/DPIP"
+      ]
+    },
+    {
+      "key": "knowledge_docs",
+      "label": "知識庫 / 教學 / 文件",
+      "count": 36,
+      "percentage": 19.6,
+      "score": 55,
+      "topRepos": [
+        "codecrafters-io/build-your-own-x",
+        "freeCodeCamp/freeCodeCamp",
+        "nilbuild/developer-roadmap",
+        "vinta/awesome-python"
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "id": "hidden_gems",
+      "title": "低調實用寶藏",
+      "description": "10–999 Stars 且近半年持續維護的活躍工具",
+      "count": 46,
+      "repositories": [
+        "cyprieng/github-breakout",
+        "MitchellSternke/SuperMarioBros-C",
+        "arturitu/the-delegation",
+        "jasoncheng7115/jt-live-whisper",
+        "goodjack/awesome-cs-training",
+        "Gatjuat-Wicteat-Riek/clean-code-book",
+        "tetrio/issues",
+        "abyesilyurt/vibesort",
+        "kwchang0831/svelte-QWER",
+        "tianyilt/ecust-CourseShare",
+        "LYiHub/Card-master-browser-extension-public",
+        "yihong0618/SunoSongsCreator",
+        "ExpTechTW/DPIP",
+        "danyuchn/pii-guard",
+        "miantiao-me/loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.ong",
+        "expressvpn/lightway",
+        "cgoldberg/python-unittest-tutorial",
+        "cyesuta/Code-Guardian-Aegis",
+        "ChatTriggers/ChatTriggers",
+        "globaldothealth/monkeypox",
+        "MaxOhn/rosu-pp",
+        "free5gc/free5GLabs",
+        "XiangxinKong/manhuagui-downloader",
+        "ExpTechTW/TREM-Lite",
+        "little-brother/dcim-list",
+        "gatecat/BreadboardSim",
+        "Vincent550102/nPassword",
+        "scott0127/pik_tool",
+        "ailabstw/social-distancing-android",
+        "madeyexz/taiwan-law-lean",
+        "rebas-tw/rebas.tw-open-data",
+        "IaintHamburger/MathHub-Backend",
+        "Jcw87/c2-smb1",
+        "NEO-TAT/tat_flutter",
+        "vinichenzo279-wq/mkw100",
+        "SR0725/short-link-tracker",
+        "zeroa234/cs-math-skill-game",
+        "gnehs/ntut-course-web",
+        "NTUT-NPC/tattoo",
+        "goodjack/uniqlo",
+        "AuricTW/Ceylantify-YouTube",
+        "Larryeng/Fall_detection",
+        "gnehs/userscripts",
+        "Jack-Development/SuperMarioBros-CSharp-Remake",
+        "YuCheng21/zuvio-rollcall",
+        "NTUT-NPC/ntut-sso-plus"
+      ],
+      "preview": [
+        {
+          "fullName": "cyprieng/github-breakout",
+          "url": "https://github.com/cyprieng/github-breakout",
+          "language": "TypeScript",
+          "stars": 853,
+          "description": "Generate a Breakout game SVG from a GitHub user's contributions graph"
+        },
+        {
+          "fullName": "MitchellSternke/SuperMarioBros-C",
+          "url": "https://github.com/MitchellSternke/SuperMarioBros-C",
+          "language": "C++",
+          "stars": 798,
+          "description": "An attempt to translate the original Super Mario Bros. for the NES to readable C/C++"
+        },
+        {
+          "fullName": "arturitu/the-delegation",
+          "url": "https://github.com/arturitu/the-delegation",
+          "language": "TypeScript",
+          "stars": 748,
+          "description": "A no-code 3D playground to explore, design, and interact with Agentic AI systems"
+        },
+        {
+          "fullName": "jasoncheng7115/jt-live-whisper",
+          "url": "https://github.com/jasoncheng7115/jt-live-whisper",
+          "language": "Python",
+          "stars": 633,
+          "description": "100% 全地端 AI 語音工具箱：即時轉錄、即時翻譯、錄音檔批次處理、講者辨識、會議摘要，所有 AI 模型皆在自有設備上運行，資料不經過任何雲端服務。"
+        }
+      ]
+    },
+    {
+      "id": "hall_of_fame",
+      "title": "高星經典專案",
+      "description": "50,000 Stars 以上的重量級開源代表",
+      "count": 27,
+      "repositories": [
+        "codecrafters-io/build-your-own-x",
+        "morluto/rea",
+        "freeCodeCamp/freeCodeCamp",
+        "openclaw/openclaw",
+        "nilbuild/developer-roadmap",
+        "mattpocock/skills",
+        "vinta/awesome-python",
+        "torvalds/linux",
+        "multica-ai/andrej-karpathy-skills",
+        "massgravel/Microsoft-Activation-Scripts",
+        "521xueweihan/HelloGitHub",
+        "f/prompts.chat",
+        "twbs/bootstrap",
+        "langgenius/dify",
+        "anthropics/claude-code",
+        "ripienaar/free-for-dev",
+        "openai/codex",
+        "excalidraw/excalidraw",
+        "openai/whisper",
+        "supabase/supabase",
+        "deepseek-ai/DeepSeek-V3",
+        "modelcontextprotocol/servers",
+        "swisskyrepo/PayloadsAllTheThings",
+        "thedaviddias/Front-End-Checklist",
+        "microsoft/AI-For-Beginners",
+        "bilibili/GPT-SoVITS",
+        "bojieli/ai-agent-book"
+      ],
+      "preview": [
+        {
+          "fullName": "codecrafters-io/build-your-own-x",
+          "url": "https://github.com/codecrafters-io/build-your-own-x",
+          "language": "Markdown",
+          "stars": 572468,
+          "description": "Master programming by recreating your favorite technologies from scratch."
+        },
+        {
+          "fullName": "morluto/rea",
+          "url": "https://github.com/morluto/rea",
+          "language": "TypeScript",
+          "stars": 517669,
+          "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
+        },
+        {
+          "fullName": "freeCodeCamp/freeCodeCamp",
+          "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+          "language": "TypeScript",
+          "stars": 460744,
+          "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free."
+        },
+        {
+          "fullName": "openclaw/openclaw",
+          "url": "https://github.com/openclaw/openclaw",
+          "language": "TypeScript",
+          "stars": 397170,
+          "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
+        }
+      ]
+    },
+    {
+      "id": "ai_tooling",
+      "title": "AI Agent 與工具鏈",
+      "description": "涵蓋 AI、LLM、MCP、OpenAI 與 Claude Code 生態",
+      "count": 24,
+      "repositories": [
+        "morluto/rea",
+        "openclaw/openclaw",
+        "f/prompts.chat",
+        "langgenius/dify",
+        "supabase/supabase",
+        "thedaviddias/Front-End-Checklist",
+        "microsoft/AI-For-Beginners",
+        "bojieli/ai-agent-book",
+        "github/awesome-copilot",
+        "can1357/oh-my-pi",
+        "github/github-mcp-server",
+        "zarazhangrui/frontend-slides",
+        "gamedev-skills/awesome-gamedev-agent-skills",
+        "AsyncFuncAI/deepwiki-open",
+        "Infrasys-AI/AISystem",
+        "openai/codex-security",
+        "0xk1h0/ChatGPT_DAN",
+        "pixel-agents-hq/pixel-agents",
+        "WenyuChiou/awesome-agentic-ai-zh",
+        "microsoft/poml",
+        "DozenTwelve/Papermorph",
+        "MiuLab/Taiwan-LLM",
+        "arturitu/the-delegation",
+        "danyuchn/pii-guard"
+      ],
+      "preview": [
+        {
+          "fullName": "morluto/rea",
+          "url": "https://github.com/morluto/rea",
+          "language": "TypeScript",
+          "stars": 517669,
+          "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
+        },
+        {
+          "fullName": "openclaw/openclaw",
+          "url": "https://github.com/openclaw/openclaw",
+          "language": "TypeScript",
+          "stars": 397170,
+          "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
+        },
+        {
+          "fullName": "f/prompts.chat",
+          "url": "https://github.com/f/prompts.chat",
+          "language": "MDX",
+          "stars": 181871,
+          "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
+        },
+        {
+          "fullName": "langgenius/dify",
+          "url": "https://github.com/langgenius/dify",
+          "language": "Python",
+          "stars": 164024,
+          "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
+        }
+      ]
+    },
+    {
+      "id": "systems_hardware",
+      "title": "系統與硬體底層",
+      "description": "C / C++ / Rust / Verilog / CUDA / Shell 等硬派專案",
+      "count": 20,
+      "repositories": [
+        "mattpocock/skills",
+        "torvalds/linux",
+        "massgravel/Microsoft-Activation-Scripts",
+        "openai/codex",
+        "google/googletest",
+        "SpotX-Official/SpotX",
+        "AlexeyAB/darknet",
+        "Infatoshi/cuda-course",
+        "robsoncouto/arduino-songs",
+        "MitchellSternke/SuperMarioBros-C",
+        "expressvpn/lightway",
+        "MaxOhn/rosu-pp",
+        "vinichenzo279-wq/mkw100",
+        "ntut-open-source-club/practical-tools-for-simple-design",
+        "Larryeng/Fall_detection",
+        "Koyingtw/SITCON-2022-agenda-reference",
+        "ntut-open-source-club/PTSD-Practice-Giraffe-Adventure",
+        "wayne-1211/ARDU-swerve",
+        "ntut-open-source-club/ptsd-template",
+        "chingyen06/Digital-Design-Verilog"
+      ],
+      "preview": [
+        {
+          "fullName": "mattpocock/skills",
+          "url": "https://github.com/mattpocock/skills",
+          "language": "Shell",
+          "stars": 362853,
+          "description": "Skills for Real Engineers. Straight from my .agents directory."
+        },
+        {
+          "fullName": "torvalds/linux",
+          "url": "https://github.com/torvalds/linux",
+          "language": "C",
+          "stars": 258485,
+          "description": "Linux kernel source tree"
+        },
+        {
+          "fullName": "massgravel/Microsoft-Activation-Scripts",
+          "url": "https://github.com/massgravel/Microsoft-Activation-Scripts",
+          "language": "Batchfile",
+          "stars": 205214,
+          "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting."
+        },
+        {
+          "fullName": "openai/codex",
+          "url": "https://github.com/openai/codex",
+          "language": "Rust",
+          "stars": 140780,
+          "description": "Coding agent that runs in your terminal"
+        }
+      ]
+    },
+    {
+      "id": "local_taiwan",
+      "title": "台灣與校園開源足跡",
+      "description": "地震防災、校園社群與在地開發者專案",
+      "count": 26,
+      "repositories": [
+        "goodjack/developer-roadmap-chinese",
+        "MiuLab/Taiwan-LLM",
+        "Ice1187/TW-Security-and-CTF-Resource",
+        "goodjack/awesome-cs-training",
+        "ExpTechTW/DPIP",
+        "danyuchn/pii-guard",
+        "ExpTechTW/TREM-tauri",
+        "ExpTechTW/TREM-Lite",
+        "ExpTechTW/TREM-electron",
+        "ExpTechTW/TREM-Lite-v2",
+        "ailabstw/social-distancing-android",
+        "kiang/covid19",
+        "madeyexz/taiwan-law-lean",
+        "NEO-TAT/tat_flutter",
+        "NTUT-NPC/tattoo",
+        "goodjack/uniqlo",
+        "COSCUP/2025",
+        "NTUT-NPC/ntut-sso-plus",
+        "NTUT-NPC/shorts",
+        "FRC8725/2023-Robot",
+        "chingyen06/Digital-Design-Verilog",
+        "goodjack/stars",
+        "FRC8725/2022-RAPID_REACT-JAVA",
+        "FRC8725/FRC8725-Website-Design-Docs",
+        "chingyen06/Database-System",
+        "chingyen06/InfoSec-ChatRoom-System"
+      ],
+      "preview": [
+        {
+          "fullName": "goodjack/developer-roadmap-chinese",
+          "url": "https://github.com/goodjack/developer-roadmap-chinese",
+          "language": "Others",
+          "stars": 6580,
+          "description": "2021 年成為 Web 開發人員的路線圖 台灣正體中文版"
+        },
+        {
+          "fullName": "MiuLab/Taiwan-LLM",
+          "url": "https://github.com/MiuLab/Taiwan-LLM",
+          "language": "Python",
+          "stars": 1426,
+          "description": "Traditional Mandarin LLMs for Taiwan"
+        },
+        {
+          "fullName": "Ice1187/TW-Security-and-CTF-Resource",
+          "url": "https://github.com/Ice1187/TW-Security-and-CTF-Resource",
+          "language": "Others",
+          "stars": 1202,
+          "description": "台灣資安 / CTF 學習資源整理"
+        },
+        {
+          "fullName": "goodjack/awesome-cs-training",
+          "url": "https://github.com/goodjack/awesome-cs-training",
+          "language": "Others",
+          "stars": 595,
+          "description": "台灣資訊培訓相關資源彙整"
+        }
+      ]
+    },
+    {
+      "id": "fresh_finds",
+      "title": "近期新收錄",
+      "description": "最近 45 天內加入收藏的新發現",
+      "count": 13,
+      "repositories": [
+        "chingyen06/InfoSec-ChatRoom-System",
+        "chingyen06/Database-System",
+        "vinichenzo279-wq/mkw100",
+        "madeyexz/taiwan-law-lean",
+        "mattpocock/skills",
+        "DozenTwelve/Papermorph",
+        "bschen410/sarya-ecommerce",
+        "WenyuChiou/awesome-agentic-ai-zh",
+        "danyuchn/pii-guard",
+        "tianyilt/ecust-CourseShare",
+        "zarazhangrui/frontend-slides",
+        "walkccc/CLRS",
+        "zeroa234/cs-math-skill-game"
+      ],
+      "preview": [
+        {
+          "fullName": "chingyen06/InfoSec-ChatRoom-System",
+          "url": "https://github.com/chingyen06/InfoSec-ChatRoom-System",
+          "language": "Python",
+          "stars": 1,
+          "description": ""
+        },
+        {
+          "fullName": "chingyen06/Database-System",
+          "url": "https://github.com/chingyen06/Database-System",
+          "language": "PHP",
+          "stars": 1,
+          "description": ""
+        },
+        {
+          "fullName": "vinichenzo279-wq/mkw100",
+          "url": "https://github.com/vinichenzo279-wq/mkw100",
+          "language": "C++",
+          "stars": 43,
+          "description": "mkw100"
+        },
+        {
+          "fullName": "madeyexz/taiwan-law-lean",
+          "url": "https://github.com/madeyexz/taiwan-law-lean",
+          "language": "Lean",
+          "stars": 90,
+          "description": "Taiwan's Constitution, its amendments and 813 J.Y. Interpretations in Lean 4, plus 868 faults in Taiwan's statutes: found by a script, confirmed by an AI reading, each proved in Lean from the raw text"
+        }
+      ]
+    }
+  ]
+}

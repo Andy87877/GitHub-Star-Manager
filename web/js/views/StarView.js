@@ -5,6 +5,7 @@
  */
 
 import { AnalyticsRenderer } from './AnalyticsRenderer.js';
+import { ExplorePlaygroundView } from './ExplorePlaygroundView.js';
 import { GraphCanvasView } from './GraphCanvasView.js';
 import { CardViewRenderer, TableViewRenderer } from './RepositoryRenderer.js';
 import { escapeHtml, formatCompactNumber, formatDate } from './ViewHelpers.js';
@@ -15,6 +16,7 @@ export class StarView {
     cardRenderer = null,
     analyticsRenderer = null,
     graphView = null,
+    exploreView = null,
     performanceMonitor = null
   } = {}) {
     this.tableRenderer = tableRenderer || new TableViewRenderer();
@@ -24,6 +26,10 @@ export class StarView {
 
     this.repoGrid = document.getElementById('repoGrid');
     this.graphView = graphView || new GraphCanvasView(this.repoGrid);
+    this.exploreView = exploreView || new ExplorePlaygroundView(this.repoGrid);
+    this.onboardingBanner = document.getElementById('onboardingBanner');
+    this.dismissOnboardingBtn = document.getElementById('dismissOnboardingBtn');
+    this.showOnboardingBtn = document.getElementById('showOnboardingBtn');
     this.emptyState = document.getElementById('emptyState');
     this.totalReposEl = document.getElementById('totalReposCount');
     this.totalStarsEl = document.getElementById('totalStarsCount');
@@ -51,6 +57,7 @@ export class StarView {
     this.cardsViewBtn = document.getElementById('cardsViewBtn');
     this.tableViewBtn = document.getElementById('tableViewBtn');
     this.graphViewBtn = document.getElementById('graphViewBtn');
+    this.exploreViewBtn = document.getElementById('exploreViewBtn');
     this.analyticsBtn = document.getElementById('analyticsBtn');
     this.analyticsModal = document.getElementById('analyticsModal');
     this.closeAnalyticsModalBtn = document.getElementById('closeAnalyticsModalBtn');
@@ -180,6 +187,11 @@ export class StarView {
     this.topicChips.scrollLeft = topicScrollLeft;
   }
 
+  renderOnboarding(dismissed) {
+    if (this.onboardingBanner) this.onboardingBanner.hidden = Boolean(dismissed);
+    if (this.showOnboardingBtn) this.showOnboardingBtn.hidden = !dismissed;
+  }
+
   renderViewToggle(viewMode) {
     if (this._signatures.viewToggle === viewMode) {
       this.performanceMonitor?.recordSkip();
@@ -189,11 +201,14 @@ export class StarView {
 
     const tableActive = viewMode === 'table';
     const graphActive = viewMode === 'graph';
+    const exploreActive = viewMode === 'explore';
     const cardsActive = viewMode === 'cards';
     this.tableViewBtn?.classList.toggle('active', tableActive);
     this.tableViewBtn?.setAttribute('aria-pressed', String(tableActive));
     this.graphViewBtn?.classList.toggle('active', graphActive);
     this.graphViewBtn?.setAttribute('aria-pressed', String(graphActive));
+    this.exploreViewBtn?.classList.toggle('active', exploreActive);
+    this.exploreViewBtn?.setAttribute('aria-pressed', String(exploreActive));
     this.cardsViewBtn?.classList.toggle('active', cardsActive);
     this.cardsViewBtn?.setAttribute('aria-pressed', String(cardsActive));
   }
@@ -217,8 +232,28 @@ export class StarView {
     paginationInfo,
     sortBy = 'starred-desc',
     renderSignature = '',
-    graphData = null
+    graphData = null,
+    explorePayload = null
   ) {
+    if (viewMode === 'explore') {
+      if (this.graphView.isMounted) {
+        this.graphView.unmount();
+      }
+      if (renderSignature && this._signatures.repositories === renderSignature) {
+        this.performanceMonitor?.recordSkip();
+        return;
+      }
+      this._signatures.repositories = renderSignature;
+      this.paginationBar.hidden = true;
+      this._signatures.pagination = 'hidden';
+      this.emptyState.hidden = true;
+      this.exploreView.render(explorePayload?.discovery, {
+        duelPair: explorePayload?.duelPair,
+        bestStreak: explorePayload?.bestStreak || 0
+      });
+      return;
+    }
+
     if (viewMode === 'graph') {
       if (renderSignature && this._signatures.repositories === renderSignature) {
         this.graphView.updateAnnotations(favorites, notes);
@@ -320,7 +355,8 @@ export class StarView {
       (filters.languages || []).join(','),
       (filters.topics || []).join(','),
       filters.topicMatchMode,
-      filters.archive
+      filters.archive,
+      filters.trail?.id || ''
     ].join('|');
 
     if (this._signatures.activeFilters === signature) {
@@ -330,6 +366,11 @@ export class StarView {
     this._signatures.activeFilters = signature;
 
     const activeChips = [];
+    if (filters.trail) {
+      activeChips.push(
+        `<span class="active-filter-tag">尋寶路線：${escapeHtml(filters.trail.title)} <button type="button" class="remove-filter-btn" data-filter="trail" aria-label="清除尋寶路線">✕</button></span>`
+      );
+    }
     if (filters.keyword) {
       activeChips.push(
         `<span class="active-filter-tag">關鍵字：${escapeHtml(filters.keyword)} <button type="button" class="remove-filter-btn" data-filter="keyword" aria-label="清除搜尋">✕</button></span>`

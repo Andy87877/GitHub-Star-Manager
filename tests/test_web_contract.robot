@@ -14,6 +14,8 @@ Page Exposes Loading Status And Accessible Main Controls
     Should Contain    ${html}    data-view-mode="cards"
     Should Contain    ${html}    data-view-mode="table"
     Should Contain    ${html}    data-view-mode="graph"
+    Should Contain    ${html}    data-view-mode="explore"
+    Should Contain    ${html}    id="onboardingBanner"
 
 Frontend Model Uses Live GitHub API With Cached Fallback
     ${model}=         Get File    ${CURDIR}${/}..${/}web${/}js${/}models${/}StarModel.js
@@ -57,7 +59,7 @@ Frontend Defaults To Table And Preserves Explicit Preference
     ${cards_position}=    Evaluate    $html.index('id="cardsViewBtn"')
     Should Be True    ${table_position} < ${cards_position}
     Should Contain    ${model}    const storedViewMode
-    Should Contain    ${model}    ['table', 'cards', 'graph'].includes(storedViewMode)
+    Should Contain    ${model}    ['table', 'cards', 'graph', 'explore'].includes(storedViewMode)
     Should Contain    ${model}    : 'table';
 
 Frontend Topic Navigation Includes A Bottom Other Bucket
@@ -129,13 +131,14 @@ Dataset Snapshot Integrity Contract
     Should Be Equal      ${meta['username']}   Andy87877
     Should Be True       ${meta['isLiveSnapshot']}
 
-Page Renders CC0 License Footer And Swagger Link
+Page Renders MIT License Attribution Footer And Swagger Link
     ${html}=    Get File    ${CURDIR}${/}..${/}web${/}index.html
-    Should Contain    ${html}    class="site-footer"
-    Should Contain    ${html}    Andy87877
-    Should Contain    ${html}    CC0-1.0 Universal License
-    Should Contain    ${html}    id="swaggerApiLink"
-    Should Contain    ${html}    href="swagger/index.html"
+    Should Contain        ${html}    class="site-footer"
+    Should Contain        ${html}    Andy87877
+    Should Contain        ${html}    MIT License
+    Should Not Contain    ${html}    CC0-1.0
+    Should Contain        ${html}    id="swaggerApiLink"
+    Should Contain        ${html}    href="swagger/index.html"
 
 Frontend Supports Keyboard Shortcuts Modal
     ${html}=          Get File    ${CURDIR}${/}..${/}web${/}index.html
@@ -211,16 +214,20 @@ Frontend Follows Modular SOLID MVC Composition Root
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}services${/}RepositoryQueryEngine.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}services${/}AnalyticsEngine.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}services${/}GraphEngine.js
+    File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}services${/}DiscoveryEngine.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}services${/}CsvExportService.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}services${/}PerformanceMonitor.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}views${/}ViewHelpers.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}views${/}RepositoryRenderer.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}views${/}AnalyticsRenderer.js
     File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}views${/}GraphCanvasView.js
+    File Should Exist    ${CURDIR}${/}..${/}web${/}js${/}views${/}ExplorePlaygroundView.js
     Should Contain    ${app}    LocalStorageService
     Should Contain    ${app}    RepositoryQueryEngine
     Should Contain    ${app}    GraphEngine
+    Should Contain    ${app}    DiscoveryEngine
     Should Contain    ${app}    GraphCanvasView
+    Should Contain    ${app}    ExplorePlaygroundView
     Should Contain    ${app}    PerformanceMonitor
     Should Contain    ${app}    TableViewRenderer
     Should Contain    ${app}    CardViewRenderer

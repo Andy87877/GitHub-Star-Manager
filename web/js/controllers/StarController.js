@@ -15,11 +15,40 @@ export class StarController {
 
   async init() {
     this.view.applyTheme(this.model.getTheme());
+    this.view.renderOnboarding(this.model.isOnboardingDismissed());
     this.bindGraphCallbacks();
+    this.bindExploreCallbacks();
     this.bindEvents();
     await this.model.loadCachedDataset();
     this.renderNow();
     await this.refreshLiveData({ announce: false });
+  }
+
+  bindExploreCallbacks() {
+    this.view.exploreView.callbacks = {
+      onRequestNextDuel: () => this.model.pickDuelPair(),
+      onUpdateBestStreak: best => this.model.setDuelBestStreak(best),
+      onShuffleDailyPick: () => {
+        const list = this.model.repositories;
+        if (!list.length) return null;
+        return list[Math.floor(Math.random() * list.length)];
+      },
+      onFocusInGraph: fullName => {
+        this.pendingGraphFocusId = fullName;
+        this.model.setGraphOptions({ scope: 'all' });
+        this.model.setViewMode('graph');
+        this.scheduleRender();
+        this.scrollToRepositories();
+      },
+      onApplyTrail: trail => {
+        this.model.clearFilters();
+        this.model.setTrailFilter(trail);
+        this.model.setViewMode('table');
+        this.scheduleRender();
+        this.scrollToRepositories();
+        this.view.showToast(`已套用「${trail.title}」（共 ${this.model.filteredRepositories.length} 筆）`, 'info');
+      }
+    };
   }
 
   bindGraphCallbacks() {
@@ -81,21 +110,31 @@ export class StarController {
       };
       const v = this.model.versions;
       const isGraph = this.model.viewMode === 'graph';
+      const isExplore = this.model.viewMode === 'explore';
       const graphData = isGraph ? this.model.buildStarGraph() : null;
-      const repoSignature = isGraph
-        ? ['graph', v.dataset, this.model.graphOptions.scope === 'all' ? 'all' : v.filters, v.graph, v.view].join(':')
-        : [
-            this.model.viewMode,
-            this.model.filters.sortBy,
-            this.model.currentPage,
-            this.model.pageSize,
-            v.dataset,
-            v.filters,
-            v.notes,
-            v.favorites,
-            v.view,
-            v.page
-          ].join(':');
+      const explorePayload = isExplore
+        ? {
+            discovery: this.model.computeDiscovery(),
+            duelPair: this.view.exploreView.duel || this.model.pickDuelPair(),
+            bestStreak: this.model.getDuelBestStreak()
+          }
+        : null;
+      const repoSignature = isExplore
+        ? ['explore', v.dataset, v.view].join(':')
+        : isGraph
+          ? ['graph', v.dataset, this.model.graphOptions.scope === 'all' ? 'all' : v.filters, v.graph, v.view].join(':')
+          : [
+              this.model.viewMode,
+              this.model.filters.sortBy,
+              this.model.currentPage,
+              this.model.pageSize,
+              v.dataset,
+              v.filters,
+              v.notes,
+              v.favorites,
+              v.view,
+              v.page
+            ].join(':');
 
       this.view.renderStats(this.model.getStatistics());
       this.view.renderStatus(this.model.dataStatus);
@@ -115,7 +154,8 @@ export class StarController {
         paginationInfo,
         this.model.filters.sortBy,
         repoSignature,
-        graphData
+        graphData,
+        explorePayload
       );
       this.view.renderViewToggle(this.model.viewMode);
       this.syncControls();
@@ -247,7 +287,10 @@ export class StarController {
         if (removeBtn) {
           const filterName = removeBtn.dataset.filter;
           const filterValue = removeBtn.dataset.value;
-          if (filterName === 'keyword') {
+          if (filterName === 'trail') {
+            this.model.clearTrailFilter();
+            this.scheduleRender();
+          } else if (filterName === 'keyword') {
             searchInput.value = '';
             this.updateFilter('keyword', '');
           } else if (filterName === 'language') {
@@ -273,7 +316,7 @@ export class StarController {
     }
 
     document.getElementById('repoGrid').addEventListener('click', async event => {
-      if (this.model.viewMode === 'graph') return;
+      if (this.model.viewMode === 'graph' || this.model.viewMode === 'explore') return;
 
       const th = event.target.closest('.sortable-th');
       if (th && th.dataset.sortBy) {
@@ -472,6 +515,51 @@ export class StarController {
       });
     }
 
+    // First-time visitor onboarding strip
+    if (this.view.dismissOnboardingBtn) {
+      this.view.dismissOnboardingBtn.addEventListener('click', () => {
+        this.model.setOnboardingDismissed(true);
+        this.view.renderOnboarding(true);
+      });
+    }
+    if (this.view.showOnboardingBtn) {
+      this.view.showOnboardingBtn.addEventListener('click', () => {
+        this.model.setOnboardingDismissed(false);
+        this.view.renderOnboarding(false);
+      });
+    }
+    if (this.view.onboardingBanner) {
+      this.view.onboardingBanner.addEventListener('click', event => {
+        const actionBtn = event.target.closest('[data-onboard-action]');
+        if (!actionBtn) return;
+        const action = actionBtn.dataset.onboardAction;
+        if (action === 'graph') {
+          const hubs = this.model.buildStarGraph({ scope: 'all' }).metrics.topHubs;
+          if (hubs && hubs[0]) this.pendingGraphFocusId = hubs[0].id;
+          this.model.setViewMode('graph');
+          this.scheduleRender();
+          this.scrollToRepositories();
+        } else if (action === 'explore') {
+          this.model.setViewMode('explore');
+          this.scheduleRender();
+          this.scrollToRepositories();
+        } else if (action === 'analytics') {
+          this.openAnalyticsDashboard(actionBtn);
+        } else if (action === 'hidden-gems') {
+          const discovery = this.model.computeDiscovery();
+          const trail = discovery.trails.find(t => t.id === 'hidden_gems') || discovery.trails[0];
+          if (trail) {
+            this.model.clearFilters();
+            this.model.setTrailFilter(trail);
+            this.model.setViewMode('table');
+            this.scheduleRender();
+            this.scrollToRepositories();
+            this.view.showToast(`已帶你篩選「${trail.title}」（${trail.count} 筆）`, 'info');
+          }
+        }
+      });
+    }
+
     // Shortcuts Modal
     if (this.view.shortcutsBtn) {
       this.view.shortcutsBtn.addEventListener('click', event => {
@@ -517,6 +605,11 @@ export class StarController {
       } else if (event.key === 'g' || event.key === 'G') {
         event.preventDefault();
         const nextMode = this.model.viewMode === 'graph' ? 'table' : 'graph';
+        this.model.setViewMode(nextMode);
+        this.scheduleRender();
+      } else if (event.key === 'e' || event.key === 'E') {
+        event.preventDefault();
+        const nextMode = this.model.viewMode === 'explore' ? 'table' : 'explore';
         this.model.setViewMode(nextMode);
         this.scheduleRender();
       } else if (event.key === 'd' || event.key === 'D') {

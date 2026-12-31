@@ -77,10 +77,11 @@ class TestRenderers(unittest.TestCase):
             },
         )
         self.assertIn("goodjack/stars", rendered)
-        self.assertIn("CC0-1.0 Universal", rendered)
+        self.assertIn("MIT License", rendered)
         self.assertIn("⭐ 收藏星數最高 Top 10 精選", rendered)
         self.assertIn("```mermaid", rendered)
         self.assertIn("python -m unittest discover -s tests/unit", rendered)
+        self.assertIn("python -m unittest discover -s tests/api", rendered)
         self.assertIn("python -m unittest discover -s tests/performance", rendered)
         self.assertIn('<a id="topic-ai"></a>', rendered)
 
@@ -90,7 +91,7 @@ class TestRenderers(unittest.TestCase):
         self.assertIn("[README.md (依 Focus Topic 瀏覽)](README.md)", rendered)
         self.assertIn("`Archived`", rendered)
         self.assertIn('<a id="language-c"></a>', rendered)
-        self.assertIn("CC0-1.0 Universal", rendered)
+        self.assertIn("MIT License", rendered)
 
     def test_json_dataset_renderer_deduplicates_and_sorts_newest_first(self) -> None:
         older = make_repo("u/older", starred_at="2025-01-01T00:00:00Z")
