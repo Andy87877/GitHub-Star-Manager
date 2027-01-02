@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars（依主要語言）
 
-> 收錄 **184** 個公開 Star；資料快照：`2027-01-01 07:56:23 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **185** 個公開 Star；資料快照：`2027-01-02 08:21:16 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 ⬅ **回到 Topic 聚焦總覽**：[README.md (依 Focus Topic 瀏覽)](README.md)
 
@@ -28,7 +28,7 @@
 - [PHP（4）](#language-php)
 - [PowerShell（1）](#language-powershell)
 - [Processing（1）](#language-processing)
-- [Python（43）](#language-python)
+- [Python（44）](#language-python)
 - [Rust（3）](#language-rust)
 - [Shell（1）](#language-shell)
 - [Svelte（1）](#language-svelte)
@@ -69,7 +69,7 @@
 
 ## C++
 
-- [vinichenzo279-wq/mkw100](https://github.com/vinichenzo279-wq/mkw100) — mkw100
+- [vinichenzo279-wq/mkw100](https://github.com/vinichenzo279-wq/mkw100) — Mario Kart Wii with up to 10,240 racers, for Windows and Mac. 1,000 racers run at 60 FPS and 10,000 at about 22 FPS on an Apple M5 Pro.
 - [MitchellSternke/SuperMarioBros-C](https://github.com/MitchellSternke/SuperMarioBros-C) — An attempt to translate the original Super Mario Bros. for the NES to readable C/C++
 - [ntut-open-source-club/PTSD-Practice-Giraffe-Adventure](https://github.com/ntut-open-source-club/PTSD-Practice-Giraffe-Adventure)
 - [ntut-open-source-club/practical-tools-for-simple-design](https://github.com/ntut-open-source-club/practical-tools-for-simple-design) — A Game Framework for NTUT OOPL Course
@@ -251,6 +251,7 @@
 
 ## Python
 
+- [krahets/hello-algo](https://github.com/krahets/hello-algo) — 《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語、Русский、한국어，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现
 - [chingyen06/InfoSec-ChatRoom-System](https://github.com/chingyen06/InfoSec-ChatRoom-System)
 - [WenyuChiou/awesome-agentic-ai-zh](https://github.com/WenyuChiou/awesome-agentic-ai-zh) — A trilingual (繁中 / English / 简中) learning roadmap for agentic AI: from LLM basics to multi-agent systems, with 240+ curated resources and hands-on examples. 中文 AI agent 學習地圖。
 - [danyuchn/pii-guard](https://github.com/danyuchn/pii-guard) — 繁體中文（台灣）個人資料去識別化工具，讓業務文件可以安全地送進 AI 處理 / Reversible Traditional-Chinese (Taiwan) PII de-identification for LLM workflows — fully local

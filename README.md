@@ -1,6 +1,6 @@
 # Andy87877 的 GitHub Stars
 
-> 收錄 **184** 個公開 Star；資料快照：`2027-01-01 07:56:23 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
+> 收錄 **185** 個公開 Star；資料快照：`2027-01-02 08:21:16 (UTC+8)`。來源：[Andy87877 的 GitHub Stars](https://github.com/Andy87877?tab=stars)。
 
 無資料庫的 GitHub Star 整理工具：Python 同步器抓取公開 Stars 並產出靜態資料與 OpenAPI 3.1 快照，網頁端提供 Table（預設）／星群關聯圖譜／Cards 三種檢視、預先索引即時搜尋、語言與聚焦 Topic 多選篩選（OR / AND）、多維統計分析、本機研究筆記、CSV 匯出與互動式 Swagger API 文件。
 
@@ -26,7 +26,7 @@ pie title 熱門 Topic 覆蓋 Top 10
 
 ```mermaid
 pie title 程式語言分佈 Top 10
-    "Python" : 43
+    "Python" : 44
     "TypeScript" : 33
     "Others" : 23
     "JavaScript" : 19
@@ -43,7 +43,7 @@ pie title 程式語言分佈 Top 10
 | Topic 標籤 | 涵蓋專案數 | 視覺化進度條 |
 | :--- | :---: | :--- |
 | **#ai** | 12 筆 (6.5%) | `███` |
-| **#hacktoberfest** | 11 筆 (6.0%) | `██` |
+| **#hacktoberfest** | 11 筆 (5.9%) | `██` |
 | **#python** | 10 筆 (5.4%) | `██` |
 | **#github** | 8 筆 (4.3%) | `██` |
 | **#llm** | 8 筆 (4.3%) | `██` |
@@ -51,22 +51,22 @@ pie title 程式語言分佈 Top 10
 | **#claude-code** | 7 筆 (3.8%) | `██` |
 | **#javascript** | 7 筆 (3.8%) | `██` |
 | **#openai** | 7 筆 (3.8%) | `██` |
-| **#awesome** | 6 筆 (3.3%) | `█` |
+| **#awesome** | 6 筆 (3.2%) | `█` |
 
 ### ⭐ 收藏星數最高 Top 10 精選
 
 | 專案名稱 | 主要語言 | Stars ⭐ | 描述摘要 |
 | :--- | :---: | :---: | :--- |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `572,627` | Master programming by recreating your favorite technologies from scratch. |
-| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `518,344` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
-| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,761` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,210` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
-| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,866` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `363,581` | Skills for Real Engineers. Straight from my .agents directory. |
-| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `343,898` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
-| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,562` | Linux kernel source tree |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `244,309` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
-| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `205,311` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | **Markdown** | `572,876` | Master programming by recreating your favorite technologies from scratch. |
+| [morluto/rea](https://github.com/morluto/rea) | **TypeScript** | `519,463` | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https:… |
+| [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | **TypeScript** | `460,798` | freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free. |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | **TypeScript** | `397,257` | The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 |
+| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | **TypeScript** | `374,906` | Interactive roadmaps, guides and other educational content to help developers grow in their careers. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | **Shell** | `364,807` | Skills for Real Engineers. Straight from my .agents directory. |
+| [vinta/awesome-python](https://github.com/vinta/awesome-python) | **Python** | `344,121` | The definitive list that answers "I want to do X in Python, which tool should I use?" |
+| [torvalds/linux](https://github.com/torvalds/linux) | **C** | `258,651` | Linux kernel source tree |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | **Others** | `244,529` | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitf… |
+| [massgravel/Microsoft-Activation-Scripts](https://github.com/massgravel/Microsoft-Activation-Scripts) | **Batchfile** | `205,427` | Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with … |
 
 ## 資料即時性與數據分析
 
@@ -75,7 +75,7 @@ pie title 程式語言分佈 Top 10
 - `Refresh GitHub Stars snapshot` workflow 每日 03:00（Asia/Taipei）及手動觸發同步本 README、`language.md` 與 `web/data/stars.json`。
 - 每次 push／pull request 都先執行 Robot 驗收；`main` 驗證成功後才打包純靜態網站並部署 GitHub Pages。
 - 同步採失敗關閉策略：API 錯誤、分頁不完整或取得 0 筆時，不會覆寫上一份有效資料。
-- 原始資料共有 **630** 個 Topics；本 README 依 Focus Topic 原則精選 **30** 個高頻標籤，未命中聚焦標籤的專案收進最底下的 `other` （**107** 個 repositories）。
+- 原始資料共有 **638** 個 Topics；本 README 依 Focus Topic 原則精選 **30** 個高頻標籤，未命中聚焦標籤的專案收進最底下的 `other` （**107** 個 repositories）。
 
 ## 特別感謝
 
@@ -130,6 +130,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [ai-agents（5）](#topic-ai-agents)
 - [android（5）](#topic-android)
 - [claude（5）](#topic-claude)
+- [education（5）](#topic-education)
 - [nodejs（5）](#topic-nodejs)
 - [taiwan（5）](#topic-taiwan)
 - [trem（5）](#topic-trem)
@@ -139,7 +140,6 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [deep-learning（4）](#topic-deep-learning)
 - [earthquake（4）](#topic-earthquake)
 - [earthquake-early-warning（4）](#topic-earthquake-early-warning)
-- [education（4）](#topic-education)
 - [frontend（4）](#topic-frontend)
 - [html（4）](#topic-html)
 - [ntut（4）](#topic-ntut)
@@ -344,6 +344,16 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [langgenius/dify](https://github.com/langgenius/dify) — Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
 - [f/prompts.chat](https://github.com/f/prompts.chat) — f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.
 
+<a id="topic-education"></a>
+
+## education
+
+- [krahets/hello-algo](https://github.com/krahets/hello-algo) — 《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語、Русский、한국어，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现
+- [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph) — An AI skill that turns books into animated, narrated, interactive web experiences
+- [zeroa234/cs-math-skill-game](https://github.com/zeroa234/cs-math-skill-game) — 计算机大学习！：把计算机专业和它要用的数学做成一次一小课的像素风学习游戏。先猜、再看、再做，亲手当调度器、当置换算法，FSRS 间隔复习，218 个技能的技能树，已有 77 个技能、1630 课互动课。安卓 App、Windows 安装版和离线网页。A pixel-art learning game for CS and its math: bite-sized lessons, hands-on simulators, spaced repetition.
+- [hneemann/Digital](https://github.com/hneemann/Digital) — A digital logic designer and circuit simulator.
+- [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) — freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
+
 <a id="topic-nodejs"></a>
 
 ## nodejs
@@ -429,15 +439,6 @@ python -m robot --outputdir artifacts/robot-reports tests
 - [ExpTechTW/TREM-Lite-v2](https://github.com/ExpTechTW/TREM-Lite-v2) — Taiwan Real-time Earthquake Monitoring Lite ( 臺灣即時地震監測 輕量版 )
 - [ExpTechTW/TREM-electron](https://github.com/ExpTechTW/TREM-electron) — Taiwan Real-time Earthquake Monitoring ( 臺灣即時地震監測 )
 
-<a id="topic-education"></a>
-
-## education
-
-- [DozenTwelve/Papermorph](https://github.com/DozenTwelve/Papermorph) — An AI skill that turns books into animated, narrated, interactive web experiences
-- [zeroa234/cs-math-skill-game](https://github.com/zeroa234/cs-math-skill-game) — 计算机大学习！：把计算机专业和它要用的数学做成一次一小课的像素风学习游戏。先猜、再看、再做，亲手当调度器、当置换算法，FSRS 间隔复习，218 个技能的技能树，已有 77 个技能、1630 课互动课。安卓 App、Windows 安装版和离线网页。A pixel-art learning game for CS and its math: bite-sized lessons, hands-on simulators, spaced repetition.
-- [hneemann/Digital](https://github.com/hneemann/Digital) — A digital logic designer and circuit simulator.
-- [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) — freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.
-
 <a id="topic-frontend"></a>
 
 ## frontend
@@ -480,7 +481,7 @@ python -m robot --outputdir artifacts/robot-reports tests
 
 - [chingyen06/InfoSec-ChatRoom-System](https://github.com/chingyen06/InfoSec-ChatRoom-System)
 - [chingyen06/Database-System](https://github.com/chingyen06/Database-System)
-- [vinichenzo279-wq/mkw100](https://github.com/vinichenzo279-wq/mkw100) — mkw100
+- [vinichenzo279-wq/mkw100](https://github.com/vinichenzo279-wq/mkw100) — Mario Kart Wii with up to 10,240 racers, for Windows and Mac. 1,000 racers run at 60 FPS and 10,000 at about 22 FPS on an Apple M5 Pro.
 - [madeyexz/taiwan-law-lean](https://github.com/madeyexz/taiwan-law-lean) — Taiwan's Constitution, its amendments and 813 J.Y. Interpretations in Lean 4, plus 868 faults in Taiwan's statutes: found by a script, confirmed by an AI reading, each proved in Lean from the raw text
 - [mattpocock/skills](https://github.com/mattpocock/skills) — Skills for Real Engineers. Straight from my .agents directory.
 - [bschen410/sarya-ecommerce](https://github.com/bschen410/sarya-ecommerce)

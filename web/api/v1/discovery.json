@@ -1,28 +1,27 @@
 {
-  "date": "2026-12-31",
-  "totalCount": 184,
+  "date": "2027-01-02",
+  "totalCount": 185,
   "dailyPick": {
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "repository": {
-      "name": "awesome-cs-training",
-      "owner": "goodjack",
-      "fullName": "goodjack/awesome-cs-training",
-      "url": "https://github.com/goodjack/awesome-cs-training",
-      "description": "台灣資訊培訓相關資源彙整",
-      "language": "Others",
+      "name": "hardtime.nvim",
+      "owner": "m4xshen",
+      "fullName": "m4xshen/hardtime.nvim",
+      "url": "https://github.com/m4xshen/hardtime.nvim",
+      "description": "Break bad habits, master Vim motions",
+      "language": "Lua",
       "topics": [
-        "toi",
-        "ais3",
-        "acm",
-        "apcs",
-        "zerojudge"
+        "neovim",
+        "vim",
+        "neovim-plugin",
+        "lua"
       ],
-      "stars": 595,
-      "forks": 67,
+      "stars": 3912,
+      "forks": 51,
       "isArchived": false,
-      "createdAt": "2019-01-31T02:34:54Z",
-      "starredAt": "2022-02-21T16:21:06Z",
-      "updatedAt": "2026-12-25T17:38:35Z"
+      "createdAt": "2023-04-24T17:38:50Z",
+      "starredAt": "2025-08-09T03:41:07Z",
+      "updatedAt": "2026-12-30T00:19:28Z"
     }
   },
   "radar": [
@@ -30,8 +29,8 @@
       "key": "ai_llm",
       "label": "AI / LLM",
       "count": 44,
-      "percentage": 23.9,
-      "score": 68,
+      "percentage": 23.8,
+      "score": 67,
       "topRepos": [
         "morluto/rea",
         "openclaw/openclaw",
@@ -43,8 +42,8 @@
       "key": "web_frontend",
       "label": "Web / 前端",
       "count": 64,
-      "percentage": 34.8,
-      "score": 98,
+      "percentage": 34.6,
+      "score": 97,
       "topRepos": [
         "morluto/rea",
         "freeCodeCamp/freeCodeCamp",
@@ -55,8 +54,8 @@
     {
       "key": "backend_cli",
       "label": "後端 / 工具 / CLI",
-      "count": 65,
-      "percentage": 35.3,
+      "count": 66,
+      "percentage": 35.7,
       "score": 100,
       "topRepos": [
         "morluto/rea",
@@ -70,7 +69,7 @@
       "label": "系統 / 硬體 / 嵌入式",
       "count": 24,
       "percentage": 13.0,
-      "score": 37,
+      "score": 36,
       "topRepos": [
         "morluto/rea",
         "mattpocock/skills",
@@ -94,9 +93,9 @@
     {
       "key": "knowledge_docs",
       "label": "知識庫 / 教學 / 文件",
-      "count": 36,
-      "percentage": 19.6,
-      "score": 55,
+      "count": 37,
+      "percentage": 20.0,
+      "score": 56,
       "topRepos": [
         "codecrafters-io/build-your-own-x",
         "freeCodeCamp/freeCodeCamp",
@@ -170,21 +169,21 @@
           "fullName": "MitchellSternke/SuperMarioBros-C",
           "url": "https://github.com/MitchellSternke/SuperMarioBros-C",
           "language": "C++",
-          "stars": 798,
+          "stars": 799,
           "description": "An attempt to translate the original Super Mario Bros. for the NES to readable C/C++"
         },
         {
           "fullName": "arturitu/the-delegation",
           "url": "https://github.com/arturitu/the-delegation",
           "language": "TypeScript",
-          "stars": 748,
+          "stars": 747,
           "description": "A no-code 3D playground to explore, design, and interact with Agentic AI systems"
         },
         {
           "fullName": "jasoncheng7115/jt-live-whisper",
           "url": "https://github.com/jasoncheng7115/jt-live-whisper",
           "language": "Python",
-          "stars": 634,
+          "stars": 635,
           "description": "100% 全地端 AI 語音工具箱：即時轉錄、即時翻譯、錄音檔批次處理、講者辨識、會議摘要，所有 AI 模型皆在自有設備上運行，資料不經過任何雲端服務。"
         }
       ]
@@ -193,7 +192,7 @@
       "id": "hall_of_fame",
       "title": "高星經典專案",
       "description": "50,000 Stars 以上的重量級開源代表",
-      "count": 27,
+      "count": 28,
       "repositories": [
         "codecrafters-io/build-your-own-x",
         "morluto/rea",
@@ -213,6 +212,7 @@
         "ripienaar/free-for-dev",
         "openai/codex",
         "excalidraw/excalidraw",
+        "krahets/hello-algo",
         "openai/whisper",
         "supabase/supabase",
         "deepseek-ai/DeepSeek-V3",
@@ -228,28 +228,28 @@
           "fullName": "codecrafters-io/build-your-own-x",
           "url": "https://github.com/codecrafters-io/build-your-own-x",
           "language": "Markdown",
-          "stars": 572627,
+          "stars": 572876,
           "description": "Master programming by recreating your favorite technologies from scratch."
         },
         {
           "fullName": "morluto/rea",
           "url": "https://github.com/morluto/rea",
           "language": "TypeScript",
-          "stars": 518344,
+          "stars": 519463,
           "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
         },
         {
           "fullName": "freeCodeCamp/freeCodeCamp",
           "url": "https://github.com/freeCodeCamp/freeCodeCamp",
           "language": "TypeScript",
-          "stars": 460761,
+          "stars": 460798,
           "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free."
         },
         {
           "fullName": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
           "language": "TypeScript",
-          "stars": 397210,
+          "stars": 397257,
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
         }
       ]
@@ -290,28 +290,28 @@
           "fullName": "morluto/rea",
           "url": "https://github.com/morluto/rea",
           "language": "TypeScript",
-          "stars": 518344,
+          "stars": 519463,
           "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
         },
         {
           "fullName": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
           "language": "TypeScript",
-          "stars": 397210,
+          "stars": 397257,
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
         },
         {
           "fullName": "f/prompts.chat",
           "url": "https://github.com/f/prompts.chat",
           "language": "MDX",
-          "stars": 181894,
+          "stars": 181935,
           "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
         },
         {
           "fullName": "langgenius/dify",
           "url": "https://github.com/langgenius/dify",
           "language": "Python",
-          "stars": 164046,
+          "stars": 164091,
           "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
         }
       ]
@@ -348,28 +348,28 @@
           "fullName": "mattpocock/skills",
           "url": "https://github.com/mattpocock/skills",
           "language": "Shell",
-          "stars": 363581,
+          "stars": 364807,
           "description": "Skills for Real Engineers. Straight from my .agents directory."
         },
         {
           "fullName": "torvalds/linux",
           "url": "https://github.com/torvalds/linux",
           "language": "C",
-          "stars": 258562,
+          "stars": 258651,
           "description": "Linux kernel source tree"
         },
         {
           "fullName": "massgravel/Microsoft-Activation-Scripts",
           "url": "https://github.com/massgravel/Microsoft-Activation-Scripts",
           "language": "Batchfile",
-          "stars": 205311,
+          "stars": 205427,
           "description": "Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting."
         },
         {
           "fullName": "openai/codex",
           "url": "https://github.com/openai/codex",
           "language": "Rust",
-          "stars": 140867,
+          "stars": 140996,
           "description": "Coding agent that runs in your terminal"
         }
       ]
@@ -442,8 +442,9 @@
       "id": "fresh_finds",
       "title": "近期新收錄",
       "description": "最近 45 天內加入收藏的新發現",
-      "count": 12,
+      "count": 13,
       "repositories": [
+        "krahets/hello-algo",
         "chingyen06/InfoSec-ChatRoom-System",
         "chingyen06/Database-System",
         "vinichenzo279-wq/mkw100",
@@ -458,6 +459,13 @@
         "walkccc/CLRS"
       ],
       "preview": [
+        {
+          "fullName": "krahets/hello-algo",
+          "url": "https://github.com/krahets/hello-algo",
+          "language": "Python",
+          "stars": 133814,
+          "description": "《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語、Русский、한국어，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现"
+        },
         {
           "fullName": "chingyen06/InfoSec-ChatRoom-System",
           "url": "https://github.com/chingyen06/InfoSec-ChatRoom-System",
@@ -476,15 +484,8 @@
           "fullName": "vinichenzo279-wq/mkw100",
           "url": "https://github.com/vinichenzo279-wq/mkw100",
           "language": "C++",
-          "stars": 46,
-          "description": "mkw100"
-        },
-        {
-          "fullName": "madeyexz/taiwan-law-lean",
-          "url": "https://github.com/madeyexz/taiwan-law-lean",
-          "language": "Lean",
-          "stars": 90,
-          "description": "Taiwan's Constitution, its amendments and 813 J.Y. Interpretations in Lean 4, plus 868 faults in Taiwan's statutes: found by a script, confirmed by an AI reading, each proved in Lean from the raw text"
+          "stars": 50,
+          "description": "Mario Kart Wii with up to 10,240 racers, for Windows and Mac. 1,000 racers run at 60 FPS and 10,000 at about 22 FPS on an Apple M5 Pro."
         }
       ]
     }

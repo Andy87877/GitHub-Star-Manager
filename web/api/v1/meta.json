@@ -1,100 +1,100 @@
 {
   "username": "Andy87877",
   "profileUrl": "https://github.com/Andy87877?tab=stars",
-  "generatedAt": "2026-12-31T23:56:23+00:00",
-  "formattedUpdatedAt": "2027-01-01 07:56:23 (UTC+8)",
-  "repositoryCount": 184,
+  "generatedAt": "2027-01-02T00:21:16+00:00",
+  "formattedUpdatedAt": "2027-01-02 08:21:16 (UTC+8)",
+  "repositoryCount": 185,
   "previousRepositoryCount": 184,
-  "deltaCount": 0,
-  "formattedDelta": "0",
+  "deltaCount": 1,
+  "formattedDelta": "+1",
   "source": "GitHub GraphQL API",
   "isLiveSnapshot": true,
-  "totalTopicCount": 630,
+  "totalTopicCount": 638,
   "focusedTopicCount": 30,
   "otherRepositoryCount": 107,
   "topicMinimumRepositoryCount": 2,
   "topicMaximumCategories": 30,
   "topicOtherCategory": "other",
   "analytics": {
-    "totalCount": 184,
-    "totalStars": 6898142,
-    "totalForks": 1034894,
-    "avgStars": 37490,
-    "medianStars": 1565,
-    "p90Stars": 117147,
-    "avgForkRatio": 22.44,
+    "totalCount": 185,
+    "totalStars": 7037320,
+    "totalForks": 1051142,
+    "avgStars": 38040,
+    "medianStars": 1601,
+    "p90Stars": 133814,
+    "avgForkRatio": 22.38,
     "maxStarsRepo": {
       "fullName": "codecrafters-io/build-your-own-x",
-      "stars": 572627,
+      "stars": 572876,
       "language": "Markdown",
       "url": "https://github.com/codecrafters-io/build-your-own-x"
     },
     "archivedCount": 10,
-    "activeCount": 174,
+    "activeCount": 175,
     "uniqueLanguagesCount": 29,
-    "uniqueTopicsCount": 630,
-    "uniqueOwnersCount": 155,
+    "uniqueTopicsCount": 638,
+    "uniqueOwnersCount": 156,
     "languageBreakdown": {
       "Python": {
-        "count": 43,
-        "percentage": 23.4,
-        "totalStars": 1415623,
-        "avgStars": 32921,
-        "totalForks": 168690,
-        "starShare": 20.5
+        "count": 44,
+        "percentage": 23.8,
+        "totalStars": 1550442,
+        "avgStars": 35237,
+        "totalForks": 184374,
+        "starShare": 22.0
       },
       "TypeScript": {
         "count": 33,
-        "percentage": 17.9,
-        "totalStars": 2435782,
-        "avgStars": 73812,
-        "totalForks": 394203,
-        "starShare": 35.3
+        "percentage": 17.8,
+        "totalStars": 2437313,
+        "avgStars": 73858,
+        "totalForks": 394425,
+        "starShare": 34.6
       },
       "Others": {
         "count": 23,
-        "percentage": 12.5,
-        "totalStars": 414381,
-        "avgStars": 18017,
-        "totalForks": 54164,
-        "starShare": 6.0
+        "percentage": 12.4,
+        "totalStars": 414608,
+        "avgStars": 18026,
+        "totalForks": 54184,
+        "starShare": 5.9
       },
       "JavaScript": {
         "count": 19,
         "percentage": 10.3,
-        "totalStars": 341105,
-        "avgStars": 17953,
-        "totalForks": 96990,
-        "starShare": 4.9
+        "totalStars": 341199,
+        "avgStars": 17958,
+        "totalForks": 97000,
+        "starShare": 4.8
       },
       "C++": {
         "count": 9,
         "percentage": 4.9,
-        "totalStars": 42410,
-        "avgStars": 4712,
+        "totalStars": 42418,
+        "avgStars": 4713,
         "totalForks": 11711,
         "starShare": 0.6
       },
       "Java": {
         "count": 6,
-        "percentage": 3.3,
-        "totalStars": 59820,
-        "avgStars": 9970,
-        "totalForks": 11673,
+        "percentage": 3.2,
+        "totalStars": 59837,
+        "avgStars": 9973,
+        "totalForks": 11675,
         "starShare": 0.9
       },
       "Jupyter Notebook": {
         "count": 5,
         "percentage": 2.7,
-        "totalStars": 97467,
-        "avgStars": 19493,
-        "totalForks": 17887,
+        "totalStars": 97496,
+        "avgStars": 19499,
+        "totalForks": 17893,
         "starShare": 1.4
       },
       "Dart": {
         "count": 4,
         "percentage": 2.2,
-        "totalStars": 1868,
+        "totalStars": 1869,
         "avgStars": 467,
         "totalForks": 149,
         "starShare": 0.0
@@ -102,9 +102,9 @@
       "PHP": {
         "count": 4,
         "percentage": 2.2,
-        "totalStars": 7253,
-        "avgStars": 1813,
-        "totalForks": 1824,
+        "totalStars": 7255,
+        "avgStars": 1814,
+        "totalForks": 1822,
         "starShare": 0.1
       },
       "C#": {
@@ -118,49 +118,49 @@
       "Go": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 35808,
-        "avgStars": 11936,
-        "totalForks": 5712,
+        "totalStars": 35822,
+        "avgStars": 11941,
+        "totalForks": 5720,
         "starShare": 0.5
       },
       "HTML": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 147417,
-        "avgStars": 49139,
-        "totalForks": 16216,
+        "totalStars": 147451,
+        "avgStars": 49150,
+        "totalForks": 16223,
         "starShare": 2.1
       },
       "Kotlin": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 3393,
-        "avgStars": 1131,
+        "totalStars": 3396,
+        "avgStars": 1132,
         "totalForks": 523,
         "starShare": 0.0
       },
       "MDX": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 262664,
-        "avgStars": 87555,
-        "totalForks": 47705,
-        "starShare": 3.8
+        "totalStars": 262709,
+        "avgStars": 87570,
+        "totalForks": 47736,
+        "starShare": 3.7
       },
       "Markdown": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 582870,
-        "avgStars": 194290,
-        "totalForks": 55081,
-        "starShare": 8.4
+        "totalStars": 583121,
+        "avgStars": 194374,
+        "totalForks": 55095,
+        "starShare": 8.3
       },
       "Rust": {
         "count": 3,
         "percentage": 1.6,
-        "totalStars": 141263,
-        "avgStars": 47088,
-        "totalForks": 22444,
+        "totalStars": 141392,
+        "avgStars": 47131,
+        "totalForks": 22468,
         "starShare": 2.0
       },
       "Vue": {
@@ -174,17 +174,17 @@
       "C": {
         "count": 2,
         "percentage": 1.1,
-        "totalStars": 280694,
-        "avgStars": 140347,
-        "totalForks": 74827,
-        "starShare": 4.1
+        "totalStars": 280783,
+        "avgStars": 140392,
+        "totalForks": 74867,
+        "starShare": 4.0
       },
       "Lean": {
         "count": 2,
         "percentage": 1.1,
-        "totalStars": 22515,
-        "avgStars": 11258,
-        "totalForks": 2383,
+        "totalStars": 23046,
+        "avgStars": 11523,
+        "totalForks": 2435,
         "starShare": 0.3
       },
       "Astro": {
@@ -198,10 +198,10 @@
       "Batchfile": {
         "count": 1,
         "percentage": 0.5,
-        "totalStars": 205311,
-        "avgStars": 205311,
-        "totalForks": 19169,
-        "starShare": 3.0
+        "totalStars": 205427,
+        "avgStars": 205427,
+        "totalForks": 19185,
+        "starShare": 2.9
       },
       "CMake": {
         "count": 1,
@@ -214,8 +214,8 @@
       "Cuda": {
         "count": 1,
         "percentage": 0.5,
-        "totalStars": 4236,
-        "avgStars": 4236,
+        "totalStars": 4237,
+        "avgStars": 4237,
         "totalForks": 726,
         "starShare": 0.1
       },
@@ -230,10 +230,10 @@
       "PowerShell": {
         "count": 1,
         "percentage": 0.5,
-        "totalStars": 24173,
-        "avgStars": 24173,
-        "totalForks": 1203,
-        "starShare": 0.4
+        "totalStars": 24184,
+        "avgStars": 24184,
+        "totalForks": 1205,
+        "starShare": 0.3
       },
       "Processing": {
         "count": 1,
@@ -246,10 +246,10 @@
       "Shell": {
         "count": 1,
         "percentage": 0.5,
-        "totalStars": 363581,
-        "avgStars": 363581,
-        "totalForks": 30739,
-        "starShare": 5.3
+        "totalStars": 364807,
+        "avgStars": 364807,
+        "totalForks": 30851,
+        "starShare": 5.2
       },
       "Svelte": {
         "count": 1,
@@ -411,7 +411,7 @@
       {
         "owner": "openai",
         "count": 5,
-        "totalStars": 316068,
+        "totalStars": 316876,
         "languages": [
           "Lean",
           "Python",
@@ -447,7 +447,7 @@
       {
         "owner": "microsoft",
         "count": 4,
-        "totalStars": 81184,
+        "totalStars": 81212,
         "languages": [
           "Jupyter Notebook",
           "Others",
@@ -478,7 +478,7 @@
       {
         "owner": "github",
         "count": 3,
-        "totalStars": 101388,
+        "totalStars": 101421,
         "languages": [
           "Go",
           "JavaScript",
@@ -566,7 +566,7 @@
       {
         "owner": "deepseek-ai",
         "count": 2,
-        "totalStars": 145406,
+        "totalStars": 145415,
         "languages": [
           "Others",
           "Python"
@@ -579,7 +579,7 @@
       {
         "owner": "LYiHub",
         "count": 2,
-        "totalStars": 2048,
+        "totalStars": 2049,
         "languages": [
           "JavaScript",
           "TypeScript"
@@ -595,39 +595,39 @@
         "key": "lt_100",
         "label": "< 100",
         "count": 54,
-        "percentage": 29.3
+        "percentage": 29.2
       },
       {
         "key": "100_999",
         "label": "100 – 999",
         "count": 30,
-        "percentage": 16.3
+        "percentage": 16.2
       },
       {
         "key": "1k_10k",
         "label": "1k – 9.9k",
         "count": 35,
-        "percentage": 19.0
+        "percentage": 18.9
       },
       {
         "key": "10k_50k",
         "label": "10k – 49.9k",
         "count": 38,
-        "percentage": 20.7
+        "percentage": 20.5
       },
       {
         "key": "50k_plus",
         "label": "50k+",
-        "count": 27,
-        "percentage": 14.7
+        "count": 28,
+        "percentage": 15.1
       }
     ],
     "maintenanceHealth": [
       {
         "key": "active_30d",
         "label": "近 30 天內更新",
-        "count": 130,
-        "percentage": 70.7
+        "count": 131,
+        "percentage": 70.8
       },
       {
         "key": "active_90d",
@@ -645,7 +645,7 @@
         "key": "stale",
         "label": "超過 1 年未更新",
         "count": 11,
-        "percentage": 6.0
+        "percentage": 5.9
       },
       {
         "key": "archived",
@@ -655,21 +655,21 @@
       }
     ],
     "discoveryAge": {
-      "sampledCount": 184,
-      "avgDays": 1049,
-      "medianDays": 328,
+      "sampledCount": 185,
+      "avgDays": 1052,
+      "medianDays": 346,
       "buckets": [
         {
           "key": "lt_30d",
           "label": "新星發掘 (< 30 天)",
           "count": 33,
-          "percentage": 17.9
+          "percentage": 17.8
         },
         {
           "key": "1m_6m",
           "label": "早期採用 (1–6 個月)",
           "count": 39,
-          "percentage": 21.2
+          "percentage": 21.1
         },
         {
           "key": "6m_1y",
@@ -681,13 +681,13 @@
           "key": "1y_3y",
           "label": "成熟期 (1–3 年)",
           "count": 29,
-          "percentage": 15.8
+          "percentage": 15.7
         },
         {
           "key": "gt_3y",
           "label": "經典專案 (3 年以上)",
-          "count": 62,
-          "percentage": 33.7
+          "count": 63,
+          "percentage": 34.1
         }
       ]
     },
@@ -696,7 +696,8 @@
       "2023": 5,
       "2024": 25,
       "2025": 51,
-      "2026": 70
+      "2026": 70,
+      "2027": 1
     },
     "starredByMonth": {
       "2022-01": 1,
@@ -743,7 +744,8 @@
       "2026-09": 5,
       "2026-10": 2,
       "2026-11": 6,
-      "2026-12": 8
+      "2026-12": 8,
+      "2027-01": 1
     },
     "createdByYear": {
       "2011": 3,
@@ -757,7 +759,7 @@
       "2019": 5,
       "2020": 15,
       "2021": 14,
-      "2022": 18,
+      "2022": 19,
       "2023": 13,
       "2024": 24,
       "2025": 29,
@@ -765,19 +767,19 @@
     }
   },
   "graphMetrics": {
-    "nodeCount": 184,
-    "edgeCount": 418,
+    "nodeCount": 185,
+    "edgeCount": 424,
     "clusterCount": 5,
     "totalComponentCount": 73,
     "isolatedNodeCount": 68,
-    "averageDegree": 4.54,
-    "density": 0.0248,
+    "averageDegree": 4.58,
+    "density": 0.0249,
     "topHubs": [
       {
         "id": "f/prompts.chat",
         "fullName": "f/prompts.chat",
         "language": "MDX",
-        "stars": 181894,
+        "stars": 181935,
         "degree": 26,
         "weightedDegree": 141,
         "clusterId": 0
@@ -786,7 +788,7 @@
         "id": "morluto/rea",
         "fullName": "morluto/rea",
         "language": "TypeScript",
-        "stars": 518344,
+        "stars": 519463,
         "degree": 25,
         "weightedDegree": 144,
         "clusterId": 0
@@ -795,7 +797,7 @@
         "id": "WenyuChiou/awesome-agentic-ai-zh",
         "fullName": "WenyuChiou/awesome-agentic-ai-zh",
         "language": "Python",
-        "stars": 9435,
+        "stars": 9442,
         "degree": 21,
         "weightedDegree": 123,
         "clusterId": 0
@@ -813,7 +815,7 @@
         "id": "langgenius/dify",
         "fullName": "langgenius/dify",
         "language": "Python",
-        "stars": 164046,
+        "stars": 164091,
         "degree": 19,
         "weightedDegree": 105,
         "clusterId": 0
@@ -822,7 +824,7 @@
         "id": "github/awesome-copilot",
         "fullName": "github/awesome-copilot",
         "language": "JavaScript",
-        "stars": 42594,
+        "stars": 42615,
         "degree": 19,
         "weightedDegree": 68,
         "clusterId": 0
@@ -831,7 +833,7 @@
         "id": "521xueweihan/HelloGitHub",
         "fullName": "521xueweihan/HelloGitHub",
         "language": "Python",
-        "stars": 199914,
+        "stars": 200174,
         "degree": 18,
         "weightedDegree": 57,
         "clusterId": 0
@@ -840,7 +842,7 @@
         "id": "can1357/oh-my-pi",
         "fullName": "can1357/oh-my-pi",
         "language": "TypeScript",
-        "stars": 42322,
+        "stars": 42372,
         "degree": 15,
         "weightedDegree": 99,
         "clusterId": 0
@@ -849,7 +851,7 @@
         "id": "DenverCoder1/github-readme-streak-stats",
         "fullName": "DenverCoder1/github-readme-streak-stats",
         "language": "PHP",
-        "stars": 7231,
+        "stars": 7233,
         "degree": 15,
         "weightedDegree": 84,
         "clusterId": 0
